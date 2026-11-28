@@ -1149,7 +1149,7 @@ X("Dumbbell Lateral Raise","Dumbbells","Shoulder Abduction",4,["side_delts"],["t
 ["Superset with Face Pull: one set of each, then rest","Dumbbells at your sides, slight bend in the elbows","Raise out to the side to shoulder height","Lead with the elbows, not the hands","Lower for 2 seconds"],
 ["Swinging the body","Shrugging the shoulders up","Going too heavy"],
 "Use light weights and slow reps.","Cable lateral raise."),
-X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],2,"10-15","60s","2-0-2-0",
+X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],3,"12-15","60s","2-0-2-0",
 "Direct arm work for the lateral and medial triceps heads, the deep medial head under the visible part. Bigger triceps are most of the size in your arm.",
 "Elbow extension with the upper arm fixed.",
 ["Elbows pinned at your sides","Push the rope down and spread it at the bottom","Squeeze for a second","Let the hands rise only to chest height"],
@@ -6109,6 +6109,22 @@ function m165SelfCheck(){
   var si=lower.map(function(e){return e.name;}).indexOf("Side Plank");
   assert("abduction before side plank", ai>=0 && si===ai+1);
   assert("lower B is 2 sets", lower[ai].sets===2 && lower[ai].reps==="15-20");
+  function rxLine(ex){ return ex.name+"="+ex.sets+"|"+ex.reps+"|"+ex.rest+"|"+ex.tempo; }
+  var rxByDay={};
+  DAYS.forEach(function(d){ rxByDay[d.id]=d.exercises.map(rxLine).join(";"); });
+  assert("day 1 prescriptions", rxByDay[1]==="Banded Barbell Hip Thrust=3|6-8|120s|1-2-1-0;Barbell Back Squat=3|8-10|120s|3-1-1-0;Deep Leg Press=2|8-10|90-120s|3-1-1-0;Leg Press Calf Raise=3|12-15|45s|2-1-2-1;Bench Reverse Crunch=3|12-15|45s|2-1-2-0");
+  assert("day 2 prescriptions", rxByDay[2]==="Band-Assisted Chin-Up / Pull-Up=3|5-8|90-120s|1-0-3-0;Barbell Bent-Over Row=2|6-8|90-120s|1-1-2-0;Dumbbell Incline Press=3|8-10|90s|2-0-1-0;Pec Deck Fly (or Cable Fly)=2|12-15|60s|2-1-2-0;Face Pull=3|12-15|60s|1-2-2-0;Dumbbell Lateral Raise=4|12-15|60s|2-0-2-0;Rope Triceps Pushdown=3|12-15|60s|2-0-2-0;Dumbbell Hammer Curl=2|10-12|60s|2-0-2-0");
+  assert("day 3 prescriptions", rxByDay[3]==="Smith Romanian Deadlift=3|6-8|120s|3-2-1-0;Single-Leg Standing Leg Curl=3|10-12/leg|60s|2-1-3-0;Seated Calf Raise=3|15-20|45s|2-1-2-1;Leg Extension=3|12-15|60s|2-1-2-0;Seated Hip Abduction=2|15-20|60s|2-1-2-1;Side Plank=2|30-45 s/side|45s|Controlled");
+  assert("day 4 prescriptions", rxByDay[4]==="Deadlift (Trap Bar or Barbell)=3|8-10|120s|2-0-1-0;Dumbbell Lateral Lunge=2|8-10/side|75s|3-2-1-0;Dumbbell Bench Press=3|8-10|90s|2-0-1-0;Wide-Grip Lat Pulldown=3|8-12|75-90s|2-1-2-0;Single-Arm Cable Row=2|10-12/side|60-75s|2-1-2-0;45° Back Extension (glute-focused)=3|8-12|60-75s|2-1-2-0;Cable Crunch=3|12-15|45-60s|2-1-2-0;Cable Curl=2|12-15|45s|2-0-2-0;Overhead Cable Triceps Extension=2|12-15|45s|2-1-2-0");
+  var ropeHits=[];
+  DAYS.forEach(function(d){ d.exercises.forEach(function(e){ if (e.name==="Rope Triceps Pushdown") ropeHits.push(d.id); }); });
+  var upperDay=DAYS.filter(function(d){ return d.id===2; })[0];
+  var ropeEx=upperDay.exercises.filter(function(e){ return e.name==="Rope Triceps Pushdown"; })[0];
+  assert("rope pushdown only on upper A", ropeHits.length===1 && ropeHits[0]===2 && ropeEx.sets===3 && ropeEx.reps==="12-15");
+  assert("rope name rest tempo cues", ropeEx.name==="Rope Triceps Pushdown" && ropeEx.rest==="60s" && ropeEx.tempo==="2-0-2-0" && ropeEx.setup.join("|")==="Elbows pinned at your sides|Push the rope down and spread it at the bottom|Squeeze for a second|Let the hands rise only to chest height");
+  assert("day signature is exercise names", daySignature(upperDay)===upperDay.exercises.map(function(e){ return e.name; }).join("|") && daySignature(upperDay).indexOf("12-15")<0 && daySignature(upperDay).indexOf("10-15")<0);
+  var ropeDefaults=defaultSetRows(ropeEx);
+  assert("default rope grid follows the 3-set prescription", ropeDefaults.length===(isDeloadWeek()?deloadSets(3):3) && ropeDefaults.every(function(r){ return r.weight===null && r.reps===null && !r.confirmed; }));
   var upper=DAYS[1].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
   var onlyLower=DAYS.filter(function(d){ return d.exercises.some(function(e){ return e.name==="Seated Hip Abduction"; }); });
   assert("saturday removed", upper.length===0 && onlyLower.length===1 && onlyLower[0].id===3);
