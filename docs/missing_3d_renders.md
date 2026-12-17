@@ -12,8 +12,10 @@ Wide-Grip Lat Pulldown now has a card photo. `ex_pulldown_lats.jpg` is the lat h
 
 The same red/orange head files are wired for pec deck, dumbbell bench press, leg press, squat, leg extension, Romanian deadlift, standing leg curl, hip thrust, seated abduction, pull-up, bent-over row, cable row, side plank, reverse crunch, and cable crunch. The file names are the ones listed in the previous version of this note.
 
-## Still rough
+## Updated
 
-`ex_pulldown_upper.jpg` still lights the lats along with the upper back. A later pass should keep the lat wings grey and put the red only between the shoulder blades.
+`ex_pulldown_upper.jpg` now lights the upper back between the shoulder blades. The lat wings stay grey, and the elbows are flared.
 
-The dumbbell bench upper, mid, and lower files are the same flat-bench press with the chest lit. They do not yet split clavicular, sternal, and costal the way the incline press files do.
+`ex_bench_upper.jpg` is a low incline with the red on the clavicular chest. `ex_bench_mid.jpg` is a flat press with the red across the mid chest. `ex_bench_lower.jpg` finishes with the arms higher and the red on the lower chest.
+
+The old foot, grip, and shoulder line drawings are off the cards. Those cues now use the studio photos plus Stance, Feet, Arms, and Grip text. The flat leg-press foot chart is no longer shown.

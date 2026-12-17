@@ -480,6 +480,12 @@
   .pos-pri{color:#f05252;font-size:10.5px;font-weight:800;line-height:1.3;margin-top:4px;}
   .pos-sec{color:#fb923c;font-size:10.5px;font-weight:700;line-height:1.3;}
   .pos-detail{font-size:12.5px;color:var(--text);line-height:1.45;margin-top:8px;}
+  .setup-box{background:#101014;border:1px solid #3a3a44;border-radius:12px;padding:10px 12px;margin:0 0 12px;}
+  .setup-row{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:start;margin-top:5px;}
+  .setup-row .k{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#a1a1aa;padding-top:2px;}
+  .setup-row .v{font-size:13px;line-height:1.35;color:#f4f4f5;}
+  .pos-setup{font-size:10.5px;color:#d6d6de;line-height:1.35;margin-top:4px;}
+  .pos-setup b{color:#f4f4f5;font-weight:800;}
   .pos-stage svg{width:100%;height:auto;display:block;background:#0c0c10;border-radius:12px;border:1px solid #3a3a44;}
   .pos-picks{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
   .pos-picks .pos-opt{display:block;width:100%;}
@@ -611,78 +617,6 @@ function getProgressionSuggestion(exercise,last2){
     reason:"Hit "+range.max+"+ reps at "+a.weight+" for 2 sessions in a row — ready to progress.",
     currentWeight:a.weight,suggestedWeight:suggested,
     pctRange:(pctLow*100).toFixed(1)+"–"+(pctHigh*100).toFixed(1)+"%",compound:compound};
-}
-/* ============================= MUSCLE MAP ============================= */
-var FRONT_REGIONS=[
-  {id:"chest",key:"chest",x:68,y:74,w:64,h:34,rx:10},
-  {id:"sh_l",key:"front_delts",x:38,y:68,w:26,h:26,rx:9},
-  {id:"sh_r",key:"front_delts",x:136,y:68,w:26,h:26,rx:9},
-  {id:"bi_l",key:"biceps",x:32,y:98,w:21,h:46,rx:9},
-  {id:"bi_r",key:"biceps",x:147,y:98,w:21,h:46,rx:9},
-  {id:"fa_l",key:"forearms",x:30,y:148,w:20,h:44,rx:8},
-  {id:"fa_r",key:"forearms",x:150,y:148,w:20,h:44,rx:8},
-  {id:"abs",key:"core",x:76,y:112,w:48,h:56,rx:10},
-  {id:"quad_l",key:"quads",x:70,y:170,w:26,h:72,rx:11},
-  {id:"quad_r",key:"quads",x:104,y:170,w:26,h:72,rx:11},
-  {id:"add_l",key:"adductors",x:62,y:172,w:10,h:56,rx:6},
-  {id:"add_r",key:"adductors",x:128,y:172,w:10,h:56,rx:6},
-  {id:"tib_l",key:"tibialis",x:73,y:246,w:18,h:50,rx:8},
-  {id:"tib_r",key:"tibialis",x:109,y:246,w:18,h:50,rx:8},
-  {id:"sd_l",key:"side_delts",x:28,y:70,w:10,h:24,rx:5},
-  {id:"sd_r",key:"side_delts",x:162,y:70,w:10,h:24,rx:5},
-  {id:"bra_l",key:"brachialis",x:34,y:124,w:17,h:20,rx:7},
-  {id:"bra_r",key:"brachialis",x:149,y:124,w:17,h:20,rx:7},
-  {id:"dcore",key:"deep_core",x:80,y:148,w:40,h:18,rx:7},
-  {id:"vi_l",key:"vastus_int",x:76,y:196,w:14,h:34,rx:6},
-  {id:"vi_r",key:"vastus_int",x:110,y:196,w:14,h:34,rx:6}
-];
-var BACK_REGIONS=[
-  {id:"traps",key:"traps",x:76,y:56,w:48,h:30,rx:10},
-  {id:"rd_l",key:"rear_delts",x:38,y:70,w:26,h:20,rx:8},
-  {id:"rd_r",key:"rear_delts",x:136,y:70,w:26,h:20,rx:8},
-  {id:"lat_l",key:"lats",x:62,y:94,w:28,h:52,rx:11},
-  {id:"lat_r",key:"lats",x:110,y:94,w:28,h:52,rx:11},
-  {id:"tri_l",key:"triceps",x:32,y:98,w:21,h:46,rx:9},
-  {id:"tri_r",key:"triceps",x:147,y:98,w:21,h:46,rx:9},
-  {id:"er",key:"erectors",x:88,y:100,w:24,h:54,rx:8},
-  {id:"fa_l2",key:"forearms",x:30,y:148,w:20,h:44,rx:8},
-  {id:"fa_r2",key:"forearms",x:150,y:148,w:20,h:44,rx:8},
-  {id:"gmed_l",key:"glute_med",x:58,y:164,w:15,h:24,rx:7},
-  {id:"gmed_r",key:"glute_med",x:127,y:164,w:15,h:24,rx:7},
-  {id:"glute_l",key:"glute_max",x:70,y:168,w:28,h:36,rx:11},
-  {id:"glute_r",key:"glute_max",x:102,y:168,w:28,h:36,rx:11},
-  {id:"ham_l",key:"hamstrings",x:70,y:208,w:26,h:54,rx:11},
-  {id:"ham_r",key:"hamstrings",x:104,y:208,w:26,h:54,rx:11},
-  {id:"calf_l",key:"calves",x:72,y:266,w:22,h:48,rx:10},
-  {id:"calf_r",key:"calves",x:106,y:266,w:22,h:48,rx:10},
-  {id:"rh",key:"rhomboids",x:88,y:88,w:24,h:14,rx:5},
-  {id:"rc_l",key:"rotator_cuff",x:64,y:82,w:20,h:12,rx:5},
-  {id:"rc_r",key:"rotator_cuff",x:116,y:82,w:20,h:12,rx:5},
-  {id:"gmin_l",key:"glute_min",x:76,y:186,w:20,h:10,rx:4},
-  {id:"gmin_r",key:"glute_min",x:104,y:186,w:20,h:10,rx:4},
-  {id:"sol_l",key:"soleus",x:74,y:292,w:18,h:20,rx:8},
-  {id:"sol_r",key:"soleus",x:108,y:292,w:18,h:20,rx:8}
-];
-function roleColor(muscleKey,active){
-  if (!active) return C.base;
-  if (active.primary&&active.primary.indexOf(muscleKey)>=0) return C.primary;
-  if (active.secondary&&active.secondary.indexOf(muscleKey)>=0) return C.secondary;
-  if (active.stabilizers&&active.stabilizers.indexOf(muscleKey)>=0) return C.stabilizer;
-  return C.base;
-}
-function muscleMapSVG(active,view){
-  var regions = view==="front"?FRONT_REGIONS:BACK_REGIONS;
-  var s='<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg">';
-  s+='<circle cx="100" cy="34" r="19" fill="#1f1f26"/>';
-  s+='<rect x="90" y="50" width="20" height="14" fill="#1f1f26"/>';
-  s+='<path d="M62 66 Q100 58 138 66 L146 168 Q100 180 54 168 Z" fill="#1f1f26"/>';
-  s+='<rect x="30" y="66" width="24" height="128" rx="12" fill="#1f1f26"/>';
-  s+='<rect x="146" y="66" width="24" height="128" rx="12" fill="#1f1f26"/>';
-  s+='<rect x="58" y="164" width="84" height="152" rx="16" fill="#1f1f26"/>';
-  regions.forEach(function(r){
-    s+='<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" rx="'+r.rx+'" fill="'+roleColor(r.key,active)+'" stroke="#0a0a0c" stroke-width="1.5" opacity="0.95"/>';
-  });
-  return s+'</svg>';
 }
 /* ============================= SCRIPTURE ============================= */
 /* 366 verses, one per day of the year, no repeats within a year.
@@ -1292,20 +1226,6 @@ function fatigueLabel(v){
   if (v>=0.25) return "Recovering";
   if (v>0.05) return "Almost fresh";
   return "Fresh";
-}
-function recoveryMapSVG(fat,view){
-  var regions=view==="front"?FRONT_REGIONS:BACK_REGIONS;
-  var s='<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg">';
-  s+='<circle cx="100" cy="34" r="19" fill="#1f1f26"/>';
-  s+='<rect x="90" y="50" width="20" height="14" fill="#1f1f26"/>';
-  s+='<path d="M62 66 Q100 58 138 66 L146 168 Q100 180 54 168 Z" fill="#1f1f26"/>';
-  s+='<rect x="30" y="66" width="24" height="128" rx="12" fill="#1f1f26"/>';
-  s+='<rect x="146" y="66" width="24" height="128" rx="12" fill="#1f1f26"/>';
-  s+='<rect x="58" y="164" width="84" height="152" rx="16" fill="#1f1f26"/>';
-  regions.forEach(function(r){
-    s+='<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" rx="'+r.rx+'" fill="'+fatigueColor(fat[r.key]||0)+'" stroke="#0a0a0c" stroke-width="1.5" opacity="0.95"/>';
-  });
-  return s+'</svg>';
 }
 /* ============================= NUTRITION ============================= */
 var FOOD_PRESETS=[
@@ -2177,6 +2097,51 @@ function renderCard(ex,i){
   head.querySelector(".chev").addEventListener("click",toggleOpen);
   return card;
 }
+var SETUP={
+  "Banded Barbell Hip Thrust":{stance:"Upper back on the bench edge, ribs down",foot:"Feet flat, shins vertical at the top",arm:"Hands on the bar in the hip crease",grip:"Overhand, bar padded, band just above the knees"},
+  "Barbell Back Squat":{stance:"Bar on the upper back, brace, sit between the hips",foot:"Shoulder width, toes slightly out, heels down",arm:"Hands outside the shoulders, elbows under the bar",grip:"Overhand on the bar"},
+  "Deep Leg Press":{stance:"Back and hips glued to the pad",foot:"Shoulder width or a bit wider, mid-to-high on the plate",arm:"Hands on the handles beside the hips",grip:"Light hold"},
+  "Leg Press Calf Raise":{stance:"Seated in the leg press, knees soft and straight",foot:"Balls of the feet on the low edge of the plate",arm:"Hands on the handles",grip:"Light hold"},
+  "Bench Reverse Crunch":{stance:"Lie on the bench, curl the pelvis",foot:"Knees bent over the hips",arm:"Hold the top edge of the bench behind the head",grip:"Hands on the bench"},
+  "Band-Assisted Chin-Up / Pull-Up":{stance:"Dead hang, body still, shoulder blades down",foot:"Band under a knee or foot, legs quiet",arm:"Pull the elbows down, chin over the bar",grip:"Chin-up first (palms toward you), then pull-up (palms away)"},
+  "Barbell Bent-Over Row":{stance:"Hinge about 45 degrees, flat back",foot:"Hip width, planted",arm:"Pull the bar to the lower ribs and squeeze the blades",grip:"Overhand, just outside the hips"},
+  "Dumbbell Incline Press":{stance:"Low-to-moderate incline, shoulder blades pinned down",foot:"Feet flat on the floor",arm:"Elbows near 45 degrees, lower to the upper chest",grip:"Dumbbells, wrists stacked over the elbows"},
+  "Pec Deck Fly (or Cable Fly)":{stance:"Seat so the handles meet mid-chest",foot:"Feet flat",arm:"Soft bend in the elbows, fixed, hands come together",grip:"Machine handles, or cable handles"},
+  "Face Pull":{stance:"Stand tall, rope at face height",foot:"Hip width, or a slight stagger",arm:"Elbows high, rotate the hands back and apart",grip:"Rope, neutral, thumbs back at the end"},
+  "Dumbbell Lateral Raise":{stance:"Stand tall, slight bend in the elbows",foot:"Hip width",arm:"Raise out to shoulder height, elbows lead",grip:"Neutral thumbs. Do not pour the weight"},
+  "Rope Triceps Pushdown":{stance:"Stand tall, slight lean, elbows pinned",foot:"Hip width",arm:"Upper arms still, push down and spread the rope",grip:"Rope, palms face in"},
+  "Dumbbell Hammer Curl":{stance:"Stand tall, upper arms still",foot:"Hip width",arm:"Elbows at your sides, curl without swinging",grip:"Palms face each other"},
+  "Smith Romanian Deadlift":{stance:"Soft knees, hips go back, flat back",foot:"Hip width",arm:"Bar slides down the legs",grip:"Overhand or mixed, just outside the thighs"},
+  "Single-Leg Standing Leg Curl":{stance:"Hips square to the machine",foot:"Pad sits above the heel of the working leg",arm:"Hands on the handles, torso still",grip:"Light hold"},
+  "Seated Calf Raise":{stance:"Pad on the lower thighs, knees bent",foot:"Balls of the feet on the platform, full stretch",arm:"Hands on the handles",grip:"Light hold"},
+  "Leg Extension":{stance:"Back on the pad, hips down, knees at the pivot",foot:"Pad on the lower shin",arm:"Hands on the handles",grip:"Light hold"},
+  "Seated Hip Abduction":{stance:"Sit tall, pads outside the knees",foot:"Feet on the pegs or flat",arm:"Hands on the handles, lean forward on the last set",grip:"Light hold"},
+  "Side Plank":{stance:"Elbow under the shoulder, hips up in one line",foot:"Feet stacked",arm:"Bottom forearm on the floor, top hand on the hip",grip:"Fist or flat palm"},
+  "Deadlift (Trap Bar or Barbell)":{stance:"Hips lower than the shoulders, brace, pull the slack out",foot:"Hip width, bar over mid-foot",arm:"Arms straight",grip:"Double overhand or mixed"},
+  "Dumbbell Lateral Lunge":{stance:"Step wide and sit into that hip",foot:"Both feet flat, working toes forward, other leg straight",arm:"Dumbbell held at the chest",grip:"Both hands on the dumbbell"},
+  "Dumbbell Bench Press":{stance:"Shoulder blades pinned, small arch, hips on the bench",foot:"Feet planted flat",arm:"Elbows about 45 degrees, lower to the sides of the chest",grip:"Neutral dumbbells, wrists stacked"},
+  "Wide-Grip Lat Pulldown":{stance:"Sit tall, slight lean back, shoulders down",foot:"Feet flat, knees under the pads",arm:"Pull the bar to the upper chest",grip:"Overhand, just outside the shoulders"},
+  "Single-Arm Cable Row":{stance:"Staggered stance, torso still, ribs down",foot:"Split stance",arm:"Start long, pull the elbow back, squeeze the blade",grip:"Neutral single handle"},
+  "45° Back Extension (glute-focused)":{stance:"Pad at the hips, slight round in the upper back",foot:"Feet flat on the plate",arm:"Arms crossed on the chest, or holding a plate",grip:"Hands on the chest, or on the plate"},
+  "Cable Crunch":{stance:"Kneel facing the stack, hips still",foot:"Knees and toes on the floor",arm:"Rope by the ears, ribs curl toward the pelvis",grip:"Rope, hands beside the head"},
+  "Cable Curl":{stance:"Stand tall, elbows pinned",foot:"Hip width",arm:"Elbows at your sides, curl without swinging",grip:"Underhand bar, or EZ bar"},
+  "Overhead Cable Triceps Extension":{stance:"Face away from the stack, ribs down",foot:"Split stance or hip width",arm:"Elbows point forward, upper arms still",grip:"Rope behind the head"}
+};
+function setupHTML(name){
+  var s=SETUP[name];
+  if(!s) return "";
+  function row(k,v){ return v?'<div class="setup-row"><div class="k">'+k+'</div><div class="v">'+esc(v)+'</div></div>':""; }
+  return '<div class="setup-box"><div class="box-k">Setup</div>'+row("Stance",s.stance)+row("Feet",s.foot)+row("Arms",s.arm)+row("Grip",s.grip)+'</div>';
+}
+function optSetupHTML(o){
+  if(!o||(!o.stance&&!o.foot&&!o.arm&&!o.grip)) return "";
+  var bits=[];
+  if(o.stance) bits.push("<b>Stance</b> "+esc(o.stance));
+  if(o.foot) bits.push("<b>Feet</b> "+esc(o.foot));
+  if(o.arm) bits.push("<b>Arms</b> "+esc(o.arm));
+  if(o.grip) bits.push("<b>Grip</b> "+esc(o.grip));
+  return '<div class="pos-setup">'+bits.join("<br>")+'</div>';
+}
 function buildDetail(detail,ex,i,card){
   var active={primary:ex.primary,secondary:ex.secondary,stabilizers:ex.stabilizers};
   var h='';
@@ -2188,6 +2153,7 @@ function buildDetail(detail,ex,i,card){
   });
   h+='</div>';
   h+=exShotHTML(ex.name);
+  h+=setupHTML(ex.name);
   h+=setGridHTML(ex);
   var lw=lastWeightFor(ex.name);
   if (lw) h+='<div class="last-logged">Last logged: <strong>'+esc(lw.weight)+'</strong> on '+esc(formatDate(lw.date))+'</div>';
@@ -2217,8 +2183,8 @@ function buildDetail(detail,ex,i,card){
   h+=positionMapHTML(ex.name);
   // Muscle maps
   h+='<div class="maps-row">'+
-    '<div class="map-box"><div class="k">Front</div><div class="svgwrap">'+muscleMapSVG(active,"front")+'</div></div>'+
-    '<div class="map-box"><div class="k">Back</div><div class="svgwrap">'+muscleMapSVG(active,"back")+'</div></div>'+
+    '<div class="map-box"><div class="k">Front</div><div class="svgwrap">'+anatomySVG("front","muscle",null,exRoles(ex.name))+'</div></div>'+
+    '<div class="map-box"><div class="k">Back</div><div class="svgwrap">'+anatomySVG("back","muscle",null,exRoles(ex.name))+'</div></div>'+
     '<div class="legend">'+
       '<div><span class="sw" style="background:#a855f7"></span><span class="t">Primary</span></div>'+
       '<div><span class="sw" style="background:#f97316"></span><span class="t">Secondary</span></div>'+
@@ -2329,7 +2295,6 @@ function glassTip(name){ var k=GLASS_BY_NAME[name]; return k?GLASS_TIPS[k]:""; }
 /* v4: mascot 3D anatomy images (red = primary, orange = secondary) */
 var EX_MEDIA={
   legpress:{img:"ex_leg_press.jpg",cap:"Feet high &amp; wide · <b>red</b> = glutes (primary) · <i>orange</i> = quads/adductors (secondary)",
-    chart:"leg_press_foot_chart.jpg",
     videos:[["https://www.youtube.com/watch?v=TqBVTDK8BKg","▶ Charles Glass: The Leg Press Trick That Changes Everything"],
             ["https://www.youtube.com/watch?v=IFrSfQgmSTI","▶ Charles Glass Trains Fit Model Through BRUTAL Leg Day"]]},
   hipthrust:{img:"ex_hip_thrust.jpg",cap:"<b>red</b> = glute max (primary) · <i>orange</i> = hamstrings/quads (secondary)"},
@@ -2383,6 +2348,7 @@ attachHeads("Leg Press Calf Raise",{
   out:{label:"Toes out",img:"ex_calf_out.jpg",cap:"<b>Toes out</b> · "+R+"outer calf"+O+"hamstrings"},
   "in":{label:"Toes in",img:"ex_calf_in.jpg",cap:"<b>Toes in</b> · "+R+"inner calf"+O+"hamstrings"}
 });
+attachHeads("Seated Calf Raise", exerciseMedia("Leg Press Calf Raise").headImages);
 attachHeads("Cable Curl",{
   outer:{label:"Outer",img:"ex_curl_outer.jpg",cap:"<b>Close / outer</b> lit · "+R+"long head"+O+"forearm"},
   inner:{label:"Inner",img:"ex_curl_inner.jpg",cap:"<b>Wide / inner</b> lit · "+R+"short head"+O+"forearm"},
@@ -3142,13 +3108,28 @@ function drawWeightChart(canvas,entries){
   ctx.fillText(label,lx,ly);
 }
 /* ============================= RECOVER VIEW ============================= */
+function recoveryPhotoSVG(fat, side){
+  var s='<svg class="anat-svg" viewBox="0 0 '+ANAT_W+' '+ANAT_H+'" role="img" aria-label="'+(side==="front"?"Front":"Back")+' recovery">';
+  s+='<image href="anat_'+side+'.jpg" x="0" y="0" width="'+ANAT_W+'" height="'+ANAT_H+'" preserveAspectRatio="xMidYMid meet"/>';
+  MUSCLE_GROUPS.forEach(function(g){
+    var v=0;
+    (g.keys||[]).forEach(function(k){ if ((fat[k]||0)>v) v=fat[k]; });
+    var fill=fatigueColor(v);
+    (g[side]||[]).forEach(function(poly){
+      [false,true].forEach(function(m){
+        s+='<polygon points="'+pts720(poly,m)+'" fill="'+fill+'" fill-opacity=".42"/>';
+      });
+    });
+  });
+  return s+'</svg>';
+}
 function renderRecoverView(){
   var wrap=el('<div class="content"></div>');
   var fat=muscleFatigue();
   wrap.appendChild(el('<div class="rec-note">Computed from your logged sessions: primary muscles take on the most fatigue, secondary half, stabilizers a quarter — decaying over each muscle\'s 36-72h recovery window. Train fresh (green) muscles hard; go lighter on anything red.</div>'));
   wrap.appendChild(el('<div class="maps-row">'+
-    '<div class="map-box"><div class="k">Front</div><div class="svgwrap">'+recoveryMapSVG(fat,"front")+'</div></div>'+
-    '<div class="map-box"><div class="k">Back</div><div class="svgwrap">'+recoveryMapSVG(fat,"back")+'</div></div>'+
+    '<div class="map-box"><div class="k">Front</div><div class="svgwrap">'+recoveryPhotoSVG(fat,"front")+'</div></div>'+
+    '<div class="map-box"><div class="k">Back</div><div class="svgwrap">'+recoveryPhotoSVG(fat,"back")+'</div></div>'+
     '<div class="legend">'+
       '<div><span class="sw" style="background:#22c55e"></span><span class="t">Fresh</span></div>'+
       '<div><span class="sw" style="background:#8b5cf6"></span><span class="t">Almost</span></div>'+
@@ -4920,150 +4901,79 @@ function seedLowerA20261120(){
   store.set(LOWER_A_SEED_FLAG, "1");
 }
 
-function footGlyph(cx, cy, rot){
-  return '<g transform="translate('+cx+' '+cy+') rotate('+rot+')">'+
-    '<ellipse cx="0" cy="8" rx="11" ry="18" fill="#f4f4f5"/>'+
-    '<circle cx="-7.2" cy="-16" r="3.3" fill="#f4f4f5"/>'+
-    '<circle cx="-2.4" cy="-18.6" r="3.1" fill="#f4f4f5"/>'+
-    '<circle cx="2.8" cy="-18.4" r="2.9" fill="#f4f4f5"/>'+
-    '<circle cx="7.2" cy="-16.2" r="2.4" fill="#f4f4f5"/>'+
-  '</g>';
-}
-function plateSVG(left, right){
-  return '<svg viewBox="0 0 160 124" aria-hidden="true">'+
-    '<rect x="8" y="8" width="144" height="108" rx="10" fill="#5b6068" stroke="#2a2c31" stroke-width="3"/>'+
-    '<g fill="#2c2f34"><rect x="74" y="18" width="6" height="14" rx="1"/><rect x="84" y="18" width="6" height="14" rx="1"/>'+
-    '<rect x="74" y="38" width="6" height="14" rx="1"/><rect x="84" y="38" width="6" height="14" rx="1"/>'+
-    '<rect x="74" y="58" width="6" height="14" rx="1"/><rect x="84" y="58" width="6" height="14" rx="1"/></g>'+
-    footGlyph(left.x, left.y, left.rot)+footGlyph(right.x, right.y, right.rot)+
-  '</svg>';
-}
-function sidePressSVG(which){
-  var med=which==="med";
-  return '<svg viewBox="0 0 320 180" aria-hidden="true">'+
-    '<rect width="320" height="180" rx="12" fill="#101014"/>'+
-    '<rect x="16" y="46" width="34" height="104" rx="6" fill="#5c6168"/>'+
-    '<text x="8" y="28" fill="#a1a1aa" font-size="12" font-family="Inter,sans-serif">back pad</text>'+
-    '<circle cx="78" cy="62" r="14" fill="#e7e7ea"/>'+
-    '<rect x="58" y="74" width="78" height="24" rx="12" fill="#d6d6dc"/>'+
-    '<ellipse cx="142" cy="90" rx="20" ry="16" fill="'+(med?"#ef4444":"#d6d6dc")+'"/>'+
-    (med?"":'<ellipse cx="136" cy="80" rx="14" ry="9" fill="#fb923c"/>')+
-    '<path d="M158 86 L214 64" fill="none" stroke="#d6d6dc" stroke-width="16" stroke-linecap="round"/>'+
-    '<path d="M214 64 L252 108" fill="none" stroke="#d6d6dc" stroke-width="14" stroke-linecap="round"/>'+
-    '<rect x="246" y="40" width="58" height="112" rx="6" fill="#6b7078" stroke="#2a2c31" stroke-width="2"/>'+
-    '<text x="256" y="32" fill="#a1a1aa" font-size="12" font-family="Inter,sans-serif">plate</text>'+
-    '<ellipse cx="252" cy="112" rx="7" ry="14" fill="#fafafa"/>'+
-    '<text x="12" y="168" fill="'+(med?"#f05252":"#fb923c")+'" font-size="13" font-weight="700" font-family="Inter,sans-serif">'+(med?"Lie on your side. Glute med drives the press.":"Same setup. Squeeze the upper glute at the end.")+'</text>'+
-  '</svg>';
-}
-function upperSVG(extra){
-  return '<svg viewBox="0 0 120 132" aria-hidden="true"><circle cx="60" cy="18" r="11" fill="#e4e4e7"/>'+
-    '<path d="M42 34 Q60 28 78 34 L84 86 Q60 96 36 86 Z" fill="#d4d4d8"/>'+
-    (extra||"")+'</svg>';
-}
-var POS_STAGE={};
 var POS_MAPS={};
 var POS_BY_EX={};
+var POS_STAGE={};
 function posOption(id, n, name, primary, secondary, detail){
   return {id:id, n:n, name:name, primary:primary, secondary:secondary, detail:detail};
 }
+function photoOpt(id,n,name,primary,secondary,detail,img){
+  var o=posOption(id,n,name,primary,secondary,detail);
+  o.img=img;
+  return o;
+}
 function initPosMaps(){
-  var calfStraight=plateSVG({x:52,y:86,rot:0},{x:108,y:86,rot:0});
-  var calfOut=plateSVG({x:50,y:86,rot:-22},{x:110,y:86,rot:22});
-  var calfIn=plateSVG({x:54,y:86,rot:20},{x:106,y:86,rot:-20});
-  var smithGlute=plateSVG({x:48,y:52,rot:-18},{x:112,y:52,rot:18});
-  var smithQuad=plateSVG({x:64,y:90,rot:-8},{x:96,y:90,rot:8});
-  var smithHam=plateSVG({x:40,y:70,rot:-24},{x:120,y:70,rot:24});
   POS_MAPS.calf={
     title:"Calf raise foot angle",
-    cue:"Balls of the feet low on the plate for a full stretch. Heels in (Glass). Rotate straight, out, and in across 3-4 sets so the whole calf works.",
-    layout:"grid",
+    cue:"Balls of the feet low on the plate for a full stretch. Heels in. Rotate straight, out, and in across the working sets.",
+    layout:"grid", photo:true,
     options:[
-      posOption("straight","1","Toes straight","Gastrocnemius, even","Soleus","Toes point straight up the plate. Even gastrocnemius. Keep the heels in and the stretch full at the bottom."),
-      posOption("out","2","Toes out","Inner calf (medial)","Soleus","Toes rotate out. Shifts more work to the inner calf. Balls of the feet stay low."),
-      posOption("in","3","Toes in","Outer calf (lateral)","Soleus","Toes rotate in. Shifts more work to the outer calf. Do not bounce out of the stretch.")
+      photoOpt("straight","1","Toes straight","Gastrocnemius, even","Soleus","Toes point straight up the plate. Even gastrocnemius. Keep the heels in and the stretch full at the bottom.","ex_calf_straight.jpg"),
+      photoOpt("out","2","Toes out","Inner calf (medial)","Soleus","Toes rotate out. Shifts more work to the inner calf. Balls of the feet stay low.","ex_calf_out.jpg"),
+      photoOpt("in","3","Toes in","Outer calf (lateral)","Soleus","Toes rotate in. Shifts more work to the outer calf. Do not bounce out of the stretch.","ex_calf_in.jpg")
     ]
   };
-  POS_STAGE.calf={straight:calfStraight, out:calfOut, "in":calfIn};
-  POS_MAPS.calf.options[0].svg=calfStraight;
-  POS_MAPS.calf.options[1].svg=calfOut;
-  POS_MAPS.calf.options[2].svg=calfIn;
   POS_MAPS.sidepress={
     title:"One-leg side press",
-    cue:"Charles Glass style, on this Life Fitness leg press. Lie on your side on the back pad. Working foot on the plate. Press through the heel.",
-    layout:"stack",
+    cue:"Charles Glass style, on the leg press. Lie on your side on the back pad. Working foot on the plate. Press through the heel.",
+    layout:"grid", photo:true,
     options:[
-      posOption("med","1","Side-lying press","Glute med / upper outer hip","Glute max","Lie sideways on the back pad. The working leg presses while the other leg stays along the pad. This is the glute-med bias."),
-      posOption("max","2","Heel-in squeeze","Upper glute","Glute med","Same side-lying setup. Keep the heel in and squeeze the upper glute at the end of the press. Hips stay on the pad.")
+      photoOpt("med","1","Side-lying press","Glute med / upper outer hip","Glute max","Lie sideways on the back pad. The working leg presses while the other leg stays along the pad.","ex_abduct_upper.jpg"),
+      photoOpt("max","2","Heel-in squeeze","Upper glute","Glute med","Same side-lying setup. Keep the heel in and squeeze the upper glute at the end of the press. Hips stay on the pad.","ex_legpress_glut_upper.jpg")
     ]
   };
-  POS_STAGE.sidepress={med:sidePressSVG("med"), max:sidePressSVG("max")};
   POS_MAPS.smith={
     title:"Smith squat stance",
-    cue:"Stance guide for the Smith (Body Masters multi-press). Nov 20 was feet forward, toes out, glute focus. The other two stances are the guide, not extra sets from that day.",
-    layout:"grid",
+    cue:"Stance guide for the Smith. Feet forward and toes out is the glute stance. The other two stances are the guide.",
+    layout:"grid", photo:true,
     options:[
-      posOption("glute","1","Glute","Glutes","Adductors","Feet forward on the platform, toes out. Sit down between the hips. This is the glute stance."),
-      posOption("quad","2","Quad","Quads","Glutes","Feet lower and a bit narrower. More knee bend, more quad. Keep the heels down."),
-      posOption("ham","3","Hamstring","Hamstrings","Glutes","Wider stance, toes out, sit back. The hinge loads the hamstrings with the glutes.")
+      photoOpt("glute","1","Glute","Glutes","Adductors","Feet forward on the platform, toes out. Sit down between the hips.","ex_squat.jpg"),
+      photoOpt("quad","2","Quad","Quads","Glutes","Feet lower and a bit narrower. More knee bend, more quad. Keep the heels down.","ex_squat_outer.jpg"),
+      photoOpt("ham","3","Hamstring","Hamstrings","Glutes","Wider stance, toes out, sit back. The hinge loads the hamstrings with the glutes.","ex_rdl_hinge.jpg")
     ]
   };
-  POS_MAPS.smith.options[0].svg=smithGlute;
-  POS_MAPS.smith.options[1].svg=smithQuad;
-  POS_MAPS.smith.options[2].svg=smithHam;
-  function armHot(cx, cy, color){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="8" ry="14" fill="'+color+'"/>'; }
   POS_MAPS.biceps={
     title:"Biceps grip and arm position",
-    cue:"Long head is the outer biceps. Short head is the inner biceps. Hammer / neutral hits brachialis and brachioradialis for thickness.",
-    layout:"grid",
+    cue:"Long head is the outer biceps. Short head is the inner biceps. Hammer / neutral hits brachialis.",
+    layout:"grid", photo:true,
     options:[
-      posOption("close","1","Close grip","Long head (outer)","Short head","Hands closer than shoulder width. The outer biceps (long head) does more of the curl."),
-      posOption("wide","2","Wide grip","Short head (inner)","Long head","Hands wider than the shoulders. The inner biceps (short head) does more."),
-      posOption("behind","3","Arms behind","Long head stretch","Short head","Incline curl. The arm is behind the body, so the long head starts stretched."),
-      posOption("front","4","Arms in front","Short head","Brachialis","Preacher or spider. The arm is in front of the body, so the short head works hardest."),
-      posOption("hammer","5","Hammer / neutral","Brachialis","Brachioradialis","Palms face each other. Builds the muscle under the biceps and the top of the forearm.")
+      photoOpt("close","1","Close grip","Long head (outer)","Short head","Hands closer than shoulder width. The outer biceps does more of the curl.","ex_curl_outer.jpg"),
+      photoOpt("wide","2","Wide grip","Short head (inner)","Long head","Hands wider than the shoulders. The inner biceps does more.","ex_curl_inner.jpg"),
+      photoOpt("behind","3","Arms behind","Long head stretch","Short head","Incline curl. The arm is behind the body, so the long head starts stretched.","ex_curl_outer.jpg"),
+      photoOpt("front","4","Arms in front","Short head","Brachialis","Preacher or spider. The arm is in front of the body.","ex_curl_inner.jpg"),
+      photoOpt("hammer","5","Hammer / neutral","Brachialis","Brachioradialis","Palms face each other.","ex_hammer_curl.jpg")
     ]
   };
-  var biSvg={
-    close:upperSVG('<path d="M40 48 L48 96" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M80 48 L72 96" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(36,62,"#f05252")+armHot(84,62,"#f05252")),
-    wide:upperSVG('<path d="M38 46 L22 96" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M82 46 L98 96" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(34,64,"#f05252")+armHot(86,64,"#f05252")),
-    behind:upperSVG('<path d="M48 50 L36 28 L28 48" fill="none" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(40,42,"#f05252")+'<text x="8" y="118" fill="#a1a1aa" font-size="10" font-family="Inter,sans-serif">arm behind</text>'),
-    front:upperSVG('<path d="M70 48 L96 78" fill="none" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(78,58,"#f05252")+'<text x="8" y="118" fill="#a1a1aa" font-size="10" font-family="Inter,sans-serif">arm in front</text>'),
-    hammer:upperSVG('<path d="M36 46 L28 100" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><rect x="20" y="98" width="16" height="10" rx="2" fill="#e4e4e7"/><path d="M84 46 L92 100" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><rect x="84" y="98" width="16" height="10" rx="2" fill="#e4e4e7"/>'+armHot(30,78,"#f05252")+'<ellipse cx="26" cy="96" rx="7" ry="8" fill="#fb923c"/>')
-  };
-  POS_MAPS.biceps.options.forEach(function(o){ o.svg=biSvg[o.id]; });
   POS_MAPS.triceps={
     title:"Triceps head",
-    cue:"Where the upper arm sits picks the head. Overhead is the long head. Pushdowns are the horseshoe. Reverse grip is the medial head.",
-    layout:"grid",
+    cue:"Overhead is the long head. Pushdowns are the horseshoe. Reverse grip is the medial head.",
+    layout:"grid", photo:true,
     options:[
-      posOption("overhead","1","Overhead","Long head","Lateral + medial","Arms up. The long head is the biggest head, on the back of the arm, and it gets the stretch."),
-      posOption("push","2","Rope or bar pushdown","Lateral + medial","Long head","Upper arm pinned at your side. Rope or straight bar builds the horseshoe."),
-      posOption("reverse","3","Reverse / underhand","Medial head","Lateral","Underhand pushdown. The medial head, near the elbow, does the extra work.")
+      photoOpt("overhead","1","Overhead","Long head","Lateral + medial","Arms up. The long head gets the stretch.","ex_overhead_ext.jpg"),
+      photoOpt("push","2","Rope or bar pushdown","Lateral + medial","Long head","Upper arm pinned at your side.","ex_tri_lateral.jpg"),
+      photoOpt("reverse","3","Reverse / underhand","Medial head","Lateral","Underhand pushdown. The medial head, near the elbow, does the extra work.","ex_tri_medial.jpg")
     ]
   };
-  var triSvg={
-    overhead:upperSVG('<path d="M46 40 L40 16" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M74 40 L80 16" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(42,30,"#f05252")),
-    push:upperSVG('<path d="M40 44 L34 108" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M80 44 L86 108" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(34,70,"#f05252")+'<ellipse cx="34" cy="96" rx="7" ry="8" fill="#fb923c"/>'),
-    reverse:upperSVG('<path d="M40 44 L36 108" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M34 104 L48 112" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round"/>'+'<ellipse cx="40" cy="96" rx="8" ry="8" fill="#f05252"/>')
-  };
-  POS_MAPS.triceps.options.forEach(function(o){ o.svg=triSvg[o.id]; });
   POS_MAPS.shoulders={
     title:"Shoulder position",
-    cue:"Front, side, and rear delt. The hand and elbow path is what picks the head. Thumbs stay neutral on laterals — do not pour the weight.",
-    layout:"grid",
+    cue:"Front, side, and rear delt. The hand and elbow path picks the head. Thumbs stay neutral on laterals.",
+    layout:"grid", photo:true,
     options:[
-      posOption("front","1","Front delt","Front delt","Side delt","Overhead press and front raise. The arm comes forward, in front of the shoulder."),
-      posOption("side","2","Side delt","Side delt","Rotator cuff","Lateral raise. Slight lean, lead with the elbows, thumbs neutral. A cable lateral from behind the body is the same head."),
-      posOption("rear","3","Rear delt","Rear delt","Rhomboids","Reverse pec deck, face pull, or bent-over raise. Palms down or neutral, and pull wide.")
+      photoOpt("front","1","Front delt","Front delt","Side delt","The arm comes forward, in front of the shoulder.","ex_incline_upper.jpg"),
+      photoOpt("side","2","Side delt","Side delt","Rotator cuff","Lateral raise. Slight lean, lead with the elbows, thumbs neutral.","ex_lateral_raise.jpg"),
+      photoOpt("rear","3","Rear delt","Rear delt","Rhomboids","Face pull or bent-over raise. Palms down or neutral, and pull wide.","ex_face_pull.jpg")
     ]
   };
-  var shSvg={
-    front:upperSVG('<path d="M78 42 L104 70" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(82,46,"#f05252")),
-    side:upperSVG('<path d="M36 46 L8 58" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M84 46 L112 58" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(28,50,"#f05252")+armHot(92,50,"#f05252")),
-    rear:upperSVG('<path d="M36 48 L14 78" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/><path d="M84 48 L106 78" stroke="#d4d4d8" stroke-width="10" stroke-linecap="round"/>'+armHot(30,52,"#f05252")+armHot(90,52,"#f05252"))
-  };
-  POS_MAPS.shoulders.options.forEach(function(o){ o.svg=shSvg[o.id]; });
   function headMap(id, title, cue, options){
     POS_MAPS[id]={title:title, cue:cue, layout:"grid", photo:true, options:options};
   }
@@ -5124,11 +5034,55 @@ function initPosMaps(){
     "Bench Reverse Crunch":["core"],
     "Cable Crunch":["core"]
   };
+  function tag(mapId,id,stance,foot,arm,grip){
+    var map=POS_MAPS[mapId]; if(!map) return;
+    map.options.forEach(function(o){
+      if(o.id!==id) return;
+      o.stance=stance; o.foot=foot; o.arm=arm; if(grip) o.grip=grip;
+    });
+  }
+  tag("chest","upper","Bench about 30 degrees","Feet flat","Elbows near 45 degrees, lower to the upper chest","Dumbbells, wrists stacked");
+  tag("chest","mid","Flat bench or flat fly","Feet flat","Elbows under the wrists, squeeze at the sternum","Dumbbells or handles");
+  tag("chest","lower","Decline, or a high-to-low cable","Feet planted","Hands finish lower than the shoulders","Dumbbells or cable handles");
+  tag("quads","outer","Narrower stance","Toes straight, heels down","Hands on the handles or bar","Light hold, or overhand on the bar");
+  tag("quads","vmo","Shoulder-width stance","Heels up a little, knees travel over the toes","Hands on the handles","Light hold");
+  tag("quads","rf","Leg extension seat, or a deep squat","Pad on the shin, or heels down","Hands on the handles","Light hold");
+  tag("hams","hinge","Hips back, soft knees, flat back","Hip width, toes neutral","Bar slides down the legs","Overhand, just outside the thighs");
+  tag("hams","in","Hips square on the curl","Toes turned in","Hands on the handles","Light hold");
+  tag("hams","out","Hips square on the curl","Toes turned out","Hands on the handles","Light hold");
+  tag("glutes","upper","Knees travel out","Feet flat, or one foot on the plate","Hands on the handles","Light hold");
+  tag("glutes","mid","Ribs down, pause at the top","Feet flat, shins vertical at the top","Hands on the bar in the hip crease","Overhand, bar padded");
+  tag("glutes","low","Deep hip bend, then drive through","Feet high and wide, or hip width","Hands on the handles or the bar","Light hold, or overhand");
+  tag("back","lats","Tall, or hinged with a flat back","Feet planted","Elbows tight to the ribs, drive toward the hip","Overhand or underhand");
+  tag("back","upper","Tall, or hinged with a flat back","Feet planted","Elbows flare 45 to 60 degrees, pull to mid-chest","Wide overhand");
+  tag("core","side","Hips up in one line","Feet stacked","Elbow under the shoulder","Fist or flat palm");
+  tag("core","upper","Ribs curl toward the belt, hips still","Feet quiet","Rope by the ears, or hands behind the head","Rope, or hands on the bench");
+  tag("core","lower","Pelvis curls, no swing","Knees bent over the hips","Hold the bench behind the head","Hands on the top edge");
+  tag("calf","straight","Knees soft","Toes straight, balls of the feet low","Hands on the handles","Light hold");
+  tag("calf","out","Knees soft","Toes rotated out, balls of the feet low","Hands on the handles","Light hold");
+  tag("calf","in","Knees soft","Toes rotated in, balls of the feet low","Hands on the handles","Light hold");
+  tag("smith","glute","Sit down between the hips","Feet forward, toes out","Hands on the bar, elbows under it","Overhand");
+  tag("smith","quad","More knee bend","Feet lower and narrower, heels down","Hands on the bar","Overhand");
+  tag("smith","ham","Sit back into the hinge","Wider stance, toes out","Hands on the bar","Overhand");
+  tag("biceps","close","Stand tall","Hip width","Elbows at your sides","Hands closer than the shoulders");
+  tag("biceps","wide","Stand tall","Hip width","Elbows at your sides","Hands wider than the shoulders");
+  tag("biceps","behind","Incline seat, arm behind the body","Feet flat","Upper arm stays behind the torso","Underhand dumbbells");
+  tag("biceps","front","Preacher or spider, arm in front","Feet flat","Upper arm stays in front of the body","Underhand");
+  tag("biceps","hammer","Stand tall","Hip width","Elbows at your sides","Palms face each other");
+  tag("triceps","overhead","Face away, ribs down","Split stance or hip width","Elbows point forward, upper arms still","Rope behind the head");
+  tag("triceps","push","Stand tall, slight lean","Hip width","Elbows pinned at your sides","Rope or bar");
+  tag("triceps","reverse","Stand tall","Hip width","Elbows pinned","Underhand grip");
+  tag("shoulders","front","Stand or sit tall","Feet flat","Arm comes forward, in front of the shoulder","Dumbbells, neutral or overhand");
+  tag("shoulders","side","Slight lean","Hip width","Elbows lead out to shoulder height","Neutral thumbs, do not pour");
+  tag("shoulders","rear","Stand tall, or hinge slightly","Hip width","Pull wide, elbows high","Palms down or neutral");
+  tag("sidepress","med","Lie on your side on the back pad","Working foot on the plate, other leg along the pad","Press through the heel","Hands hold the pad");
+  tag("sidepress","max","Same side-lying setup, hips on the pad","Heel stays in","Squeeze the upper glute at the end","Hands hold the pad");
 }
 function headShot(exerciseName, opt){
   var m=exerciseMedia(exerciseName);
   var spec=headSpec(m, opt.id);
   if (spec&&spec.img) return {src:spec.img, cap:spec.label||opt.name};
+  if (opt&&opt.img) return {src:opt.img, cap:opt.name};
   if (m&&m.img) return {src:m.img, cap:opt.name};
   return null;
 }
@@ -5148,6 +5102,7 @@ function positionMapHTML(exerciseName){
       map.options.forEach(function(o,i){
         h+='<button type="button" class="pos-opt'+(i===0?" on":"")+'" data-id="'+esc(o.id)+'" data-detail="'+esc(o.detail)+'">';
         h+='<div class="pos-h"><span class="pos-num">'+esc(o.n)+'</span><span class="pos-name">'+esc(o.name)+'</span></div>';
+        h+=optSetupHTML(o);
         h+='<div class="pos-pri">'+esc(o.primary)+' (primary)</div>';
         if (o.secondary) h+='<div class="pos-sec">'+esc(o.secondary)+' (secondary)</div>';
         h+='</button>';
@@ -5157,10 +5112,9 @@ function positionMapHTML(exerciseName){
       h+='<div class="pos-grid">';
       map.options.forEach(function(o,i){
         h+='<button type="button" class="pos-opt'+(i===0?" on":"")+'" data-id="'+esc(o.id)+'" data-detail="'+esc(o.detail)+'">';
-        if (map.photo){
-          var shot=headShot(exerciseName, o);
-          if (shot) h+='<img class="pos-photo" src="'+shot.src+'" alt="'+esc(o.name)+'"><div class="cap">'+esc(shot.cap)+'</div>';
-        } else h+=(o.svg||"");
+        var shot=headShot(exerciseName, o);
+        if (shot) h+='<img class="pos-photo" src="'+shot.src+'" alt="'+esc(o.name)+'"><div class="cap">'+esc(shot.cap)+'</div>';
+        h+=optSetupHTML(o);
         h+='<div class="pos-h"><span class="pos-num">'+esc(o.n)+'</span><span class="pos-name">'+esc(o.name)+'</span></div>';
         h+='<div class="pos-pri">'+esc(o.primary)+'</div>';
         if (o.secondary) h+='<div class="pos-sec">'+esc(o.secondary)+'</div>';
@@ -5186,17 +5140,6 @@ function wirePositionMap(root){
       });
     });
   });
-}
-function sideFrame(inner){
-  return '<svg class="coach-side" viewBox="0 0 340 200" role="img">'+
-    '<defs><marker id="coachArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e4e4e7"/></marker></defs>'+
-    '<rect width="340" height="200" fill="#101014"/>'+inner+'</svg>';
-}
-function coachArrow(x1,y1,x2,y2){
-  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e4e4e7" stroke-width="3" marker-end="url(#coachArr)"/>';
-}
-function coachDash(d){
-  return '<path d="'+d+'" fill="none" stroke="#f4b740" stroke-width="3" stroke-dasharray="7 5"/>';
 }
 var COACH={
   "Face Pull":{
@@ -5275,85 +5218,6 @@ var COACH={
     dont:["Swing the torso","Let the elbows move forward","Turn it into a front raise"]
   }
 };
-function sidePoseSVG(spec){
-  var kind=spec.side;
-  if (kind==="hip") return sideFrame(
-    '<line x1="16" y1="172" x2="324" y2="172" stroke="#3f3f46" stroke-width="4"/>'+
-    '<rect x="36" y="124" width="128" height="16" rx="4" fill="#52525b"/>'+
-    '<text x="78" y="116" fill="#a1a1aa" font-size="11" font-family="Inter,sans-serif">bench</text>'+
-    '<circle cx="58" cy="118" r="12" fill="#e4e4e7"/>'+
-    '<path d="M70 122 Q110 112 156 78" fill="none" stroke="#d4d4d8" stroke-width="18" stroke-linecap="round"/>'+
-    '<ellipse cx="112" cy="108" rx="18" ry="9" fill="#fb923c"/>'+
-    '<text x="70" y="98" fill="#fed7aa" font-size="12" font-weight="700" font-family="Inter,sans-serif">low back</text>'+
-    '<ellipse cx="158" cy="74" rx="22" ry="15" fill="#f05252"/>'+
-    '<text x="184" y="70" fill="#fecaca" font-size="13" font-weight="700" font-family="Inter,sans-serif">glutes</text>'+
-    '<path d="M164 90 L220 156" fill="none" stroke="#d4d4d8" stroke-width="16" stroke-linecap="round"/>'+
-    '<path d="M220 156 L280 156" fill="none" stroke="#d4d4d8" stroke-width="14" stroke-linecap="round"/>'+
-    coachDash("M158,140 Q186,108 158,74")+
-    coachArrow(158,58,158,24)+
-    '<text x="166" y="28" fill="#fecaca" font-size="13" font-weight="700" font-family="Inter,sans-serif">drive up</text>'
-  );
-  if (kind==="legpress") return sideFrame(
-    '<polygon points="28,36 78,150 58,162 16,48" fill="#52525b"/>'+
-    '<text x="20" y="28" fill="#a1a1aa" font-size="11" font-family="Inter,sans-serif">pad</text>'+
-    '<circle cx="48" cy="58" r="11" fill="#e4e4e7"/>'+
-    '<path d="M58 78 L120 132" fill="none" stroke="#d4d4d8" stroke-width="16" stroke-linecap="round"/>'+
-    '<ellipse cx="92" cy="112" rx="16" ry="10" fill="#f05252"/>'+
-    '<text x="112" y="148" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">glutes</text>'+
-    '<path d="M118 120 L196 78" fill="none" stroke="#f05252" stroke-width="16" stroke-linecap="round"/>'+
-    '<text x="150" y="70" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">quads</text>'+
-    '<ellipse cx="70" cy="96" rx="12" ry="8" fill="#fb923c"/>'+
-    '<text x="24" y="188" fill="#fed7aa" font-size="12" font-weight="700" font-family="Inter,sans-serif">low back stays on the pad</text>'+
-    '<rect x="230" y="40" width="86" height="120" rx="8" fill="#6b7078" stroke="#2a2c31" stroke-width="3"/>'+
-    '<text x="252" y="34" fill="#a1a1aa" font-size="11" font-family="Inter,sans-serif">sled</text>'+
-    coachDash("M250,90 L318,90")+
-    coachArrow(140,110,210,78)+
-    '<text x="214" y="78" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">press</text>'
-  );
-  if (kind==="rdl") return sideFrame(
-    '<line x1="20" y1="176" x2="300" y2="176" stroke="#3f3f46" stroke-width="4"/>'+
-    '<circle cx="168" cy="36" r="12" fill="#e4e4e7"/>'+
-    '<path d="M160 50 L92 118" fill="none" stroke="#d4d4d8" stroke-width="16" stroke-linecap="round"/>'+
-    '<ellipse cx="108" cy="108" rx="14" ry="8" fill="#fb923c"/>'+
-    '<text x="118" y="104" fill="#fed7aa" font-size="12" font-weight="700" font-family="Inter,sans-serif">low back</text>'+
-    '<path d="M92 118 L92 176" fill="none" stroke="#d4d4d8" stroke-width="16" stroke-linecap="round"/>'+
-    '<ellipse cx="100" cy="148" rx="8" ry="18" fill="#f05252"/>'+
-    '<text x="112" y="152" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">hamstrings</text>'+
-    '<rect x="78" y="126" width="18" height="8" rx="2" fill="#f4b740"/>'+
-    coachDash("M86,70 L86,168")+
-    coachArrow(92,112,36,112)+
-    '<text x="8" y="104" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">hips back</text>'+
-    '<text x="150" y="188" fill="#f4b740" font-size="12" font-family="Inter,sans-serif">bar stays on the legs</text>'
-  );
-  if (kind==="face") return sideFrame(
-    '<rect x="18" y="40" width="28" height="120" rx="4" fill="#52525b"/>'+
-    '<text x="14" y="32" fill="#a1a1aa" font-size="11" font-family="Inter,sans-serif">cable</text>'+
-    '<circle cx="188" cy="48" r="13" fill="#e4e4e7"/>'+
-    '<path d="M180 64 L168 150" fill="none" stroke="#d4d4d8" stroke-width="18" stroke-linecap="round"/>'+
-    '<path d="M172 78 L120 96 L150 70" fill="none" stroke="#d4d4d8" stroke-width="12" stroke-linecap="round"/>'+
-    '<ellipse cx="156" cy="74" rx="14" ry="10" fill="#f05252"/>'+
-    '<text x="176" y="78" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">rear delt</text>'+
-    '<ellipse cx="176" cy="62" rx="12" ry="7" fill="#fb923c"/>'+
-    '<text x="200" y="60" fill="#fed7aa" font-size="12" font-weight="700" font-family="Inter,sans-serif">trap</text>'+
-    coachDash("M46,78 L150,70")+
-    coachArrow(70,84,140,74)+
-    '<text x="70" y="118" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">pull to the face, elbow high</text>'
-  );
-  return sideFrame(
-    '<line x1="24" y1="176" x2="220" y2="176" stroke="#3f3f46" stroke-width="4"/>'+
-    '<circle cx="120" cy="36" r="13" fill="#e4e4e7"/>'+
-    '<path d="M120 50 L112 150" fill="none" stroke="#d4d4d8" stroke-width="18" stroke-linecap="round"/>'+
-    '<path d="M116 78 L116 132" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="4 4"/>'+
-    '<path d="M116 128 L168 96" fill="none" stroke="#d4d4d8" stroke-width="12" stroke-linecap="round"/>'+
-    '<ellipse cx="128" cy="96" rx="12" ry="16" fill="#f05252"/>'+
-    '<text x="146" y="100" fill="#fecaca" font-size="12" font-weight="700" font-family="Inter,sans-serif">biceps / brachialis</text>'+
-    '<ellipse cx="124" cy="70" rx="12" ry="8" fill="#fb923c"/>'+
-    '<text x="146" y="68" fill="#fed7aa" font-size="12" font-weight="700" font-family="Inter,sans-serif">front delt</text>'+
-    coachDash("M116,132 Q150,150 176,96")+
-    coachArrow(150,120,172,96)+
-    '<text x="24" y="188" fill="#a1a1aa" font-size="12" font-family="Inter,sans-serif">elbow stays on the dashed line</text>'
-  );
-}
 if (!COACH["Face Pull"].side) COACH["Face Pull"].side="face";
 function coachListHTML(items, yes){
   return "<ul>"+items.map(function(t){
@@ -5399,8 +5263,10 @@ function renderCoachView(){
   wrap.appendChild(tg);
   wrap.appendChild(el('<div class="coach-legend"><span><b class="p">Red</b> muscle to feel</span><span><b class="s">Orange</b> muscle taking over</span><span>Arrow = pull · dashed = weight path</span></div>'));
   var fig=el('<div class="coach-fig"></div>');
-  if (view==="side") fig.innerHTML=sidePoseSVG(spec);
-  else fig.innerHTML=anatomySVG(view, "muscle", null, null, {paint:spec.paint||{}, overlays:spec.overlays||{}});
+  if (view==="side"){
+    var media=exerciseMedia(state.coachEx);
+    fig.innerHTML=media&&media.img?'<img class="pos-photo" src="'+media.img+'" alt="'+esc(state.coachEx)+' form">':anatomySVG("front","muscle",null,null,{paint:spec.paint||{}});
+  } else fig.innerHTML=anatomySVG(view, "muscle", null, null, {paint:spec.paint||{}, overlays:spec.overlays||{}});
   wrap.appendChild(fig);
   var hint=(spec.viewHint&&spec.viewHint[view])||"";
   if (view!=="side" && !coachViewHasTarget(spec, view) && !hint) hint="The target muscle is on another view. Flip Front, Back, or Side.";
@@ -6256,7 +6122,15 @@ function m165HeadCheck(){
   var be=exerciseMedia("45° Back Extension (glute-focused)");
   var pdOk=!!(pd && pd.img==="ex_pulldown_lats.jpg" && pd.headImages && pd.headImages.upper && pulldown.indexOf("ex_pulldown_lats.jpg")>=0 && pulldown.indexOf("ex_pulldown_upper.jpg")>=0);
   var beOk=!!(be && be.headImages && be.headImages.hinge && be.headImages.low && positionMapHTML("45° Back Extension (glute-focused)").indexOf("ex_backext_glut_mid.jpg")>=0);
-  window.__m165HeadOk=!!(calf && bi && tri && maps && noStick && has && keeps && noFig && chestPhoto && pdOk && beOk);
+  var figLeft=0, setupMiss=[];
+  DAYS.forEach(function(d){ d.exercises.forEach(function(ex){
+    if(!SETUP[ex.name]||!SETUP[ex.name].stance||!SETUP[ex.name].foot||!SETUP[ex.name].arm) setupMiss.push(ex.name);
+    if(positionMapHTML(ex.name).indexOf("<svg")>=0) figLeft++;
+  }); });
+  var bench=exerciseMedia("Dumbbell Bench Press");
+  var benchOk=!!(bench&&bench.headImages&&bench.headImages.upper.img==="ex_bench_upper.jpg"&&bench.headImages.mid.img==="ex_bench_mid.jpg"&&bench.headImages.lower.img==="ex_bench_lower.jpg");
+  window.__m165HeadOk=!!(calf && bi && tri && maps && noStick && has && keeps && noFig && chestPhoto && pdOk && beOk && !figLeft && !setupMiss.length && benchOk);
+  if (setupMiss.length||figLeft) console.error("setup or figure check", setupMiss, figLeft);
   if (!window.__m165HeadOk) console.error("head check failed", calf, bi, tri, !!maps, noStick, has, keeps);
 }
 m165HeadCheck();
