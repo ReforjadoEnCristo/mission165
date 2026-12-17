@@ -1080,181 +1080,199 @@ function X(n,eq,pat,pr,P,S,T,sets,reps,rest,tempo,why,joint,setup,mist,inj,alt){
   return {name:n,equip:eq,pattern:pat,priority:pr,primary:P,secondary:S,stabilizers:T,sets:sets,reps:reps,rest:rest,tempo:tempo,why:why,joint:joint,setup:setup,mistakes:mist,injury:inj,alt:alt};
 }
 var DAYS=[
-{id:1,title:"Lower A — Glute & Quad Strength",sub:"Hip Thrust / Squat · Friday",exercises:[
-X("Banded Barbell Hip Thrust","Barbell + Bench + Mini Band","Hip Extension — Primary Glute (Heavy)",5,["glute_max"],["glute_med","hamstrings"],["glute_min","adductors","core"],3,"6-8","120s","1-2-1-0",
-"Your heaviest glute lift. The mini band above the knees makes the deep glute layers (glute med/min and hip rotators under the glute max) work to keep the knees out, so the whole glute is trained, not just the top layer. You hit 270 x 10 last phase, so go heavier and drop to 6-8 reps. 3 hard sets is plenty: this is your main glute lift of the week.",
-"Hip extension with a posterior pelvic tilt at lockout; band adds hip abduction/external rotation.",
-["Upper back on the bench edge, bar padded in the hip crease, band just above the knees","Feet flat, shins vertical at the top","Push the knees out against the band the whole rep","Hold the top for 2 seconds and squeeze hard (paused hip thrust)"],
-["Knees caving in as the weight gets heavy","Arching the low back instead of tucking the pelvis","Bouncing off the floor"],
-"Do 2 lighter warm-up sets first. Use a bar pad and keep the ribs down.","Same lift without the band, or Smith machine hip thrust."),
-X("Barbell Back Squat","Barbell + Squat Rack","Squat — Primary Glute / Quad",5,["glute_max","quads"],["adductors","vastus_int","hamstrings"],["erectors","core","deep_core"],3,"8-10","120s","3-1-1-0",
-"The big strength builder for thighs and glutes. Going deep loads the glutes at full stretch, the vastus intermedius (the deep quad under the rectus femoris) works hard, and holding the bar builds the upper back and spinal erectors. Now 8-10 reps: pick a weight you could squat about 12 times.",
-"Hip and knee flexion/extension under a loaded spine.",
-["Bar on the upper back, feet shoulder-width, toes slightly out","Big breath, brace the core, chest up","Sit down between the hips to at least parallel","Drive up through the whole foot"],
-["Knees caving in","Chest dropping so the hips shoot up first","Cutting depth to add weight"],
-"Warm up with 2-3 ramp-up sets and use the safety arms.","Hammer Strength ground-base squat machine or Smith machine squat."),
-X("Deep Leg Press","Life Fitness Linear Leg Press","Squat — Primary Glute / Quad",5,["quads","glute_max"],["vastus_int","adductors","hamstrings"],["core"],2,"8-10","90-120s","3-1-1-0",
-"Keep pushing this one. You went from 210 to 400 in three weeks. Feet a little high and wide with a deep range loads the glutes at the stretch and the deep quad, with the back fully supported. Pair each set with the calf raise below.",
-"Hip and knee flexion/extension with the back supported.",
-["Feet shoulder-width or a bit wider, mid-to-high on the plate","Lower until the hips are just about to tuck under","Keep the hips glued to the pad","Drive through the whole foot, stop just short of lockout"],
-["Hips peeling off the pad at the bottom","Locking the knees hard","Cutting depth to move more weight"],
-"Keep the range where the pelvis stays flat on the pad.","Iso-lateral leg press or Hammer Strength squat machine."),
-X("Leg Press Calf Raise","Life Fitness Linear Leg Press","Ankle Plantarflexion (straight knee)",3,["calves"],["soleus"],["tibialis","core"],3,"12-15","45s","2-1-2-1",
-"Do this between your leg press sets so you save time. The straight-knee position hits the gastrocnemius (the big outer calf muscle) and the soleus under it. Use a weight you can control, not the full leg press load.",
-"Ankle plantarflexion with the knees extended.",
-["Balls of the feet on the lower edge of the plate","Knees soft but straight","Full stretch at the bottom, rise high and pause","Lower slowly"],
-["Bouncing out of the bottom","Short range at the top","Bending the knees"],
-"Low risk. Keep the knees soft, never locked hard.","Standing calf raise with plates."),
-X("Bench Reverse Crunch","Flat Bench","Spinal Flexion — Lower Abs",3,["core"],["deep_core"],["lats"],3,"12-15","45s","2-1-2-0",
-"Curls the pelvis toward the ribs to work the lower abs and the deep transverse abdominis that pulls your belly flat.",
-"Posterior pelvic tilt with hip flexion.",
-["Lie on the bench holding the top edge behind your head","Knees bent over the hips","Curl the pelvis up, do not just swing the legs","Lower for 2 seconds"],
-["Swinging the legs","Using momentum","Rushing the lowering"],
-"Keep it slow; stop when you lose control of the lowering.","Floor reverse crunch or captain's chair knee raise.")
+{id:1,title:"Lower A — Glutes & Quads",sub:"Hip Thrust / Leg Press · Friday",exercises:[
+X("Banded Barbell Hip Thrust","Barbell + Bench + Mini Band","Hip Extension — Primary Glute (Heavy)",5,["glute_max"],["glute_med","hamstrings"],["glute_min","adductors","core"],4,"6-8","120s","1-2-2-0",
+"Your main glute lift. Toes turned slightly out, a 2-second squeeze at the top, a moderate weight you can pause with, and good depth every rep. The mini band keeps the deep glute layers working too. Same lift for all 8 weeks: add reps, then weight.",
+"Hip extension with a posterior pelvic tilt at lockout; band adds hip abduction and external rotation.",
+["Upper back on the bench edge, bar padded in the hip crease, band just above the knees","Toes turned slightly out, shins vertical at the top","Push the knees out against the band the whole rep","Pause 2 seconds at the top and squeeze the glutes hard","Lower with good depth, then drive up"],
+["Weight so heavy the pause disappears","Arching the low back instead of tucking the pelvis","Knees caving in","Short range of motion"],
+"Do 2 lighter warm-up sets first. Pad the bar and keep the ribs down.","Smith machine hip thrust, same toes-out position."),
+X("Deep Leg Press","Life Fitness Linear Leg Press","Squat — Glute & Quad (Feet High and Wide)",5,["glute_max","quads"],["adductors","hamstrings","vastus_int"],["core"],3,"10","120s","3-1-1-0",
+"Feet high and wide on the platform shifts the work to the glutes and inner thighs; lower feet shift it to the quads. Keep the hips and butt flat on the pad, push through the heels and pull the toes back slightly.",
+"Hip and knee extension with deep hip flexion at the bottom.",
+["Feet high and wide on the platform, toes slightly out","Hips and butt flat on the pad the whole rep","Lower slowly until the knees are near the chest without the pelvis tucking under","Push from the heels, toes pulled back slightly, stop just short of locking the knees"],
+["Hips lifting or tucking under at the bottom","Locking the knees hard at the top","Feet too low (turns it into a quad lift)","Rushing the lowering"],
+"Stop the depth where the low back stays on the pad.","Smith squat with the feet slightly forward."),
+X("Smith Split Squat","Smith Machine + Bench","Single-Leg — Glute Stretch",4,["glute_max","quads"],["adductors","hamstrings"],["glute_med","core"],2,"8-10/leg","90s","3-1-1-0",
+"Trains each leg alone to even out left and right and loads the glute in the stretch. The Smith track keeps the balance easy so the effort goes to the legs.",
+"Hip and knee extension of the front leg with the rear foot elevated or staggered.",
+["Rear foot behind you (on a bench or staggered), front foot far enough forward that the shin stays near vertical","Chest tall, bar across the upper back","Lower straight down under control","Drive up through the front heel and squeeze the glute at the top"],
+["Front foot too close to the body","Leaning way forward and losing the glute stretch","Pushing off the rear foot"],
+"Start light and keep a hand near the safety stops.","Dumbbell Bulgarian split squat."),
+X("Leg Extension","Iso Leg Extension Machine","Knee Extension — Quad Isolation",3,["quads"],["vastus_int"],[],2,"12-15","60s","2-1-2-0",
+"Finishes the quads without taxing the lower back. Lean back slightly to bias the rectus femoris and squeeze at the top.",
+"Knee extension.",
+["Set the pad just above the ankles, back against the seat","Lean back slightly","Extend fully, squeeze 1 second at the top","Lower for 2 seconds"],
+["Swinging the weight up","Lifting the hips off the seat","Dropping the weight fast"],
+"Keep the knees comfortable; stop short of a hard lockout if they complain.","Single-leg extension."),
+X("Seated Hip Abduction","Seated Hip Abduction Machine","Hip Abduction — Glute Med/Min (Superset A)",4,["glute_med","glute_min"],["glute_max"],["core"],2,"15-20","45s","2-1-2-1",
+"Superset with the kickback below: lean forward from the hips and push out slowly, pause and squeeze at the widest point. No momentum, no riding the stack.",
+"Hip abduction with external rotation.",
+["Lean the torso forward from the hips","Push the pads out slowly","Pause and squeeze at the widest point","Return under control without letting the plates touch"],
+["Bouncing the stack","Sitting upright and letting the hips do all of it","Rushing the reps"],
+"Keep the weight where you feel the outer glute, not the low back.","Banded lateral walk."),
+X("Cable Glute Kickback","Cable Column + Ankle Strap","Hip Extension — Upper/Mid Glute (Superset A)",4,["glute_max"],["hamstrings"],["core","glute_med"],2,"12-15/leg","60s","2-1-2-0",
+"Keep the working leg bent. Drive from mid-foot to heel, go all the way back, and pull only from the glute. Slow and controlled, no swinging.",
+"Hip extension with the knee bent.",
+["Strap on the working ankle, hold the frame, torso slightly up","Leg bent at about 90 degrees","Drive mid-foot to heel straight back","Squeeze the glute at the top for a beat, return slowly"],
+["Swinging the leg","Arching the low back to get range","Using the hamstring to pull instead of the glute"],
+"If the low back takes over, shorten the range and lighten up.","Kickback with a straight leg."),
+X("Smith Calf Raise","Smith Machine + Step/Plate","Calf Raise — Gastrocnemius",3,["calves"],["soleus"],[],2,"12","45s","2-1-2-1",
+"Standing calf work with the knees nearly straight to hit the big calf muscle. Full stretch at the bottom and a pause at the top.",
+"Ankle plantar flexion.",
+["Balls of the feet on the plate, bar on the upper back","Knees nearly straight","Drop the heels for a full stretch","Rise high, pause 1 second, lower slowly"],
+["Bouncing","Short range","Bending the knees"],
+"Stop short of cramping in the foot; adjust the foot angle slightly.","Leg press calf raise.")
 ]},
-{id:2,title:"Upper A — Back, Shoulders & Arms",sub:"Pull / Press · Saturday",exercises:[
-X("Band-Assisted Chin-Up / Pull-Up","Pull-Up Bar + Resistance Band","Vertical Pull (bilateral)",5,["lats"],["biceps","brachialis","rhomboids","rear_delts","traps"],["core","forearms"],3,"5-8","90-120s","1-0-3-0",
-"Your main back-width and arm lift. Use chin-ups (palms toward you) for your first sets to hit the biceps harder, then a pull-up grip. Move to a lighter band when you hit the top of the rep range on every set.",
-"Shoulder adduction/extension with elbow flexion.",
-["Band over the bar and under your knee or foot","Start each rep with the shoulder blades pulled down","Chin over the bar","Lower for a slow 3 seconds"],
-["Kipping or swinging","Half reps from the bottom","Shrugging into the ears"],
-"Warm up the shoulders with a few easy hangs or scapular pulls first.","Assisted pull-up machine or lat pulldown."),
-X("Barbell Bent-Over Row","Barbell","Horizontal Pull (Heavy)",5,["lats","rhomboids","traps"],["rear_delts","biceps","brachialis"],["erectors","core","forearms"],2,"6-8","90-120s","1-1-2-0",
-"Builds the thick part of the back. The rhomboids and middle traps (the layers between your shoulder blades) do the squeeze, and the spinal erectors hold the hinge, which is the back strength you asked for.",
-"Shoulder extension with scapular retraction, hip hinged.",
-["Hinge to about 45 degrees with a flat back, bar below the knees","Pull the bar to your lower ribs","Squeeze the shoulder blades together for a second","Lower with control"],
-["Standing up and jerking the weight","Rounding the back","Pulling with the arms instead of the back"],
-"Brace the core and keep the neck neutral. Drop weight before form breaks.","Landmine T-bar row or chest-supported row."),
-X("Dumbbell Incline Press","Dumbbells + Incline Bench","Upper Chest Push",4,["chest"],["front_delts","triceps"],["rotator_cuff","core"],3,"8-10","90s","2-0-1-0",
-"Builds the upper chest and front shoulder so your upper body matches your legs. The rotator cuff under the shoulder works to keep the joint stable through the press.",
-"Incline horizontal adduction with elbow extension.",
-["Bench at a low-to-moderate incline","Shoulder blades pinned back and down","Lower the dumbbells to the upper chest","Press up and slightly together"],
-["Elbows flared out wide","Bouncing off the chest","Shoulders rolling forward"],
-"Keep the incline moderate and the wrists stacked over the elbows.","Precor incline chest press machine."),
-X("Pec Deck Fly (or Cable Fly)","Pec Deck Machine or Cable Column","Chest Fly (Horizontal Adduction)",3,["chest"],["front_delts"],["rotator_cuff","core"],2,"12-15","60s","2-1-2-0",
-"Isolates the chest with a deep stretch and a hard squeeze in the middle, without needing the triceps. Adds chest size and shape after the press.",
-"Horizontal adduction of the shoulder with the elbow slightly bent.",
-["Seat height so handles are at mid-chest","Soft bend in the elbows, keep it fixed","Bring the hands together in a wide hug, squeeze 1 second","Open slowly to a comfortable stretch"],
-["Bending and straightening the elbows (turns it into a press)","Going too deep and stressing the shoulder","Shrugging the shoulders up"],
-"Stop the stretch where the shoulder feels safe. Light to moderate weight.","Cable fly (high-to-low) or dumbbell fly."),
-X("Face Pull","Cable Column with Rope","Rear Delt / External Rotation",4,["rear_delts","rotator_cuff"],["rhomboids","traps"],["core"],3,"12-15","60s","1-2-2-0",
-"Hits the small deep muscles that hold your shoulder healthy, the rotator cuff (infraspinatus and teres minor) and the rear delts, plus the rhomboids and lower traps. It keeps your shoulders and posture strong as you push heavier. Do 1 light warm-up set before pressing (not counted), then 3 hard sets. Superset with Dumbbell Lateral Raise.",
-"Horizontal abduction with external rotation.",
-["Superset with Dumbbell Lateral Raise: one set of each, then rest","Rope at upper-chest to face height","Pull toward your face, elbows high","Rotate the hands back and apart at the end","Hold a second, return slowly"],
-["Going too heavy and leaning back","Elbows dropping low","Rushing the rep"],
-"Light weight, strict form. This is a quality lift, not a heavy one.","Band pull-apart or rear delt fly."),
-X("Dumbbell Lateral Raise","Dumbbells","Shoulder Abduction",4,["side_delts"],["traps"],["rotator_cuff","core"],4,"12-15","60s","2-0-2-0",
-"Builds the side delts, the muscle that makes shoulders look wide and balances a strong lower body. The supraspinatus (rotator cuff) under it starts the lift. Superset with Face Pull.",
+{id:2,title:"Upper A — Back, Chest, Shoulders & Arms",sub:"Pull / Press · Saturday",exercises:[
+X("Band-Assisted Chin-Up / Pull-Up","Pull-Up Bar + Band (or Lat Pulldown)","Vertical Pull — Lats (Width)",5,["lats"],["biceps","rhomboids","rear_delts"],["core","forearms"],3,"8-10","90s","2-1-2-0",
+"Chest up as you pull, pull wide for the upper lats, and stop the bar at your chin. Shoulders back, no leaning back or forward. If pull-ups are too tough use the band, or switch to a wide-grip pulldown.",
+"Shoulder adduction and extension with scapular depression.",
+["Wide overhand grip, shoulders back and down","Lift the chest toward the bar as you pull","Stop when the bar reaches the chin","Lower under control to a full stretch","No swinging or leaning back"],
+["Pulling with the arms only","Leaning far back","Half reps"],
+"Keep the shoulders packed; stop short of a deep hang if the shoulder pinches.","Wide-grip lat pulldown."),
+X("Cable Row","Seated Cable Row Station","Horizontal Pull — Mid Back",4,["lats","rhomboids"],["rear_delts","biceps"],["erectors","forearms"],3,"10","90s","2-1-2-0",
+"Thickness for the mid back. Lift the chest, pull the elbows back, pause and squeeze, then stretch forward under control.",
+"Scapular retraction with shoulder extension.",
+["Chest up, slight lean-back only","Pull the elbows toward the hips","Squeeze the shoulder blades for a beat","Stretch forward slowly keeping the chest tall"],
+["Rocking the torso","Shrugging the shoulders","Letting the weight yank you forward"],
+"Use straps if the forearm tugs.","Single-arm cable row."),
+X("Dumbbell Incline Press","Incline Bench + Dumbbells","Incline Press — Upper Chest",4,["chest"],["front_delts","triceps"],["rotator_cuff"],3,"8-10","90s","2-0-1-0",
+"Upper chest. Stop each press before the shoulder joint opens too far, keep the elbows around 45 degrees.",
+"Horizontal adduction and flexion with elbow extension.",
+["Bench at about 30 degrees","Shoulder blades pinned back","Lower to a comfortable chest stretch","Press up and in, hands close at the top"],
+["Bench too steep","Elbows flared wide","Bouncing out of the bottom"],
+"If the front of the shoulder complains, narrow the grip and shorten the stretch.","Smith incline press."),
+X("Cable Fly (or Pec Deck)","Cable Crossover Station","Fly — Chest Shape (High-to-Low)",3,["chest"],["front_delts"],["rotator_cuff"],2,"12-15","60s","2-1-2-0",
+"Cables set high, sweep down and in to load the lower and middle chest. Keep a soft bend in the elbows and squeeze at the middle.",
+"Horizontal adduction.",
+["Cables set high, one step forward, slight lean","Soft bend in the elbows","Sweep the hands down and together","Squeeze 1 second, return with control"],
+["Turning it into a press","Going too heavy","Shrugging the shoulders"],
+"Stop the stretch before the shoulder feels pinched.","Pec deck fly."),
+X("Dumbbell Lateral Raise","Dumbbells","Shoulder Abduction — Side Delts (Superset B)",4,["side_delts"],["traps"],["rotator_cuff"],2,"15","45s","2-0-2-0",
+"Superset with the rear-delt fly. Keep the shoulders down and away from the ears, push the arms out and away from the traps, lightly squeeze the blades, and raise about 30 degrees in front of the body.",
 "Shoulder abduction in the scapular plane.",
-["Superset with Face Pull: one set of each, then rest","Dumbbells at your sides, slight bend in the elbows","Raise out to the side to shoulder height","Lead with the elbows, not the hands","Lower for 2 seconds"],
-["Swinging the body","Shrugging the shoulders up","Going too heavy"],
-"Use light weights and slow reps.","Cable lateral raise."),
-X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],3,"12-15","60s","2-0-2-0",
-"Direct arm work for the lateral and medial triceps heads, the deep medial head under the visible part. Bigger triceps are most of the size in your arm.",
-"Elbow extension with the upper arm fixed.",
-["Elbows pinned at your sides","Push the rope down and spread it at the bottom","Squeeze for a second","Let the hands rise only to chest height"],
-["Elbows drifting forward","Leaning over the weight","Bouncing"],
-"Keep the elbows still. Use a lighter weight if they move.","Straight-bar pushdown or dips."),
-X("Dumbbell Hammer Curl","Dumbbells","Elbow Flexion (Neutral Grip)",3,["brachialis","biceps"],["forearms"],["core"],2,"10-12","60s","2-0-2-0",
-"The neutral grip works the brachialis (the muscle under the biceps that pushes it up) and the forearm. Both add thickness to the arm from the side.",
-"Elbow flexion with a neutral forearm.",
-["Palms facing each other, elbows at your sides","Curl up without swinging","Squeeze at the top","Lower under control"],
-["Swinging the torso","Elbows drifting forward","Rushing the lowering"],
-"Keep the upper arms still.","Cross-body hammer curl or EZ-bar curl.")
+["Shoulders pulled down, no shrug","Light squeeze of the shoulder blades","Raise the arms out about 30 degrees forward of the body plane","Lead with the elbows to shoulder height, lower slowly"],
+["Shrugging the traps","Swinging the dumbbells","Going above shoulder height with the traps"],
+"Lighter weight is fine; strict form is the point.","Cable lateral raise."),
+X("Rear Delt Cable Fly","Cable Crossover Station","Reverse Fly — Rear Delts (Superset B)",3,["rear_delts"],["rhomboids"],["rotator_cuff"],2,"15","45s","2-1-2-0",
+"Rear delts balance the shoulder and sharpen the posture. Cross the cables and pull out and back with soft elbows.",
+"Horizontal abduction.",
+["Cross the cables at chest height, soft elbows","Pull the hands out and slightly back","Squeeze the rear shoulders","Return under control"],
+["Using the traps and back","Swinging the torso","Locked straight elbows"],
+"Light weight keeps the load on the rear delts.","Face pull."),
+X("Drag Curl","Barbell or EZ Bar","Curl — Biceps (Superset C)",4,["biceps"],["brachialis","forearms"],["core"],2,"10-12","45s","2-0-2-0",
+"Strict and light. Drag the bar up the body keeping the elbows back to load the biceps long head and spare the forearm.",
+"Elbow flexion with shoulder extension.",
+["Bar close to the body","Pull the elbows back as the bar travels up the torso","Squeeze at the top","Lower slowly along the body"],
+["Swinging the hips","Elbows traveling forward","Too heavy for the forearm"],
+"Keep it light while the forearm recovers.","Cable curl."),
+X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension — Triceps (Superset C)",4,["triceps"],[],["core","forearms"],2,"10-12","60s","2-0-2-0",
+"Rotate the wrist outward at the bottom to bias the outer head of the triceps. Elbows pinned at your sides.",
+"Elbow extension.",
+["Elbows pinned at your sides","Push the rope down and spread it at the bottom, wrists rotating out","Squeeze for a second","Let the hands rise only to chest height"],
+["Elbows flaring out","Leaning over the stack","Using the shoulders"],
+"Keep the ribs down and the weight moderate.","Straight-bar pushdown.")
 ]},
-{id:3,title:"Lower B — Hinge & Hamstrings",sub:"RDL / Curl · Sunday",exercises:[
-X("Smith Romanian Deadlift","Smith Machine (or Barbell)","Hip Hinge — Primary Glute / Hamstring",5,["hamstrings","glute_max"],["adductors","erectors"],["lats","core","forearms","traps"],3,"6-8","120s","3-2-1-0",
-"The best hinge for thick hamstrings and the lower glute where it meets the leg. It also builds the erectors along your spine and the adductor magnus (the big deep inner-thigh muscle) at the stretch. You did 150 x 8 on the Smith on Nov 17 (160 x 5 barbell last phase); build from there. Smith or barbell both work.",
-"Hip hinge with soft knees.",
-["Bar at the thighs (Smith or barbell), feet hip-width, soft knees","Push the hips back, bar slides down the legs","Stop at a deep hamstring stretch with a flat back","PAUSE 2 seconds at the bottom (no bounce), then drive up","Drive the hips forward and squeeze the glutes"],
-["Rounding the back","Squatting the bar down instead of hinging","Bar drifting away from the legs"],
-"Ramp up with 2 lighter sets. Brace hard before each rep.","Dumbbell RDL or cable pull-through."),
-X("Single-Leg Standing Leg Curl","Body Masters Standing Leg Curl","Knee Flexion",4,["hamstrings"],["calves"],["glute_max"],3,"10-12/leg","60s","2-1-3-0",
-"Pure knee flexion trains the short head of the biceps femoris, a deep hamstring muscle that the RDL barely touches. Pairs with the RDL for complete hamstrings.",
-"Knee flexion with the hips fixed.",
-["Pad above the heel, hips square to the machine","Curl the heel toward the glute and squeeze","Take 3 seconds to lower","Switch legs"],
-["Hips lifting or twisting","Bouncing","Short range"],
-"Use a smooth tempo and stop if you feel a hamstring grab.","Prone or seated leg curl."),
-X("Seated Calf Raise","Body Masters Seated Plate-Loaded Calf Raise","Ankle Plantarflexion (bent knee)",3,["soleus"],["calves"],["tibialis"],3,"15-20","45s","2-1-2-1",
-"With the knee bent, the soleus (the deep calf muscle under the gastrocnemius) does the work. Thick lower legs need this one.",
-"Ankle plantarflexion with the knees flexed.",
-["Pad on the lower thighs, balls of the feet on the platform","Full stretch at the bottom","Rise high and pause for a second","Lower slowly"],
+{id:3,title:"Lower B — Hamstrings & Glutes",sub:"Hinge / Curl · Sunday",exercises:[
+X("Smith Romanian Deadlift","Smith Machine + Straps","Hinge — Hamstrings & Glutes",5,["hamstrings","glute_max"],["erectors","adductors"],["core","forearms"],4,"6-8","120s","3-2-1-0",
+"Legs nearly straight with only a soft bend in the knees, deep stretch at the bottom, then squeeze the glutes to stand. Use straps so the forearm does not limit the set.",
+"Hip hinge with the spine neutral.",
+["Bar over the mid-foot, hips back, soft knees","Slide the bar down the thighs to a deep hamstring stretch","Keep the back flat","Stand by squeezing the glutes, finish tall"],
+["Rounding the lower back","Turning it into a squat","Going so deep the back rounds"],
+"Stop the lowering where the back starts to round.","Dumbbell Romanian deadlift."),
+X("Single-Leg Standing Leg Curl","Standing Leg Curl Machine","Knee Flexion — Hamstrings",4,["hamstrings"],["calves"],["glute_max"],3,"10-12/leg","60s","2-1-3-0",
+"Press the hips into the pad, do not arch, and squeeze the glutes. Not too fast; a 3-second lowering builds the hamstring.",
+"Knee flexion with hips pinned.",
+["Hips pressed into the pad, glutes squeezed","Curl without arching the back","Pause at the top, lower for 3 seconds"],
+["Arching the back","Swinging the weight","Letting the hips drift away from the pad"],
+"Keep the hips down; lighten if the hamstring cramps.","Seated leg curl."),
+X("Single-Leg Press","Life Fitness Linear Leg Press","Single-Leg Press — Glute & Quad",4,["glute_max","quads"],["adductors","hamstrings"],["glute_med","core"],2,"10/leg","90s","3-1-1-0",
+"One leg at a time with the foot high on the platform for the glute. Keeps left and right even.",
+"Hip and knee extension, single leg.",
+["One foot high on the platform, hips flat","Lower under control to a deep but comfortable depth","Push through the heel without letting the hip rotate","Squeeze the glute at the top"],
+["Hip rolling off the pad","Locking the knee","Going too heavy"],
+"Start with a light load until the stance feels stable.","Smith split squat."),
+X("45° Back Extension (glute-focused)","45° Back Extension Bench","Hip Extension — Glute Bias",4,["glute_max","hamstrings"],["erectors"],["core"],3,"12","60s","2-1-2-0",
+"Round the upper back slightly and tuck the pelvis so the glutes drive the rep instead of the lower back. Squeeze at the top.",
+"Hip extension.",
+["Pad just below the hip bones, feet planted, toes slightly out","Upper back slightly rounded, arms crossed","Lower to a hamstring stretch","Squeeze the glutes to rise to a straight line, no hyperextension"],
+["Hyperextending the lower back","Rushing the reps","Arching to lift higher"],
+"Stop at a neutral spine at the top.","Cable pull-through."),
+X("Smith Shrug","Smith Machine + Straps","Shrug — Upper Traps",3,["traps"],["forearms"],["core"],2,"12","60s","2-1-2-0",
+"Thickens the upper traps. Straps take the grip out of it. Straight up and down, pause at the top.",
+"Scapular elevation.",
+["Bar in front of the thighs, straps on","Shrug straight up toward the ears","Pause 1 second","Lower slowly to a full stretch"],
+["Rolling the shoulders","Bending the elbows","Using momentum"],
+"Keep the neck relaxed.","Dumbbell shrug."),
+X("Seated Calf Raise","Seated Calf Raise Machine","Calf Raise — Soleus",3,["soleus","calves"],[],[],3,"15","45s","2-1-2-1",
+"Knees bent targets the deep soleus muscle under the calf. Full stretch, pause, slow lowering.",
+"Ankle plantar flexion with the knee bent.",
+["Pad on the lower thighs, balls of the feet on the platform","Drop the heels for a full stretch","Rise high and pause 1 second","Lower for 2 seconds"],
 ["Bouncing","Short range","Rushing"],
-"Low risk. Control the stretch.","Leg press calf raise with bent knees."),
-X("Leg Extension","Iso Leg Extension Machine","Knee Extension",3,["quads","vastus_int"],[],["core"],3,"12-15","60s","2-1-2-0",
-"The leg extension is the one lift that trains the rectus femoris and the vastus intermedius (the deep quad under it) through a full range. It gives your thighs a rounder, thicker look.",
-"Knee extension with the hip flexed.",
-["Back against the pad, knees aligned with the pivot","Extend until the legs are straight, pause and squeeze","Lower for 2-3 seconds","Keep the hips down"],
-["Swinging the weight up","Hips lifting off the seat","Dropping the weight on the way down"],
-"Moderate weight, slow lowering. Avoid slamming the stack.","Spanish squat with a band."),
-X("Seated Hip Abduction","Life Fitness Hip Abduction Machine","Hip Abduction — Glute Med/Min (Deep)",4,["glute_med","glute_min"],["glute_max"],["core"],2,"15-20","60s","2-1-2-1",
-"Sunday Lower B only, 2 x 15-20, right before the side plank. Builds the upper-outer glute and the deep glute min and hip rotators underneath it. Leaning your torso forward shifts more work onto the deeper fibers and the glute max.",
-"Hip abduction against resistance, seated.",
-["Sit tall, pads outside the knees","Lean forward slightly for the last set","Push out slowly and squeeze for a second","Control the return, do not let the stack slam"],
-["Bouncing the weight","Using momentum from the torso","Stopping short of full range"],
-"Low impact. Keep the weight moderate so the squeeze stays strong.","Standing cable hip abduction with ankle cuff."),
-X("Side Plank","Bodyweight (mat)","Anti-Lateral Flexion Core",3,["core","deep_core"],[],["glute_med","front_delts","erectors"],2,"30-45 s/side","45s","Controlled",
-"Works the obliques and deep core for a tight waist. The top-leg raise was dropped to keep weekly glute sets in your 16-20 target; your glutes already get plenty this week.",
-"Isometric lateral trunk stabilization.",
-["Elbow under the shoulder, feet stacked","Lift the hips into one straight line","Squeeze the glutes and brace","Breathe slowly and hold"],
-["Hips dropping","Rolling forward or back","Holding the breath"],
-"Bend the bottom knee to shorten the lever if needed.","Suitcase carry or Pallof press.")
+"Stop short of foot cramps.","Leg press calf raise.")
 ]},
-{id:4,title:"Full Body + Glute Finisher",sub:"Deadlift Day · Monday",exercises:[
-X("Deadlift (Trap Bar or Barbell)","Trap Bar or Barbell","Hip Hinge / Squat — Primary Glute",5,["glute_max","quads","erectors"],["hamstrings","adductors","traps","lats"],["rhomboids","forearms","core"],3,"8-10","120s","2-0-1-0",
-"Builds total-body strength: glutes, thighs, the whole back from the traps down to the erectors, and grip. It's your back-strength anchor. Now 8-10 reps: use a weight you could lift about 12 times. Keep 2 reps in reserve because Sunday's RDL trained the same muscles.",
-"Hip and knee extension from the floor.",
-["Bar over mid-foot, hips lower than the shoulders","Big breath, brace the core, pull the slack out","Push the floor away and stand tall","Squeeze the glutes at the top, lower under control"],
-["Rounding the back","Jerking the bar off the floor","Hips shooting up first"],
-"Ramp up with light sets. Stop a set if your back rounds.","Landmine sumo deadlift or dumbbell deadlift."),
-X("Dumbbell Lateral Lunge","Dumbbells","Frontal-Plane Lunge — Primary Glute",4,["glute_max","adductors"],["quads","glute_med","hamstrings"],["glute_min","core"],2,"8-10/side","75s","3-2-1-0",
-"Steps sideways so the glute max and adductors (including the deep adductor magnus) load at a deep stretch, while the glute med/min stabilize. Thick, shaped inner and outer thighs.",
-"Frontal-plane hip and knee flexion/extension.",
-["Dumbbell held at the chest, wide stance","Step to one side and sit back into that hip","PAUSE 2 seconds at the bottom, then push back","Keep the other leg straight, both feet flat","Push back to the start"],
-["Heel lifting off","Leaning the chest forward too far","Knee caving in"],
-"Reduce depth if the groin or knee complains.","Cossack squat or goblet side lunge."),
-X("Dumbbell Bench Press","Dumbbells + Flat Bench","Horizontal Push",4,["chest"],["front_delts","triceps"],["rotator_cuff","core","lats"],3,"8-10","90s","2-0-1-0",
-"Builds the chest and triceps to match your lower body. Dumbbells let each side work on its own and give a deeper stretch than a bar.",
-"Horizontal adduction with elbow extension.",
-["Shoulder blades pinned back and down","Feet planted, small arch","Lower to the sides of the chest","Press up and slightly together"],
-["Flared elbows","Bouncing at the bottom","Butt lifting off the bench"],
-"Use a spotter or safe weights for heavy sets.","Barbell or Smith bench press."),
-X("Wide-Grip Lat Pulldown","Lat Pulldown or Cable Column","Vertical Pull (wide grip)",4,["lats"],["biceps","brachialis","rear_delts","rhomboids","traps"],["core","forearms"],3,"8-12","75-90s","2-1-2-0",
-"Back-width pull on deadlift day. A wide grip loads the lats; the biceps and brachialis help bend the elbows, and the rear delts, rhomboids and lower traps set the shoulder blades. If there is no pulldown station, do extra band-assisted chin-ups.",
-"Shoulder adduction with elbow flexion, wide grip.",
-["Grip just outside shoulder width and lean back slightly","Start each rep by pulling the shoulder blades down","Pull the bar to the upper chest","Squeeze the lats, then control the return"],
-["Pulling behind the neck","Shrugging into the ears","Using momentum"],
-"Keep the shoulders down and the low back quiet.","Extra band-assisted chin-ups."),
-X("Single-Arm Cable Row","Life Fitness Cable Column","Horizontal Pull (unilateral)",4,["lats","rhomboids"],["rear_delts","biceps","brachialis"],["core","traps"],2,"10-12/side","60-75s","2-1-2-0",
-"Rows one side at a time with a deep stretch at the front and a hard squeeze at the back. It works the lats and the rhomboids under the traps.",
-"Shoulder extension with scapular retraction.",
-["Handle at mid-chest height, staggered stance","Start with a full stretch, shoulder blade forward","Pull the elbow back and squeeze the blade","Control the return"],
-["Twisting the torso","Shrugging","Using the arm only"],
-"Keep the ribs down and the torso still.","Seated cable row or Meadows row."),
-X("45° Back Extension (glute-focused)","Body Masters 45° Back Extension","Hip Extension — Glute-Focused",4,["glute_max","hamstrings"],["erectors","adductors"],["core","glute_med"],3,"8-12","60-75s","2-1-2-0",
-"Glute-focused hip hinge on the 45° bench. Pad at the hips, a slight round through the upper back, and the hinge stays at the hips so the glutes and hamstrings do the work. Squeeze the glutes at the top and do not hyperextend the low back. The adductor magnus helps at the bottom of the hinge. Bodyweight to start; add a plate when 12 reps is easy.",
-"Hip extension with a slight upper-back round.",
-["Pad at the hips","Slight round in the upper back","Hinge at the hips","Squeeze the glutes at the top","Don't hyperextend the low back","Bodyweight to start; add a plate when 12 is easy"],
-["Hyperextending the low back","Rounding from the low back instead of the upper back","Swinging up with momentum"],
-"Stop at the glute squeeze. Shorten the range if the low back takes over.","Cable pull-through or a glute-focused hip hinge."),
-X("Cable Crunch","Cable Column with Rope","Spinal Flexion — Abs",3,["core"],["deep_core"],["glute_max","erectors"],3,"12-15","45-60s","2-1-2-0",
-"Loaded ab flexion with progressive resistance. It builds the rectus abdominis and the deep belly wall, which is what shows up as definition as body fat drops.",
-"Spinal flexion with the hips fixed.",
-["Kneel facing the stack, rope by your ears","Round the spine and pull the ribs toward the pelvis","Hips stay still","Return with control"],
-["Sitting back on the heels","Pulling with the arms","Using too much weight"],
-"Keep the movement in the spine, not the hips.","Decline sit-up or reverse crunch."),
-X("Cable Curl","Cable Column with Straight or EZ Bar","Elbow Flexion",3,["biceps"],["brachialis","forearms"],["core"],2,"12-15","45s","2-0-2-0",
-"Constant cable tension for the biceps. Pair it with the triceps move below, back to back, to save time.",
-"Elbow flexion.",
-["Elbows at your sides","Curl without swinging","Squeeze at the top","Lower slowly"],
-["Swinging","Elbows moving forward","Rushing"],
-"Keep the elbows pinned.","EZ-bar curl or dumbbell curl."),
-X("Overhead Cable Triceps Extension","Cable Column with Rope","Elbow Extension (Long Head)",3,["triceps"],[],["core","rotator_cuff"],2,"12-15","45s","2-1-2-0",
-"The overhead position stretches the long head of the triceps, the biggest part of the back of the arm. It's the best move for arm size.",
-"Elbow extension with the shoulder flexed overhead.",
-["Face away from the stack, rope behind the head","Elbows pointing forward, upper arms still","Extend the arms fully overhead","Return slowly to a deep stretch"],
-["Elbows flaring out","Arching the low back","Using the shoulders"],
-"Keep the ribs down and the weight moderate.","Dumbbell overhead extension.")
+{id:4,title:"Full Body — Glute Pump & Upper",sub:"Squat / Press / Arms · Monday",exercises:[
+X("Heel-Raised Smith Squat","Smith Machine + Plates","Squat — Glutes & Quads",5,["glute_max","quads"],["adductors","hamstrings"],["core","erectors"],3,"10-12","90s","3-1-1-0",
+"Heels up on plates, front-squat style, toes and knees out, sit straight down, chest up and squeeze the glutes at the top. A glute and quad builder; keep it controlled and stop 2-3 reps short of failure.",
+"Hip and knee extension with a deep squat.",
+["Heels on small plates, feet shoulder width, toes slightly out","Bar across the upper back, chest up","Sit straight down with the knees tracking the toes","Drive up and squeeze the glutes"],
+["Letting the heels come off the plates","Going to failure on every set","Knees caving in"],
+"Keep the plates stable and the depth comfortable for the knees.","Deep leg press."),
+X("Cable Pull-Through","Cable Column + Rope","Hip Hinge — Glute & Hamstring Pump",4,["glute_max","hamstrings"],["erectors"],["core"],2,"12-15","60s","2-1-1-0",
+"A hip hinge with constant cable tension. Stand tall by squeezing the glutes, not by leaning back.",
+"Hip hinge with hip extension.",
+["Face away from the stack, rope between the legs","Push the hips back until the hamstrings stretch","Drive the hips forward and squeeze the glutes","Stand tall, no hyperextension"],
+["Squatting the weight","Using the arms","Leaning back at the top"],
+"Keep the spine neutral.","45° back extension."),
+X("Smith Overhead Press","Smith Machine + Bench","Press — Front/Side Delts",4,["front_delts","side_delts"],["triceps"],["core","rotator_cuff"],2,"10","90s","2-0-1-0",
+"Stop the bar before the bottom so the shoulder joint stays in a safe, strong range.",
+"Shoulder flexion and elbow extension.",
+["Bench upright, bar at upper chest height","Press straight up, ribs down","Stop at a comfortable depth, do not bounce at the bottom","Lock out without shrugging"],
+["Arching the back","Bouncing off the chest","Going too deep"],
+"Stop the lowering where the shoulder feels strong.","Dumbbell shoulder press."),
+X("Smith Push-Up","Smith Machine","Push-Up — Chest & Triceps",3,["chest"],["triceps","front_delts"],["core"],2,"to 2 reps short of failure","75s","2-0-1-0",
+"Hands on the Smith bar set at a height you can control. Stop two reps short of failure.",
+"Horizontal press.",
+["Bar at a height where you can hold a straight body line","Lower the chest to the bar under control","Press up with the body rigid"],
+["Sagging hips","Flaring elbows","Hitting failure early"],
+"Raise the bar if wrists or shoulders complain.","Incline push-up."),
+X("Spider Curl","Incline Bench + Dumbbells or EZ Bar","Curl — Biceps Short Head (Superset D)",3,["biceps"],["brachialis"],["forearms"],2,"10-12","45s","2-1-2-0",
+"Chest on a bench so the elbows hang in front and the biceps peak is isolated.",
+"Elbow flexion with the shoulder flexed.",
+["Lie chest-down on an incline bench","Arms hang straight down","Curl up and squeeze","Lower slowly to a full stretch"],
+["Swinging","Lifting the chest off the pad","Too heavy"],
+"Keep the wrists neutral.","Preacher curl."),
+X("Skull Crusher (30° bench)","EZ Bar + Bench","Elbow Extension — Triceps Long Head (Superset D)",4,["triceps"],[],["core","forearms"],2,"10-12","60s","2-0-2-0",
+"Bench at about 30 degrees to load the long head. Lower the bar toward the forehead or behind the head and keep the elbows still.",
+"Elbow extension with the shoulder flexed.",
+["Bench set to about 30 degrees","Elbows pointing at the ceiling","Lower under control","Extend without letting the elbows flare"],
+["Elbows flaring","Using the shoulders","Going too heavy"],
+"Use a lighter weight if the elbows feel it.","Overhead cable triceps extension."),
+X("Dumbbell Hammer Curl","Dumbbells","Curl — Brachialis (Superset E)",3,["brachialis","biceps"],["forearms"],["core"],2,"12","45s","2-0-2-0",
+"Keep it light for now. Thickens the arm from the side.",
+"Elbow flexion with a neutral grip.",
+["Palms facing each other, elbows at the sides","Curl without swinging","Squeeze, lower slowly"],
+["Swinging","Too heavy","Elbows drifting forward"],
+"Go lighter if the forearm tugs.","Cable rope hammer curl."),
+X("Reverse-Grip Pushdown","Cable Column + Bar","Elbow Extension — Triceps Medial Head (Superset E)",3,["triceps"],[],["forearms"],2,"12","45s","2-0-2-0",
+"Underhand grip hits the medial head. If the forearm tugs, swap for a single-arm neutral-grip pushdown.",
+"Elbow extension with a supinated grip.",
+["Underhand grip, elbows at the sides","Press down until the arms are straight","Squeeze, return slowly"],
+["Elbows flaring","Using the shoulders","Heavy loading on the wrists"],
+"Switch to a single-arm neutral grip if the forearm hurts.","Single-arm neutral pushdown."),
+X("Cable Crunch","Cable Column + Rope","Spinal Flexion — Abs (Superset F)",3,["core"],["deep_core"],[],2,"12-15","45s","2-1-2-0",
+"Loaded abs. Round the spine down toward the knees, exhale hard.",
+"Spinal flexion.",
+["Kneel facing the stack, rope by the head","Crunch the ribs toward the pelvis","Squeeze, return slowly"],
+["Pulling with the arms","Sitting back on the heels","Using the hips"],
+"Keep the load moderate.","Weighted crunch."),
+X("Bench Reverse Crunch","Flat Bench","Pelvic Curl — Lower Abs (Superset F)",3,["core"],[],[],2,"12-15","45s","2-1-2-0",
+"Curl the pelvis up and off the bench. Drop this first if Monday runs past 60 minutes.",
+"Posterior pelvic tilt with hip flexion.",
+["Lie back and hold the bench behind the head","Curl the knees toward the chest and lift the hips","Lower slowly"],
+["Swinging","Using momentum","Lifting the low back off the bench"],
+"Keep the movement small and controlled.","Hanging knee raise.")
 ]}
 ];
 var MUSCLE_LABELS={
@@ -2223,7 +2241,7 @@ function renderWorkout(){
   });
   eqHTML+='</div></details>';
   wrap.appendChild(el(eqHTML));
-  wrap.appendChild(el('<div class="footer-note">PHASE 4 · FRI / SAT / SUN / MON · ROTATE VARIATIONS EVERY 4-5 WEEKS · LIGHT WEEK EVERY 6TH WEEK</div>'));
+  wrap.appendChild(el('<div class="footer-note">8-WEEK PLAN · FRI / SAT / SUN / MON · SAME LIFTS ALL 8 WEEKS · LIGHT WEEK = WEEK 8</div>'));
   // Session timer live tick
   trackInterval(setInterval(updateSessionTimerUI,30000));
   return wrap;
@@ -2407,6 +2425,10 @@ var GLASS_TIPS={
   kickback:"Keep the working leg bent, drive from mid-foot to heel, go all the way back and squeeze. Slow and controlled: no momentum, no swinging.",
   rdl:"Keep the legs nearly straight (soft knees only) so the hamstrings and glutes do the work, and squeeze the glutes as you come up.",
   lunge:"Drive up through the front heel and squeeze the glute at the top of each rep before the next one. Control the way down.",
+  squat:"Heels on plates, front-squat style. Sit straight down, toes and knees out, chest up, and squeeze the glutes at the top. Controlled, 2-3 reps short of failure.",
+  pulldown:"Chest up as you pull. Pull wide for the upper lats and stop at the chin. Shoulders back, no leaning back or forward.",
+  legcurl:"Press the hips into the pad, do not arch, squeeze the glutes, and do not rush the rep.",
+  latraise:"Squeeze the shoulder blades lightly AND keep the shoulders down. Push the arms out and away from the traps.",
   abduction:"Same control rule Glass uses on kickbacks: push out slowly, pause and squeeze at the widest point, and don't let momentum or the stack take over."
 };
 var GLASS_BY_NAME={
@@ -2415,7 +2437,8 @@ var GLASS_BY_NAME={
   "Cable Glute Kickback":"kickback",
   "Smith Romanian Deadlift":"rdl","Barbell Romanian Deadlift":"rdl","Dumbbell Romanian Deadlift":"rdl","Landmine Romanian Deadlift":"rdl",
   "Dumbbell Lateral Lunge":"lunge","Dumbbell Walking Lunge":"lunge","Smith Reverse Lunge":"lunge","Landmine Reverse Lunge":"lunge","Smith Bulgarian Split Squat":"lunge","Dumbbell Bulgarian Split Squat":"lunge",
-  "Seated Hip Abduction":"abduction"
+  "Seated Hip Abduction":"abduction",
+  "Heel-Raised Smith Squat":"squat","Band-Assisted Chin-Up / Pull-Up":"pulldown","Single-Leg Standing Leg Curl":"legcurl","Dumbbell Lateral Raise":"latraise","Smith Split Squat":"lunge","Single-Leg Press":"legpress"
 };
 function glassTip(name){ var k=GLASS_BY_NAME[name]; return k?GLASS_TIPS[k]:""; }
 /* v4: mascot 3D anatomy images (red = primary, orange = secondary) */
@@ -2454,6 +2477,10 @@ var EX_IMG={
   "Overhead Cable Triceps Extension":{img:"ex_overhead_ext.jpg",cap:R+"triceps, long head (primary)"+O+"core bracing (secondary)"},
   "Bench Reverse Crunch":{img:"ex_reverse_crunch.jpg",cap:R+"lower abs (primary)"+O+"obliques (secondary)"},
   "Side Plank":{img:"ex_side_plank.jpg",cap:R+"obliques (primary)"+O+"glute med, abs (secondary)"},
+  "Cable Row":{img:"ex_cable_row.jpg",cap:R+"lats &amp; rhomboids (primary)"+O+"rear delt, biceps (secondary)"},
+  "Smith Calf Raise":{img:"ex_lp_calf.jpg",cap:R+"calves (primary)"+O+"soleus (secondary)"},
+  "Rear Delt Cable Fly":{img:"ex_face_pull.jpg",cap:R+"rear delts (primary)"+O+"rhomboids (secondary)"},
+  "Drag Curl":{img:"ex_cable_curl.jpg",cap:R+"biceps (primary)"+O+"brachialis, forearms (secondary)"},
   "Cable Crunch":{img:"ex_cable_crunch.jpg",cap:R+"abs (primary)"+O+"obliques, lats (secondary)"}
 };
 function exerciseMedia(name){
@@ -3563,11 +3590,11 @@ function seedHistory(){
   return added;
 }
 /* ============================= v2: LIGHT (DELOAD) WEEK ============================= */
-// Every 6th week is a light week: about 60% of normal weight and volume.
+// Week 8 is the light week: about 60% of normal weight and volume.
 // Week 1 = the Friday the Phase 4 program started (Oct 30, 2026). You can
 // change which week you're on from the Workout tab.
 var CYCLE_KEY="m165-cycle-start";
-var DEFAULT_CYCLE_START="2026-10-30";
+var DEFAULT_CYCLE_START="2026-12-18";
 function cycleStartDate(){
   var v=store.get(CYCLE_KEY)||DEFAULT_CYCLE_START;
   var d=new Date(v+"T00:00:00");
@@ -3576,29 +3603,29 @@ function cycleStartDate(){
 function cycleWeekNum(){
   var a=getAnchorFriday(), s=cycleStartDate();
   var weeks=Math.floor(Math.round((a-s)/86400000)/7);
-  return ((weeks%6)+6)%6+1; // 1..6
+  return ((weeks%8)+8)%8+1; // 1..8
 }
-function isDeloadWeek(){ return cycleWeekNum()===6; }
+function isDeloadWeek(){ return cycleWeekNum()===8; }
 function deloadSets(n){ n=Number(n)||0; return Math.max(1,Math.round(n*0.6)); }
 function nextDeloadDate(){
   var a=new Date(getAnchorFriday());
   var w=cycleWeekNum();
-  a.setDate(a.getDate()+7*((6-w+6)%6));
+  a.setDate(a.getDate()+7*((8-w+8)%8));
   return a;
 }
 function renderDeloadBanner(){
   var w=cycleWeekNum();
   var b;
-  if (w===6){
-    b=el('<div class="deload-banner on">\ud83e\uddca <b>LIGHT WEEK (deload), week 6 of 6.</b> Use about <b>60% of your normal weights</b> and about <b>60% of the sets</b> (shown on each exercise). Leave 3-4 reps in the tank. Next week you go back to normal and push again.<button class="cyc">Change week</button></div>');
+  if (w===8){
+    b=el('<div class="deload-banner on">\ud83e\uddca <b>LIGHT WEEK (deload), week 8 of 8.</b> Use about <b>60% of your normal weights</b> and about <b>60% of the sets</b> (shown on each exercise). Leave 3-4 reps in the tank. Next week you go back to normal and push again.<button class="cyc">Change week</button></div>');
   } else {
     var nd=nextDeloadDate();
-    b=el('<div class="deload-banner off">Training week <b>'+w+' of 6</b>. Light week: <b>'+esc(formatShortDate(nd))+'</b> (every 6th week).<button class="cyc">Change week</button></div>');
+    b=el('<div class="deload-banner off">Training week <b>'+w+' of 8</b>. Light week: <b>'+esc(formatShortDate(nd))+'</b> (week 8).<button class="cyc">Change week</button></div>');
   }
   b.querySelector(".cyc").addEventListener("click",function(){
-    var v=prompt("Which training week is THIS week? (1-6, 6 = light week)",String(w));
+    var v=prompt("Which training week is THIS week? (1-8, 8 = light week)",String(w));
     if (v==null) return;
-    var n=parseInt(v,10); if (!(n>=1&&n<=6)) return;
+    var n=parseInt(v,10); if (!(n>=1&&n<=8)) return;
     var s=new Date(getAnchorFriday()); s.setDate(s.getDate()-7*(n-1));
     store.set(CYCLE_KEY,localISO(s));
     renderApp();
@@ -3742,7 +3769,7 @@ var GOAL_RULES=[
   "Lower every rep slowly, <b>2–3 seconds</b>.",
   "Rest <b>2–3 min</b> on big lifts, <b>60–90 s</b> on accessories.",
   "<b>Double progression:</b> stay at a weight until you hit the top of the rep range on <b>every</b> set, then add the smallest jump (about 5 lb lower body, 2.5–5 lb upper body).",
-  "Every <b>6th week is a light week</b> (about 60% weight and sets). Definition comes from keeping muscle while the calorie deficit takes the fat off."
+  "<b>Week 8 is the light week</b> (about 60% weight and sets). Definition comes from keeping muscle while the calorie deficit takes the fat off."
 ];
 var EQUIPMENT=[
   {id:"smith",label:"Smith machine"},
@@ -4825,47 +4852,59 @@ var EX_NAME_ALIASES={
   "banded hip thrust":"Banded Barbell Hip Thrust",
   "glute driver":"Banded Barbell Hip Thrust",
   "hammer strength hip thrust":"Banded Barbell Hip Thrust",
-  "squat":"Barbell Back Squat",
-  "smith squat":"Barbell Back Squat",
-  "back squat":"Barbell Back Squat",
+  "squat":"Heel-Raised Smith Squat",
+  "smith squat":"Heel-Raised Smith Squat",
+  "back squat":"Heel-Raised Smith Squat",
   "leg press":"Deep Leg Press",
   "deep leg press":"Deep Leg Press",
-  "calf raise":"Leg Press Calf Raise",
-  "leg press calf raise":"Leg Press Calf Raise",
+  "calf raise":"Smith Calf Raise",
+  "leg press calf raise":"Smith Calf Raise",
   "reverse crunch":"Bench Reverse Crunch",
   "bench reverse crunch":"Bench Reverse Crunch",
   "rdl":"Smith Romanian Deadlift",
   "romanian deadlift":"Smith Romanian Deadlift",
   "smith rdl":"Smith Romanian Deadlift",
-  "face pull":"Face Pull",
+  "face pull":"Rear Delt Cable Fly",
   "hammer curl":"Dumbbell Hammer Curl",
-  "cable curl":"Cable Curl",
+  "cable curl":"Drag Curl",
   "leg curl":"Single-Leg Standing Leg Curl",
   "standing leg curl":"Single-Leg Standing Leg Curl",
   "single leg leg curl":"Single-Leg Standing Leg Curl",
   "seated calf":"Seated Calf Raise",
   "hip abduction":"Seated Hip Abduction",
   "abduction":"Seated Hip Abduction",
-  "trap bar deadlift":"Deadlift (Trap Bar or Barbell)",
-  "deadlift":"Deadlift (Trap Bar or Barbell)",
-  "lat pulldown":"Wide-Grip Lat Pulldown",
-  "pulldown":"Wide-Grip Lat Pulldown",
-  "bench press":"Dumbbell Bench Press",
-  "lateral lunge":"Dumbbell Lateral Lunge",
+  "trap bar deadlift":"Smith Romanian Deadlift",
+  "deadlift":"Smith Romanian Deadlift",
+  "lat pulldown":"Band-Assisted Chin-Up / Pull-Up",
+  "pulldown":"Band-Assisted Chin-Up / Pull-Up",
+  "bench press":"Dumbbell Incline Press",
+  "lateral lunge":"Smith Split Squat",
   "back extension":"45° Back Extension (glute-focused)",
   "incline press":"Dumbbell Incline Press",
   "chin-up":"Band-Assisted Chin-Up / Pull-Up",
   "pull-up":"Band-Assisted Chin-Up / Pull-Up",
   "chin up":"Band-Assisted Chin-Up / Pull-Up",
   "pull up":"Band-Assisted Chin-Up / Pull-Up",
-  "bent over row":"Barbell Bent-Over Row",
-  "bent-over row":"Barbell Bent-Over Row",
-  "pec deck":"Pec Deck Fly (or Cable Fly)",
+  "bent over row":"Cable Row",
+  "bent-over row":"Cable Row",
+  "pec deck":"Cable Fly (or Pec Deck)",
   "lateral raise":"Dumbbell Lateral Raise",
   "pushdown":"Rope Triceps Pushdown",
   "triceps pushdown":"Rope Triceps Pushdown",
   "cable crunch":"Cable Crunch",
-  "overhead extension":"Overhead Cable Triceps Extension"
+  "overhead extension":"Skull Crusher (30° bench)",
+  "skull crusher":"Skull Crusher (30° bench)",
+  "drag curl":"Drag Curl",
+  "spider curl":"Spider Curl",
+  "pull through":"Cable Pull-Through",
+  "shrug":"Smith Shrug",
+  "split squat":"Smith Split Squat",
+  "kickback":"Cable Glute Kickback",
+  "cable row":"Cable Row",
+  "overhead press":"Smith Overhead Press",
+  "push-up":"Smith Push-Up",
+  "single leg press":"Single-Leg Press",
+  "rear delt fly":"Rear Delt Cable Fly"
 };
 function canonicalExerciseName(name){
   var raw=String(name||"").trim();
@@ -6104,31 +6143,24 @@ function m165SelfCheck(){
   assert("pending keeps both", lists.length===2 && lists[0].exercises[0].sets[0].reps===5);
   var payload=normalizePendingPayload({entries:[{date:"2026-11-21", dayId:1, exercises:[{name:"Deep Leg Press", sets:[{n:1, weight:"about 200", reps:null}]}]}]});
   assert("payload blank", payload.length===1 && payload[0].exercises[0].sets[0].weight===null && payload[0].exercises[0].sets[0].reps===null);
-  var lower=DAYS[2].exercises;
-  var ai=lower.map(function(e){return e.name;}).indexOf("Seated Hip Abduction");
-  var si=lower.map(function(e){return e.name;}).indexOf("Side Plank");
-  assert("abduction before side plank", ai>=0 && si===ai+1);
-  assert("lower B is 2 sets", lower[ai].sets===2 && lower[ai].reps==="15-20");
   function rxLine(ex){ return ex.name+"="+ex.sets+"|"+ex.reps+"|"+ex.rest+"|"+ex.tempo; }
-  var rxByDay={};
-  DAYS.forEach(function(d){ rxByDay[d.id]=d.exercises.map(rxLine).join(";"); });
-  assert("day 1 prescriptions", rxByDay[1]==="Banded Barbell Hip Thrust=3|6-8|120s|1-2-1-0;Barbell Back Squat=3|8-10|120s|3-1-1-0;Deep Leg Press=2|8-10|90-120s|3-1-1-0;Leg Press Calf Raise=3|12-15|45s|2-1-2-1;Bench Reverse Crunch=3|12-15|45s|2-1-2-0");
-  assert("day 2 prescriptions", rxByDay[2]==="Band-Assisted Chin-Up / Pull-Up=3|5-8|90-120s|1-0-3-0;Barbell Bent-Over Row=2|6-8|90-120s|1-1-2-0;Dumbbell Incline Press=3|8-10|90s|2-0-1-0;Pec Deck Fly (or Cable Fly)=2|12-15|60s|2-1-2-0;Face Pull=3|12-15|60s|1-2-2-0;Dumbbell Lateral Raise=4|12-15|60s|2-0-2-0;Rope Triceps Pushdown=3|12-15|60s|2-0-2-0;Dumbbell Hammer Curl=2|10-12|60s|2-0-2-0");
-  assert("day 3 prescriptions", rxByDay[3]==="Smith Romanian Deadlift=3|6-8|120s|3-2-1-0;Single-Leg Standing Leg Curl=3|10-12/leg|60s|2-1-3-0;Seated Calf Raise=3|15-20|45s|2-1-2-1;Leg Extension=3|12-15|60s|2-1-2-0;Seated Hip Abduction=2|15-20|60s|2-1-2-1;Side Plank=2|30-45 s/side|45s|Controlled");
-  assert("day 4 prescriptions", rxByDay[4]==="Deadlift (Trap Bar or Barbell)=3|8-10|120s|2-0-1-0;Dumbbell Lateral Lunge=2|8-10/side|75s|3-2-1-0;Dumbbell Bench Press=3|8-10|90s|2-0-1-0;Wide-Grip Lat Pulldown=3|8-12|75-90s|2-1-2-0;Single-Arm Cable Row=2|10-12/side|60-75s|2-1-2-0;45° Back Extension (glute-focused)=3|8-12|60-75s|2-1-2-0;Cable Crunch=3|12-15|45-60s|2-1-2-0;Cable Curl=2|12-15|45s|2-0-2-0;Overhead Cable Triceps Extension=2|12-15|45s|2-1-2-0");
-  var ropeHits=[];
-  DAYS.forEach(function(d){ d.exercises.forEach(function(e){ if (e.name==="Rope Triceps Pushdown") ropeHits.push(d.id); }); });
-  var upperDay=DAYS.filter(function(d){ return d.id===2; })[0];
+  function daySets(d){ return d.exercises.reduce(function(s,e){ return s+e.sets; },0); }
+  assert("four lift days", DAYS.length===4 && DAYS.map(function(d){return d.id;}).join(",")==="1,2,3,4");
+  assert("set totals 17/19/17/21", DAYS.map(daySets).join(",")==="17,19,17,21");
+  assert("friday starts with hip thrust 4 x 6-8", rxLine(DAYS[0].exercises[0])==="Banded Barbell Hip Thrust=4|6-8|120s|1-2-2-0");
+  assert("sunday starts with Smith RDL 4 x 6-8", DAYS[2].exercises[0].name==="Smith Romanian Deadlift" && DAYS[2].exercises[0].sets===4 && DAYS[2].exercises[0].reps==="6-8");
+  assert("monday heel-raised Smith squat", DAYS[3].exercises[0].name==="Heel-Raised Smith Squat" && DAYS[3].exercises[0].sets===3);
+  var seen={}, dup=false;
+  DAYS.forEach(function(d){ d.exercises.forEach(function(e){ if (seen[e.name]) dup=true; seen[e.name]=1; }); });
+  assert("no exercise repeated across days", !dup);
+  assert("every exercise has full coaching text", DAYS.every(function(d){ return d.exercises.every(function(e){ return e.why&&e.joint&&e.setup.length>=3&&e.mistakes.length>=2&&e.injury&&e.alt&&e.primary.length>0&&e.sets>=1; }); }));
+  var upperDay=DAYS[1];
   var ropeEx=upperDay.exercises.filter(function(e){ return e.name==="Rope Triceps Pushdown"; })[0];
-  assert("rope pushdown only on upper A", ropeHits.length===1 && ropeHits[0]===2 && ropeEx.sets===3 && ropeEx.reps==="12-15");
-  assert("rope name rest tempo cues", ropeEx.name==="Rope Triceps Pushdown" && ropeEx.rest==="60s" && ropeEx.tempo==="2-0-2-0" && ropeEx.setup.join("|")==="Elbows pinned at your sides|Push the rope down and spread it at the bottom|Squeeze for a second|Let the hands rise only to chest height");
-  assert("day signature is exercise names", daySignature(upperDay)===upperDay.exercises.map(function(e){ return e.name; }).join("|") && daySignature(upperDay).indexOf("12-15")<0 && daySignature(upperDay).indexOf("10-15")<0);
+  assert("rope pushdown only on Saturday, 2 x 10-12", ropeEx && ropeEx.sets===2 && ropeEx.reps==="10-12" && DAYS.filter(function(d){ return d.exercises.some(function(e){return e.name==="Rope Triceps Pushdown";}); }).length===1);
+  assert("day signature is exercise names", daySignature(upperDay)===upperDay.exercises.map(function(e){ return e.name; }).join("|"));
   var ropeDefaults=defaultSetRows(ropeEx);
-  assert("default rope grid follows the 3-set prescription", ropeDefaults.length===(isDeloadWeek()?deloadSets(3):3) && ropeDefaults.every(function(r){ return r.weight===null && r.reps===null && !r.confirmed; }));
-  var upper=DAYS[1].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
-  var onlyLower=DAYS.filter(function(d){ return d.exercises.some(function(e){ return e.name==="Seated Hip Abduction"; }); });
-  assert("saturday removed", upper.length===0 && onlyLower.length===1 && onlyLower[0].id===3);
-  assert("coach lifts", ["Face Pull","Banded Barbell Hip Thrust","Deep Leg Press","Smith Romanian Deadlift","Dumbbell Hammer Curl","Cable Curl"].every(function(n){return !!COACH[n];}));
+  assert("default rope grid follows the 2-set prescription", ropeDefaults.length===(isDeloadWeek()?deloadSets(2):2) && ropeDefaults.every(function(r){ return r.weight===null && r.reps===null && !r.confirmed; }));
+  assert("coach lifts", ["Banded Barbell Hip Thrust","Deep Leg Press","Smith Romanian Deadlift","Dumbbell Hammer Curl"].every(function(n){return !!COACH[n];}));
   assert("rest 120s", parseRestSeconds("120s")===120);
   assert("rest 90-120s", parseRestSeconds("90-120s")===105);
   assert("rest 45s", parseRestSeconds("45s")===45);
@@ -6144,12 +6176,12 @@ function m165SelfCheck(){
   assert("10s warning is in the beep file", pcmLoud(Math.round(5*RA_RATE), 1600));
   assert("end beep is in the beep file", pcmLoud(Math.round(15*RA_RATE), 1600));
   assert("rest body stays quiet", !pcmLoud(Math.round(2*RA_RATE), 500));
-  assert("spoken squat", canonicalExerciseName("Squat")==="Barbell Back Squat");
+  assert("spoken squat", canonicalExerciseName("Squat")==="Heel-Raised Smith Squat");
   assert("spoken rdl", canonicalExerciseName("RDL")==="Smith Romanian Deadlift");
   var aliasGrid=mergeSetGridObjects({}, {"RDL":[{n:1, weight:185, reps:10, confirmed:true, source:"voice"}]});
   assert("rdl lands on the smith rdl card", !!aliasGrid["Smith Romanian Deadlift"] && aliasGrid["Smith Romanian Deadlift"][0].weight===185 && aliasGrid["Smith Romanian Deadlift"][0].source==="voice" && !aliasGrid.RDL);
   var histAlias=mergeHistoryArrays([], [{id:"2026-11-29-3", date:"2026-11-29", dayId:3, dayTitle:"Lower B — Glute & Hamstring Focus", total:6, exercises:[{name:"RDL", sets:[{n:1, weight:185, reps:10, source:"voice", confirmed:true}]}]}]);
-  assert("voice history uses the program day", histAlias.length===1 && histAlias[0].dayTitle==="Lower B — Hinge & Hamstrings" && histAlias[0].exercises[0].name==="Smith Romanian Deadlift" && histAlias[0].exercises[0].sets[0].source==="voice");
+  assert("voice history uses the program day", histAlias.length===1 && histAlias[0].dayTitle==="Lower B — Hamstrings & Glutes" && histAlias[0].exercises[0].name==="Smith Romanian Deadlift" && histAlias[0].exercises[0].sets[0].source==="voice");
   var typed=mergeSetRows([{n:1, weight:100, reps:15, confirmed:true, source:"manual"}], [{n:1, weight:200, reps:10, source:"voice", confirmed:true}], {date:"2026-11-29", dayId:3, exercise:"Leg Extension"});
   assert("typed set survives voice", typed.rows.length===1 && typed.rows[0].weight===100 && typed.rows[0].reps===15 && typed.rows[0].source==="manual");
   var replayVoice=mergeSetRows(aliasGrid["Smith Romanian Deadlift"], [{n:1, weight:185, reps:10, source:"voice", confirmed:true}], {date:"2026-11-29", dayId:3, exercise:"Smith Romanian Deadlift"});
