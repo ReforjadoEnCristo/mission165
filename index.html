@@ -1673,9 +1673,13 @@ function syncFetch(url,opts){
 function syncHeaders(){
   return {"Content-Type":"application/json","X-Access-Key":SYNC_ACCESS_KEY};
 }
+function clearPullGuard(){
+  syncPulledOnce=false;
+  if (syncPushTimer){ clearTimeout(syncPushTimer); syncPushTimer=null; }
+}
 function pushSnapshot(){
   var id=localStorage.getItem(SYNC_ID_KEY);
-  if (!id) return;
+  if (!id || !syncPulledOnce) return;
   setSyncStatus("syncing");
   var now=Date.now();
   var payload={updatedAt:now,data:buildSnapshot()};
@@ -1713,6 +1717,7 @@ function pullSnapshot(cb){
       if (cb) cb();
       return;
     }
+    clearPullGuard();
     ensureCycleStart();
     setSyncStatus("error",e.message); if (cb) cb();
   });
@@ -2093,18 +2098,29 @@ function sameLiftNames(name){
 }
 function nameMatches(logged,name){ return sameLiftNames(name).indexOf(logged)>=0; }
 var LEG_PRESS_NAMES={"deep leg press":1,"leg press":1};
-var REC_OUTLIER_SETS=[{date:"2026-12-04", n:1},{date:"2026-12-04", n:2}];
+var REC_OUTLIER_LOADS=[793,993];
 function isLegPressIdentity(name){
   var key=String(name||"").trim().toLowerCase();
   return !!LEG_PRESS_NAMES[key];
 }
+function loadIsOutlierValue(weight){
+  if (isBlankVal(weight)) return false;
+  var n=parseFloat(weight);
+  if (!isFinite(n)) return false;
+  for (var i=0;i<REC_OUTLIER_LOADS.length;i++){
+    if (n===REC_OUTLIER_LOADS[i]) return true;
+  }
+  return false;
+}
 function setIsOutlier(session, ex, setRow){
   if (!session || !ex || !setRow || session.date!=="2026-12-04") return false;
   if (!isLegPressIdentity(ex.name)) return false;
-  var n=Number(setRow.n);
-  for (var i=0;i<REC_OUTLIER_SETS.length;i++){
-    if (REC_OUTLIER_SETS[i].n===n) return true;
-  }
+  return loadIsOutlierValue(setRow.weight);
+}
+function exerciseLoadIsOutlier(session, ex){
+  if (!session || !ex || session.date!=="2026-12-04" || !isLegPressIdentity(ex.name)) return false;
+  if (loadIsOutlierValue(ex.weight)) return true;
+  if (ex.topSet && loadIsOutlierValue(ex.topSet.weight)) return true;
   return false;
 }
 function usableSets(session, ex){
@@ -2133,8 +2149,9 @@ function recommendedLoad(name, sessions){
       var best=bestUsableSet(session, ex);
       if (best) return {weight:Number(best.weight), date:session.date, set:best.n, sourceName:ex.name};
       if ((ex.sets||[]).some(function(s){ return setIsOutlier(session, ex, s); })) continue;
+      if (exerciseLoadIsOutlier(session, ex)) continue;
       var n=parseFloat(ex.weight);
-      if (isFinite(n)) return {weight:n, date:session.date, sourceName:ex.name};
+      if (isFinite(n) && !loadIsOutlierValue(n)) return {weight:n, date:session.date, sourceName:ex.name};
     }
   }
   return null;
@@ -2155,7 +2172,8 @@ function last2TopSetsFor(name){
       var top=topFromUsable(session, ex);
       if (top){ found.push(top); continue; }
       if ((ex.sets||[]).some(function(s){ return setIsOutlier(session, ex, s); })) continue;
-      if (ex.topSet && ex.topSet.weight) found.push(ex.topSet);
+      if (exerciseLoadIsOutlier(session, ex)) continue;
+      if (ex.topSet && ex.topSet.weight && !loadIsOutlierValue(ex.topSet.weight)) found.push(ex.topSet);
     }
   }
   return found;
@@ -6383,18 +6401,21 @@ function m165SelfCheck(){
   assert("voice does not rename stored squat", canonicalExerciseName("Barbell Back Squat")==="Barbell Back Squat");
   assert("voice shortcut is separate", voiceShortcutTarget("leg press")==="Deep Leg Press" && canonicalExerciseName("leg press")==="Deep Leg Press" && canonicalExerciseName("Barbell Back Squat")==="Barbell Back Squat" && canonicalExerciseName("squat")==="Barbell Back Squat");
   assert("no cross-lift PR", sameLiftNames("Heel-Raised Smith Squat").indexOf("Barbell Back Squat")<0 && sameLiftNames("Cable Row").indexOf("Single-Arm Cable Row")<0);
-  var outlier={date:"2026-12-04", exercises:[{name:"Deep Leg Press", weight:"999", sets:[{n:1,weight:999,reps:8},{n:2,weight:1000,reps:8},{n:3,weight:220,reps:10}]}]};
+  var outlier={date:"2026-12-04", exercises:[{name:"Deep Leg Press", weight:"793x8, 993x8, 450x10", topSet:{weight:993,reps:8}, sets:[{n:3,weight:793,reps:8},{n:4,weight:993,reps:8},{n:1,weight:450,reps:10}]}]};
   var later={date:"2026-12-01", exercises:[{name:"Leg Press", weight:"180", sets:[{n:1,weight:180,reps:10}], topSet:{weight:180,reps:10}}]};
   var beforeOut=JSON.stringify(outlier);
   var rec=recommendedLoad("Deep Leg Press", [outlier, later]);
-  assert("dec 4 outliers skipped", rec && rec.weight===220 && rec.set===3 && rec.date==="2026-12-04");
+  assert("dec 4 793 and 993 skipped at any set", rec && rec.weight===450 && rec.set===1 && rec.date==="2026-12-04");
   assert("outliers not annotated", JSON.stringify(outlier)===beforeOut);
   var prevHist=state.history;
   state.history=[outlier, later];
   var tops=last2TopSetsFor("Deep Leg Press");
-  assert("dec 4 top set ignores flagged rows", tops.length>=1 && tops[0].weight===220);
-  var prog=getProgressionSuggestion({reps:"10", primary:["quads"]}, [{weight:220, reps:10},{weight:220, reps:10}]);
-  assert("progression does not use flagged loads", prog.status==="increase" && String(prog.reason||"").indexOf("999")<0 && String(prog.reason||"").indexOf("1000")<0);
+  assert("dec 4 top set ignores 793 and 993", tops.length>=1 && tops[0].weight===450);
+  var newestOnly={date:"2026-12-04", exercises:[{name:"leg press", weight:"993", topSet:{weight:793,reps:6}, sets:[{n:4,weight:793,reps:6},{n:2,weight:993,reps:8}]}]};
+  var newestRec=recommendedLoad("Deep Leg Press", [newestOnly, later]);
+  assert("newest 793 and 993 do not recommend", newestRec && newestRec.weight===180 && newestRec.date==="2026-12-01");
+  var prog=getProgressionSuggestion({reps:"10", primary:["quads"]}, last2TopSetsFor("Deep Leg Press"));
+  assert("progression does not use 793 or 993", String(prog.reason||"").indexOf("793")<0 && String(prog.reason||"").indexOf("993")<0 && prog.currentWeight!==793 && prog.currentWeight!==993);
   state.history=prevHist;
   var keptMachine=mergeSetRows([{n:1, weight:40, reps:12, machine:"lf-1", confirmed:true, loggedAt:1000}], [{n:1, weight:40, reps:12, machine:"lf-2", loggedAt:1500}], {date:"2026-12-18", dayId:2, exercise:"Cable Row"});
   assert("cable machine stays on the same row", keptMachine.rows.length===1 && keptMachine.rows[0].machine==="lf-1");

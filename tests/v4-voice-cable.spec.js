@@ -28,7 +28,7 @@ test("voice shortcuts do not relabel history and Dec 4 leg-press rows stay out o
         { name: "Barbell Back Squat", weight: "300x5", topSet: { weight: 300, reps: 5 }, sets: [{ n: 1, weight: 300, reps: 5 }] }
       ]},
       { id: "2026-12-04-1", date: "2026-12-04", dayId: 1, dayTitle: "Lower A", exercises: [
-        { name: "Deep Leg Press", weight: "999x10, 1000x8", sets: [{ n: 1, weight: 999, reps: 10 }, { n: 2, weight: 1000, reps: 8 }] },
+        { name: "Deep Leg Press", weight: "793x10, 993x8", sets: [{ n: 1, weight: 793, reps: 10 }, { n: 2, weight: 993, reps: 8 }] },
         { name: "Leg Press Calf Raise", weight: "180x12", sets: [{ n: 1, weight: 180, reps: 12 }] }
       ]},
       { id: "2026-12-05-1", date: "2026-12-05", dayId: 1, dayTitle: "Lower A", exercises: [
@@ -73,12 +73,12 @@ test("voice shortcuts do not relabel history and Dec 4 leg-press rows stay out o
       dayId: 1,
       exercises: [{
         name: "Deep Leg Press",
-        weight: "999x8, 1000x8, 210x10",
-        topSet: { weight: 1000, reps: 8 },
+        weight: "793x8, 993x8, 450x10",
+        topSet: { weight: 993, reps: 8 },
         sets: [
-          { n: 1, weight: 999, reps: 8 },
-          { n: 2, weight: 1000, reps: 8 },
-          { n: 3, weight: 210, reps: 10 }
+          { n: 3, weight: 793, reps: 8 },
+          { n: 4, weight: 993, reps: 8 },
+          { n: 1, weight: 450, reps: 10 }
         ]
       }]
     };
@@ -86,34 +86,36 @@ test("voice shortcuts do not relabel history and Dec 4 leg-press rows stay out o
       id: "2026-11-20-lp",
       date: "2026-11-20",
       dayId: 1,
-      exercises: [{ name: "Leg Press", sets: [{ n: 1, weight: 180, reps: 10 }], topSet: { weight: 180, reps: 10 } }]
+      exercises: [{ name: "Leg Press", sets: [{ n: 1, weight: 450, reps: 10 }], topSet: { weight: 450, reps: 10 } }]
     };
     var before = JSON.stringify(day);
     state.history = [day, older];
     var load = recommendedLoad("Deep Leg Press");
+    var last = lastWeightFor("Deep Leg Press");
     var tops = last2TopSetsFor("Deep Leg Press");
-    var prog = getProgressionSuggestion({ reps: "10", primary: ["quads"] }, [
-      { weight: tops[0].weight, reps: tops[0].reps },
-      { weight: 210, reps: 10 }
-    ]);
+    var prog = getProgressionSuggestion({ reps: "10", primary: ["quads"] }, tops);
     var aliasOnly = recommendedLoad("Deep Leg Press", [{
       date: "2026-12-04",
-      exercises: [{ name: "leg press", sets: [{ n: 1, weight: 999, reps: 8 }, { n: 2, weight: 1000, reps: 8 }] }]
+      exercises: [{ name: "leg press", weight: "993", topSet: { weight: 793, reps: 6 }, sets: [{ n: 4, weight: 793, reps: 6 }, { n: 2, weight: 993, reps: 8 }] }]
     }, older]);
     return {
       untouched: JSON.stringify(day) === before,
       load: load,
-      top: tops[0],
-      prog: prog.reason || "",
+      last: last,
+      tops: tops,
+      prog: prog,
       aliasOnly: aliasOnly
     };
   });
   expect(mixed.untouched).toBe(true);
-  expect(mixed.load).toMatchObject({ weight: 210, set: 3, date: "2026-12-04" });
-  expect(mixed.top.weight).toBe(210);
-  expect(mixed.prog).not.toContain("999");
-  expect(mixed.prog).not.toContain("1000");
-  expect(mixed.aliasOnly.weight).toBe(180);
+  expect(mixed.load).toMatchObject({ weight: 450, set: 1, date: "2026-12-04" });
+  expect(mixed.last).toMatchObject({ weight: "450", date: "2026-12-04" });
+  expect(mixed.tops.map(function(t){ return t.weight; })).toEqual([450, 450]);
+  expect(mixed.prog.status).toBe("increase");
+  expect(mixed.prog.currentWeight).toBe(450);
+  expect(mixed.prog.reason).not.toContain("793");
+  expect(mixed.prog.reason).not.toContain("993");
+  expect(mixed.aliasOnly).toMatchObject({ weight: 450, date: "2026-11-20" });
 });
 
 test("an old squat draft is kept and is not copied onto a different lift", async function({ page }){
