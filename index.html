@@ -180,6 +180,8 @@
   .mini-bar>div{height:100%;background:var(--violet);transition:width .3s;}
   .mini-count{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap;}
   .mini-timer{font-size:10.5px;color:var(--amber);font-weight:700;white-space:nowrap;}
+  .mini-timer.warn{color:#fbbf24;}
+  .mini-timer.done{color:#22c55e;}
   .logfor-row{display:flex;align-items:center;gap:6px;padding:6px 18px 0;flex-wrap:wrap;}
   .logfor-label{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
   .logfor-btn{font-size:10px;padding:3px 8px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);font-weight:700;}
@@ -238,15 +240,29 @@
   .box-k{font-size:10px;color:var(--violet);text-transform:uppercase;font-weight:700;letter-spacing:.5px;}
   .timer-time{font-size:22px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;}
   .timer-time.done{color:var(--green);}
+  .timer-time.warn{color:var(--amber);}
   .timer-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin:8px 0;}
   .timer-bar>div{height:100%;background:var(--violet);transition:width 1s linear;}
   .timer-bar>div.done{background:var(--green);}
   .timer-box.timer-flash{animation:timerFlash .5s ease-in-out 3;}
   @keyframes timerFlash{0%,100%{background:var(--panel2);}50%{background:rgba(34,197,94,.5);}}
   .timer-btns{display:flex;gap:6px;}
+  #restBanner{
+    position:fixed;left:0;right:0;top:0;z-index:80;display:flex;align-items:center;gap:12px;
+    padding:calc(12px + env(safe-area-inset-top)) 14px 14px;box-shadow:0 10px 28px rgba(0,0,0,.5);
+  }
+  #restBanner[hidden]{display:none !important;}
+  #restBanner.warn{background:#7c4a03;color:#fff7e6;border-bottom:4px solid #f4b740;}
+  #restBanner.done{background:#064e2a;color:#ecfdf5;border-bottom:4px solid #22c55e;animation:restPulse .9s ease-in-out 6;}
+  #restBanner .rb-copy{flex:1;min-width:0;}
+  #restBanner .rb-k{font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:.4px;line-height:1.1;}
+  #restBanner .rb-sub{font-size:14px;font-weight:700;line-height:1.3;margin-top:3px;}
+  #restBanner .rb-x{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:inherit;}
+  @keyframes restPulse{0%,100%{filter:brightness(1);}50%{filter:brightness(1.35);}}
+  @media (prefers-reduced-motion:reduce){#restBanner.done{animation:none;}}
   .t-presets{margin-bottom:6px;}
   .t-pre{padding:6px 0;font-size:11px;}
-  .t-note{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.35;}
+  .t-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4;}
   .t-btn{flex:1;padding:8px 0;border-radius:8px;cursor:pointer;font-size:11.5px;font-weight:700;border:1px solid var(--border);background:transparent;color:var(--muted);}
   .t-btn.start{border-color:var(--violet);background:var(--violet);color:#0a0a0c;}
   .t-btn.pause{border-color:var(--amber);background:var(--amber);color:#0a0a0c;}
@@ -435,15 +451,20 @@
   .ss-tag{border-radius:999px;padding:1px 8px;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(139,92,246,.15);color:#ddd6fe;border:1px solid rgba(139,92,246,.45);}
   .day-sum{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45;}
   .day-sum b{color:#fff;}
+  .ex-placeholder{background:var(--panel2);border:1px dashed var(--border);border-radius:12px;padding:14px;margin:8px 0;}
+  .ex-ph{font-size:14px;font-weight:800;line-height:1.4;color:#fff;}
   .sg-m{width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:11px;padding:6px 4px;}
 
   .sg-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px;margin:12px 0;}
   .sg-voice{font-size:11.5px;color:#fde68a;line-height:1.4;margin:4px 0 8px;}
+  .sg-mic,.hist-mic{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-left:4px;color:#fde68a;vertical-align:-2px;}
+  .sg-mic svg,.hist-mic svg{display:block;width:12px;height:12px;}
+  .hist-mic{margin:0 3px 0 0;vertical-align:-1px;}
   .sg-exnote{font-size:11.5px;color:#d4d4dc;line-height:1.45;margin:0 0 8px;}
   .sg{width:100%;border-collapse:collapse;}
   .sg th{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:800;text-align:left;padding:0 3px 6px;}
   .sg td{padding:3px;vertical-align:top;}
-  .sg .n{font-weight:800;text-align:center;width:42px;padding-top:10px;font-size:14px;}
+  .sg .n{font-weight:800;text-align:center;width:auto;min-width:28px;padding-top:10px;font-size:14px;white-space:nowrap;}
   .sg-in{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:16px;font-weight:700;padding:8px 4px;text-align:center;outline:none;}
   .sg-in.blank{border-color:var(--amber);background:rgba(244,183,64,.12);}
   .sg-in.blank::placeholder{color:var(--amber);opacity:1;}
@@ -1093,10 +1114,10 @@ withFlags(X("Drag Curl","Barbell or EZ Bar","Elbow Flexion (Drag)",3,["biceps"],
 ["Superset with Rope Triceps Pushdown","Bar against the torso","Elbows move back as the bar rises","Lower under control"],
 ["Swinging","Elbows drifting forward","Letting the bar float away"],
 "Use a load you can keep on the body.","Cable drag curl."),{superset:"sat-arm"}),
-withFlags(X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],3,"12-15","60s","2-0-2-0",
-"Three sets of 12-15. Superset with the drag curl. Elbows stay pinned.",
+withFlags(X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],2,"10-12","60s","2-0-2-0",
+"Two sets of 10-12. Superset with the drag curl. Elbows stay pinned. Older logs that have three sets still show all three.",
 "Elbow extension with the upper arm fixed.",
-["Superset with Drag Curl","Elbows at your sides","Push down and spread the rope","Return only to about chest height"],
+["Superset with Drag Curl","Two working sets","Elbows at your sides","Push down and spread the rope","Return only to about chest height"],
 ["Elbows drifting forward","Leaning over the stack","Bouncing"],
 "Lighter load if the elbows move.","Straight-bar pushdown."),{superset:"sat-arm"})
 ]},
@@ -1168,13 +1189,7 @@ X("Cable Pull-Through","Cable Column","Hip Hinge — Glute Finish",4,["glute_max
 "Hip hinge against a low cable.",
 ["Rope or handle between the legs","Soft knees, hips back","Stand tall and squeeze","Do not lean back"],
 ["Rounding the low back","Turning it into a squat","Using the arms to pull"],
-"Light enough to keep the hinge.","45-degree back extension."),
-X("Band-Assisted Chin-Up (Underhand)","Pull-Up Bar + Resistance Band","Vertical Pull (Underhand)",4,["lats","biceps"],["brachialis","rhomboids"],["core","forearms"],2,"6-10","90s","1-0-3-0",
-"Underhand grip only, two sets. Stored separately from Saturday's rotating chin-up so the logs do not get merged.",
-"Underhand vertical pull.",
-["Palms toward you","Band under a knee or foot","Shoulder blades down","Lower slowly"],
-["Kipping","Switching to an overhand grip mid-set","Half reps"],
-"Use more band help before the reps get ugly.","Underhand lat pulldown."),
+"Light enough to keep the hinge. If the clock is tight, one set is the time-saving cut, after dropping the optional reverse crunch.","45-degree back extension."),
 X("Smith Overhead Press","Smith Machine","Vertical Press",4,["front_delts"],["side_delts","triceps"],["core","rotator_cuff"],2,"10","90s","2-0-1-0",
 "Two sets of 10. Ribs down, bar in front of the shoulders.",
 "Overhead press on the Smith.",
@@ -1187,6 +1202,12 @@ X("Smith Flat Press","Smith Machine","Horizontal Press",4,["chest"],["front_delt
 ["Bench flat, shoulder blades down","Lower to the mid chest","Press up and slightly together","Feet stay planted"],
 ["Bouncing","Hips leaving the bench","Elbows flared to 90 degrees"],
 "Use a load you can pause.","Dumbbell bench press."),
+X("Band-Assisted Chin-Up (Underhand)","Pull-Up Bar + Resistance Band","Vertical Pull (Underhand)",4,["lats","biceps"],["brachialis","rhomboids"],["core","forearms"],2,"6-10","90s","1-0-3-0",
+"Underhand only, right after the flat press. Two sets. This is a different log from Saturday's rotating chin-up. Pull-up practice also has one easy set on Tue, Wed, and Thu.",
+"Underhand vertical pull.",
+["Right after Smith Flat Press","Palms toward you","Band under a knee or foot","Shoulder blades down","Lower slowly"],
+["Kipping","Switching to an overhand grip mid-set","Half reps"],
+"Use more band help before the reps get ugly.","Underhand lat pulldown."),
 withFlags(X("Incline Dumbbell Curl","Dumbbells + Incline Bench","Elbow Flexion (Incline)",3,["biceps"],["brachialis","forearms"],["core"],2,"10-12","45s","2-0-2-0",
 "Superset with the single-arm cable pushdown. Upper arms stay behind the torso.",
 "Incline dumbbell curl.",
@@ -1200,13 +1221,13 @@ withFlags(X("Single-Arm Cable Pushdown","Cable Column","Elbow Extension (Single 
 ["The elbow drifting forward","Leaning over the stack","Using a two-arm load"],
 "Stop if the elbow gets cranky.","Rope pushdown."),{superset:"mon-a"}),
 withFlags(X("Dumbbell Hammer Curl","Dumbbells","Elbow Flexion (Neutral Grip)",3,["brachialis"],["biceps","forearms"],["core"],2,"12","45s","2-0-2-0",
-"Superset with the overhead cable extension. Neutral grip. If the forearm is irritable, hold the dumbbell or keep it light and pain-free.",
-"Neutral-grip elbow flexion.",
-["Superset with Overhead Cable Triceps Extension","Palms face each other","Elbows at your sides","Hold or lighten the load if the forearm complains"],
-["Swinging","Heavy grinding through forearm pain","Elbows drifting forward"],
-"Pain-free range only. A hold counts if curling hurts.","Cross-body hammer curl."),{superset:"mon-b"}),
+"Suspended. Skip it. Monday is complete without these sets. Do not train through forearm pain. A light pain-free curl is allowed only if the forearm is quiet. Older hammer-curl logs stay as they were.",
+"Neutral-grip elbow flexion, only if the forearm is quiet.",
+["Not required today","Skip the exercise when the forearm is irritable","Palms face each other if you do a light set","Elbows at your sides"],
+["Training through forearm pain","Swinging","Treating a skip as a missed required set"],
+"Skip it. The overhead cable extension still counts.","Leave it out."),{suspended:true}),
 withFlags(X("Overhead Cable Triceps Extension","Cable Column with Rope","Elbow Extension (Long Head)",3,["triceps"],[],["core","rotator_cuff"],2,"12","45s","2-1-2-0",
-"Kept on Monday. Superset with the hammer curl. Elbows point forward and the ribs stay down.",
+"Kept on Monday even when hammer curls are skipped. Elbows point forward and the ribs stay down.",
 "Overhead elbow extension.",
 ["Superset with Dumbbell Hammer Curl","Face away from the stack","Elbows forward, upper arms still","Extend, then return to a tolerable stretch"],
 ["Elbows flaring hard","Arching the low back","Using the shoulders"],
@@ -1375,7 +1396,7 @@ function storageSelfTest(){
 var DEFAULT_SYNC_ID="6ae6c009ac6210605a62d670";
 var SYNC_ID_KEY="m165-sync-id";
 var SYNC_TS_KEY="m165-sync-updatedAt";
-var SYNC_EXCLUDE=[SYNC_ID_KEY,SYNC_TS_KEY,"m165-storagetest","m165-safety-history","m165-export-snooze","m165-dup-log"];
+var SYNC_EXCLUDE=[SYNC_ID_KEY,SYNC_TS_KEY,"m165-storagetest","m165-safety-history","m165-export-snooze","m165-dup-log","m165-rest-timer"];
 var SYNC_API="https://api.jsonbin.io/v3";
 // v4: limited jsonbin ACCESS key (Bins: Read + Update only). This is a static site, so the key
 // has to sit in this client file; it cannot create, delete or list bins. The old Master Key was removed.
@@ -1414,6 +1435,46 @@ function buildSnapshot(){
 // device, or the other device saving with less data, wiped this phone's
 // workout history. It now MERGES: nothing local is ever deleted, workout
 // history is unioned by session id, and body metrics are unioned by date.
+function exerciseStorageName(name){
+  return canonicalExerciseName(name)||String(name||"");
+}
+function programDay(id){
+  var n=Number(id);
+  for (var i=0;i<DAYS.length;i++) if (DAYS[i].id===n) return DAYS[i];
+  return null;
+}
+var STALE_DAY_TITLES={
+  "Upper A — Chest, Back & Arms":1,
+  "Lower B — Glute & Hamstring Focus":1,
+  "Monday — Conditioning / Recovery":1
+};
+function applyProgramMeta(session){
+  if (!session) return session;
+  var day=programDay(session.dayId);
+  if (!day) return session;
+  if (!session.dayTitle || STALE_DAY_TITLES[session.dayTitle]) session.dayTitle=day.title;
+  if (!session.total || (Number(session.total)===6 && day.exercises.length!==6)) session.total=day.exercises.length;
+  return session;
+}
+function renameExercises(list, ctx){
+  var byName={}, order=[];
+  (list||[]).forEach(function(ex){
+    if (!ex||!ex.name) return;
+    var name=exerciseStorageName(ex.name);
+    var copy=Object.assign({}, ex, {name:name, sets:(ex.sets||[]).map(function(s){ return Object.assign({}, s); })});
+    if (!byName[name]){ order.push(name); byName[name]=copy; return; }
+    var merged=mergeSetRows(byName[name].sets, copy.sets, Object.assign({}, ctx||{}, {exercise:name, mode:"merge"}));
+    byName[name].sets=merged.rows;
+    if (copy.note && !byName[name].note) byName[name].note=copy.note;
+  });
+  return order.map(function(n){ return byName[n]; });
+}
+function normalizeVoiceSession(h){
+  if (!h||typeof h!=="object") return h;
+  var out=Object.assign({}, h);
+  out.exercises=renameExercises(h.exercises||[], {date:h.date, dayId:h.dayId});
+  return applyProgramMeta(out);
+}
 function mergeHistorySession(local, incoming, ctx){
   var out=Object.assign({}, local||{});
   incoming=incoming||{};
@@ -1425,17 +1486,18 @@ function mergeHistorySession(local, incoming, ctx){
   out.doneCount=(out.exercises||[]).length;
   if (incoming.total && (!out.total || Number(incoming.total)>Number(out.total))) out.total=incoming.total;
   if (!out.total) out.total=out.doneCount;
-  return out;
+  return applyProgramMeta(out);
 }
 function mergeHistoryArrays(localArr, incomingArr, ctx){
   var byId={}, order=[];
-  function take(h){
+  function take(h, fromVoice){
     if (!h||!h.id) return;
+    if (fromVoice) h=normalizeVoiceSession(h);
     if (!byId[h.id]){ byId[h.id]=h; order.push(h.id); return; }
     byId[h.id]=mergeHistorySession(byId[h.id], h, ctx);
   }
-  (Array.isArray(localArr)?localArr:[]).forEach(take);
-  (Array.isArray(incomingArr)?incomingArr:[]).forEach(take);
+  (Array.isArray(localArr)?localArr:[]).forEach(function(h){ take(h, false); });
+  (Array.isArray(incomingArr)?incomingArr:[]).forEach(function(h){ take(h, true); });
   return order.map(function(id){ return byId[id]; });
 }
 function mergeMetricsArrays(localArr,incomingArr,preferIncoming){
@@ -1501,8 +1563,80 @@ function mergeSnapshot(data,mode){
       localStorage.setItem(k,inc);
     }
   });
+  reconcileHistoryWithGrids();
   if (dupCtx.skipped.length) showDupNotice();
   return added;
+}
+function rowHasLog(r){
+  return !!(r && (r.confirmed || r.source==="voice" || r.source==="seed" || !isBlankVal(r.weight) || !isBlankVal(r.reps)));
+}
+function summarizeLoggedSets(sets){
+  return (sets||[]).filter(rowHasLog).map(function(s){
+    return (isBlankVal(s.weight)?"—":s.weight)+"x"+(isBlankVal(s.reps)?"—":s.reps);
+  }).join(", ");
+}
+// The set grid is what the phone is showing. After a merge, history for that
+// same date and day follows it, so a number typed on the phone is the one
+// history reports too.
+function reconcileHistoryWithGrids(){
+  var hist=jparse(localStorage.getItem(HISTORY_KEY), []);
+  if (!Array.isArray(hist)) return;
+  var keys=[];
+  for (var i=0;i<localStorage.length;i++) keys.push(localStorage.key(i));
+  var changed=false;
+  keys.forEach(function(k){
+    var m=/^m165-setgrid-draft-(\d{4}-\d{2}-\d{2})-(\d+)$/.exec(k||"");
+    if (!m) return;
+    var grid=jparse(localStorage.getItem(k), {});
+    var session=null;
+    var id=m[1]+"-"+m[2];
+    hist.forEach(function(h){ if (h&&h.id===id) session=h; });
+    if (!session) return;
+    Object.keys(grid||{}).forEach(function(name){
+      if (!name || name.charAt(0)==="_") return;
+      var logged=(Array.isArray(grid[name])?grid[name]:[]).filter(rowHasLog);
+      if (!logged.length) return;
+      var canon=exerciseStorageName(name);
+      var ex=null;
+      (session.exercises||[]).forEach(function(e){
+        if (e && exerciseStorageName(e.name)===canon) ex=e;
+      });
+      if (!ex){
+        ex={name:canon, weight:"", bonus:"", topSet:null, sets:[]};
+        session.exercises=session.exercises||[];
+        session.exercises.push(ex);
+        changed=true;
+      }
+      var byN={};
+      (ex.sets||[]).forEach(function(s){ if (s&&s.n!=null) byN[Number(s.n)]=Object.assign({}, s); });
+      logged.forEach(function(r){
+        var n=Number(r.n);
+        var weight=isBlankVal(r.weight)?null:r.weight;
+        var reps=isBlankVal(r.reps)?null:r.reps;
+        var cur=byN[n];
+        if (!cur){
+          byN[n]={n:n, weight:weight, reps:reps, note:r.note||"", confirmed:!!r.confirmed, source:r.source||""};
+          changed=true;
+          return;
+        }
+        if (!isBlankVal(weight) && !loadsEqual(cur.weight, weight)){ cur.weight=weight; changed=true; }
+        if (!isBlankVal(reps) && !loadsEqual(cur.reps, reps)){ cur.reps=reps; changed=true; }
+        if (r.source==="manual" && cur.source!=="manual"){ cur.source="manual"; changed=true; }
+        else if (r.source && !cur.source){ cur.source=r.source; changed=true; }
+        if (r.confirmed && !cur.confirmed){ cur.confirmed=true; changed=true; }
+        byN[n]=cur;
+      });
+      var next=Object.keys(byN).map(function(n){ return byN[n]; }).sort(function(a,b){ return Number(a.n)-Number(b.n); });
+      if (JSON.stringify(ex.sets||[])!==JSON.stringify(next)){ ex.sets=next; changed=true; }
+      var summary=summarizeLoggedSets(next);
+      if (summary && ex.weight!==summary){ ex.weight=summary; changed=true; }
+      if (ex.name!==canon){ ex.name=canon; changed=true; }
+    });
+    session.doneCount=(session.exercises||[]).length;
+  });
+  if (changed){
+    try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); }catch(e){}
+  }
 }
 function v4MergeKey(k){ return /^m165-(food-|pep-\d|dihexa-\d|mealprep-saved$|mealprep-list-|mealplan-supps$)/.test(k); }
 function v4MergeValue(k,a,b,preferIncoming){
@@ -1944,7 +2078,8 @@ var DRAFT_KEEP_KEY="m165-preserved-drafts";
 var SAME_LIFT_LABELS={
   "Smith Romanian Deadlift":["Smith RDL"],
   "45-Degree Back Extension":["45° Back Extension (glute-focused)","45° Back Extension"],
-  "45° Back Extension (glute-focused)":["45-Degree Back Extension"]
+  "45° Back Extension (glute-focused)":["45-Degree Back Extension"],
+  "Deep Leg Press":["Leg Press","leg press","deep leg press"]
 };
 function sameLiftNames(name){
   var names=[name], seen={};
@@ -1957,16 +2092,35 @@ function sameLiftNames(name){
   return names;
 }
 function nameMatches(logged,name){ return sameLiftNames(name).indexOf(logged)>=0; }
-var REC_OUTLIERS=[
-  {date:"2026-12-04", name:"Deep Leg Press"},
-  {date:"2026-12-04", name:"Leg Press"}
-];
-function recommendationExcluded(session, ex){
-  if (!session || !ex || !ex.name) return false;
-  for (var i=0;i<REC_OUTLIERS.length;i++){
-    if (session.date===REC_OUTLIERS[i].date && ex.name===REC_OUTLIERS[i].name) return true;
+var LEG_PRESS_NAMES={"deep leg press":1,"leg press":1};
+var REC_OUTLIER_SETS=[{date:"2026-12-04", n:1},{date:"2026-12-04", n:2}];
+function isLegPressIdentity(name){
+  var key=String(name||"").trim().toLowerCase();
+  return !!LEG_PRESS_NAMES[key];
+}
+function setIsOutlier(session, ex, setRow){
+  if (!session || !ex || !setRow || session.date!=="2026-12-04") return false;
+  if (!isLegPressIdentity(ex.name)) return false;
+  var n=Number(setRow.n);
+  for (var i=0;i<REC_OUTLIER_SETS.length;i++){
+    if (REC_OUTLIER_SETS[i].n===n) return true;
   }
   return false;
+}
+function usableSets(session, ex){
+  return (ex&&ex.sets||[]).filter(function(s){ return s && !isBlankVal(s.weight) && !setIsOutlier(session, ex, s); });
+}
+function bestUsableSet(session, ex){
+  var sets=usableSets(session, ex);
+  if (!sets.length) return null;
+  var best=sets[0];
+  sets.forEach(function(s){ if (Number(s.weight)>Number(best.weight)) best=s; });
+  return best;
+}
+function topFromUsable(session, ex){
+  var best=bestUsableSet(session, ex);
+  if (!best) return null;
+  return {weight:Number(best.weight), reps:Number(best.reps), set:best.n, date:session.date, sourceName:ex.name};
 }
 function recommendedLoad(name, sessions){
   var list=sessions||state.history;
@@ -1976,13 +2130,9 @@ function recommendedLoad(name, sessions){
     var matches=(session.exercises||[]).filter(function(e){ return e && nameMatches(e.name, name); });
     for (var j=0;j<matches.length;j++){
       var ex=matches[j];
-      if (recommendationExcluded(session, ex)) continue;
-      var sets=(ex.sets||[]).filter(function(s){ return s && !isBlankVal(s.weight); });
-      if (sets.length){
-        var best=sets[0];
-        sets.forEach(function(s){ if (Number(s.weight)>Number(best.weight)) best=s; });
-        return {weight:Number(best.weight), date:session.date, set:best.n, sourceName:ex.name};
-      }
+      var best=bestUsableSet(session, ex);
+      if (best) return {weight:Number(best.weight), date:session.date, set:best.n, sourceName:ex.name};
+      if ((ex.sets||[]).some(function(s){ return setIsOutlier(session, ex, s); })) continue;
       var n=parseFloat(ex.weight);
       if (isFinite(n)) return {weight:n, date:session.date, sourceName:ex.name};
     }
@@ -1990,19 +2140,23 @@ function recommendedLoad(name, sessions){
   return null;
 }
 function lastWeightFor(name){
-  var sorted=state.history.slice().sort(function(a,b){return a.date<b.date?1:-1;});
-  for (var i=0;i<sorted.length;i++){
-    var m=sorted[i].exercises.find(function(e){return nameMatches(e.name,name)&&e.weight&&!recommendationExcluded(sorted[i], e);});
-    if (m) return {weight:m.weight,date:sorted[i].date};
-  }
-  return null;
+  var hit=recommendedLoad(name);
+  if (!hit) return null;
+  return {weight:String(hit.weight), date:hit.date};
 }
 function last2TopSetsFor(name){
-  var sorted=state.history.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  var list=state.history.slice().sort(function(a,b){return a.date<b.date?1:-1;});
   var found=[];
-  for (var i=0;i<sorted.length&&found.length<2;i++){
-    var m=sorted[i].exercises.find(function(e){return nameMatches(e.name,name)&&e.topSet;});
-    if (m) found.push(m.topSet);
+  for (var i=0;i<list.length&&found.length<2;i++){
+    var session=list[i];
+    var matches=(session.exercises||[]).filter(function(e){ return e && nameMatches(e.name, name); });
+    for (var j=0;j<matches.length&&found.length<2;j++){
+      var ex=matches[j];
+      var top=topFromUsable(session, ex);
+      if (top){ found.push(top); continue; }
+      if ((ex.sets||[]).some(function(s){ return setIsOutlier(session, ex, s); })) continue;
+      if (ex.topSet && ex.topSet.weight) found.push(ex.topSet);
+    }
   }
   return found;
 }
@@ -2028,12 +2182,13 @@ function renderApp(){
   else app.appendChild(renderHistoryView());
   app.appendChild(renderTabBar());
   updateProgressUI();
+  raPaintAll();
 }
 function counts(){
   var day=DAYS[state.dayIdx];
   var done=0, total=0;
   for (var i=0;i<day.exercises.length;i++){
-    if (day.exercises[i].optional) continue;
+    if (day.exercises[i].optional || day.exercises[i].suspended) continue;
     total++;
     if (state.progress[i]) done++;
   }
@@ -2095,6 +2250,7 @@ function renderNav(){
     '<div class="mini-bar"><div id="miniBar" style="width:0%"></div></div>'+
     '<span class="mini-count" id="miniCount"></span>'+
     '<span class="mini-timer" id="miniTimer" style="display:none"></span>'+
+    '<span class="mini-timer" id="restChip" style="display:none"></span>'+
   '</div>');
   nav.appendChild(mini);
   var lf=el('<div class="logfor-row"><span class="logfor-label">Logging for:</span></div>');
@@ -2148,7 +2304,8 @@ function renderWorkout(){
   wrap.appendChild(renderDeloadBanner());
   var totals=daySetTotals(day, isDeloadWeek());
   var est=estimateSession(day, isDeloadWeek());
-  wrap.appendChild(el('<div class="day-sum"><b>'+totals.required+'</b> required sets'+(totals.optional?' · <b>'+totals.optional+'</b> optional, counted separately':'')+' · about <b>'+est.requiredMin+' min</b> with warm-up, transitions, and both sides'+(totals.optional?' ('+est.withOptionalMin+' min if you add the optional work)':'')+'.</div>'));
+  wrap.appendChild(el('<div class="day-sum"><b>Estimated</b> <b>'+totals.required+'</b> required sets'+(totals.optional?' · <b>'+totals.optional+'</b> optional, counted separately':'')+' · about <b>'+est.requiredMin+' min</b>. This estimate includes warm-up, one ramp set, transitions, and both sides. It is not the clock on the session timer.'+(totals.optional?' Optional work adds about '+est.optionalMin+' min. Leave Sunday hip adduction out when you are near 60 minutes.':'')+'</div>'));
+  if (day.id===4) wrap.appendChild(el('<div class="day-sum">Monday time-saving order: (1) drop the optional bench reverse crunch, (2) cut cable pull-through from 2 sets to 1, (3) suspended hammer curls stay out of the required total. Rest times stay as written.</div>'));
   wrap.appendChild(renderPendingCard());
   day.exercises.forEach(function(ex,i){
     wrap.appendChild(renderCard(ex,i));
@@ -2198,9 +2355,10 @@ function renderCard(ex,i){
     '<button class="chk" aria-label="toggle"><span class="m">✓</span></button>'+
     '<div class="card-main">'+
       '<div class="card-title-row">'+
-        '<span class="ex-name">'+esc(ex.name)+'</span>'+
+        '<span class="ex-name">'+esc(ex.name)+(rowsHaveVoice(ex)?voiceMicHTML("sg-mic"):"")+'</span>'+
         '<span class="stars">'+stars+'</span>'+
         (ex.optional?'<span class="opt-tag">Optional</span>':"")+
+        (ex.suspended?'<span class="opt-tag">Suspended</span>':"")+
         (ex.superset?'<span class="ss-tag">Superset</span>':"")+
         (gluteFocus?'<span class="glute-tag '+gluteFocus+'">Glute '+gluteFocus+'</span>':"")+
         (gridAttention(ex)?'<span class="confirm-tag">'+gridAttention(ex)+' to confirm</span>':"")+
@@ -2319,7 +2477,7 @@ function buildDetail(detail,ex,i,card){
     '<div class="timer-bar"><div style="width:100%"></div></div>'+
     '<div class="timer-btns t-presets"><button class="t-btn t-pre" data-s="60">60s</button><button class="t-btn t-pre" data-s="90">90s</button><button class="t-btn t-pre" data-s="120">2:00</button><button class="t-btn t-pre" data-s="180">3:00</button></div>'+
     '<div class="timer-btns"><button class="t-btn t-main start">Start</button><button class="t-btn plus">+15s</button><button class="t-btn rst">Reset</button></div>'+
-    '<div class="t-note">🎧 Beeps play through Bluetooth earbuds even with the screen locked. Tap Start or a preset before you lock the phone. The ring/silent switch doesn\'t affect earbuds; your <b>media volume</b> does, so turn it up.</div>'+
+    '<div class="t-note">Checking a set starts this rest and keeps the screen awake. The countdown follows the clock, so locking the phone, switching apps, or a reload keeps the right time. A banner covers the top at 10 seconds and when time is up, and a beep plays in your earbuds when the phone keeps the audio going. Turn <b>media volume</b> up. iPhone Safari can\'t vibrate. A notification only works if Mission 165 is installed on your home screen and notifications are already allowed — iOS will not deliver one later if it has frozen the page.</div>'+
   '</div>';
   // Progression tracker
   var ts=state.topSets[i]||{};
@@ -2492,12 +2650,10 @@ var EX_IMG={
   "Smith Shrug":{img:"ex_smith_shrug.jpg",cap:R+"upper traps (primary)"+O+"forearms (secondary)"},
   "Heel-Raised Smith Squat":{img:"ex_heel_squat.jpg",cap:R+"quads (primary)"+O+"glutes (secondary)"},
   "Cable Pull-Through":{img:"ex_pull_through.jpg",cap:R+"glute max (primary)"+O+"hamstrings (secondary)"},
-  "Band-Assisted Chin-Up (Underhand)":{img:"ex_chinup_underhand.jpg",cap:R+"lats and biceps (primary)"+O+"rhomboids (secondary)"},
   "Smith Overhead Press":{img:"ex_smith_ohp.jpg",cap:R+"front delts (primary)"+O+"triceps (secondary)"},
   "Smith Flat Press":{img:"ex_smith_flat_press.jpg",cap:R+"mid chest (primary)"+O+"front delts, triceps (secondary)"},
-  "Incline Dumbbell Curl":{img:"ex_incline_db_curl.jpg",cap:R+"biceps (primary)"+O+"forearms (secondary)"},
-  "Single-Arm Cable Pushdown":{img:"ex_reverse_pushdown.jpg",cap:R+"triceps (primary)"+O+"closest 3D render: reverse-grip pushdown. No separate single-arm file."},
-  "Seated Hip Adduction":{img:"ex_abduction.jpg",cap:R+"closest 3D render: seated hip machine"+O+"this photo is the abduction view. No adduction file was provided."}
+  "Incline Dumbbell Curl":{img:"ex_curl_outer.jpg",cap:R+"biceps long head (primary)"+O+"interim outer-curl studio render until a dedicated incline-curl mascot is approved"},
+  "Band-Assisted Chin-Up (Underhand)":{img:"ex_pullup.jpg",cap:R+"lats and biceps (primary)"+O+"interim pull-up studio render until a dedicated underhand mascot is approved"}
 };
 function exerciseMedia(name){
   return EX_MEDIA[GLASS_BY_NAME[name]]||EX_IMG[name]||null;
@@ -2629,7 +2785,14 @@ attachHeads("Cable Crunch",{
   upper:{label:"Upper abs",img:"ex_cablecrunch_upper.jpg",cap:"<b>Upper abs</b> lit · "+R+"upper abs"+O+"hip flexors"},
   lower:{label:"Lower abs",img:"ex_cablecrunch_lower.jpg",cap:"<b>Lower abs</b> lit · "+R+"lower abs"+O+"hip flexors"}
 });
+var EX_PLACEHOLDER={
+  "Single-Arm Cable Pushdown":"Single-Arm Cable Pushdown. Text placeholder until Damian approves a 3D mascot for this movement.",
+  "Seated Hip Adduction":"Seated Hip Adduction. Text placeholder until Damian approves a 3D mascot for this movement."
+};
 function exShotHTML(name){
+  if (EX_PLACEHOLDER[name]){
+    return '<div class="ex-media ex-shot-wrap ex-placeholder" data-placeholder="1"><div class="ex-ph">'+esc(EX_PLACEHOLDER[name])+'</div><div class="cap">No photo on this card. The opposite-movement renders are not used here.</div></div>';
+  }
   var m=exerciseMedia(name); if (!m||!m.img) return "";
   var h='<div class="ex-media ex-shot-wrap">';
   var heads=m.headImages;
@@ -2698,66 +2861,132 @@ function listHTML(k,items,warn){
   items.forEach(function(it){ h+='<li>'+esc(it)+'</li>'; });
   return h+'</ul></div>';
 }
-/* ===================== REST TIMER ALARM (v4c, Bluetooth-friendly) =====================
-   Why the old timer only partly worked on iPhone + Bluetooth earbuds:
-   - iOS suspends Web Audio and throttles timers when the screen locks / app backgrounds,
-     so a beep scheduled from JS at the end often never plays.
-   Fix used here:
-   1. Everything audio starts from the Start/preset TAP (a real user gesture).
-   2. On that tap we play ONE generated audio track = (rest length of silence) + 3 loud beeps.
-      Because it's a normal media element that is already playing, iOS keeps the audio
-      session open over Bluetooth while locked and the beeps play on time with no JS needed.
-   3. The countdown is computed from a fixed end time (Date.now), never a drifting counter.
-   4. Backup: when the clock passes the end time and the track did not play, a separate
-      3-beep data-URI <audio> plays, with Web Audio as the last fallback, plus vibrate
-      (where the browser supports it) and a screen flash.
-   5. Media Session metadata puts "Rest timer" on the lock screen with play/pause. */
+/* ===================== REST TIMER =====================================
+   Why it was unreliable on Damian's iPhone:
+   - The end time lived only in memory (RA). Locking the phone, switching apps,
+     or a reload throws that away, so the countdown sometimes vanished.
+   - setInterval does not run while iOS has frozen the page. The number only
+     moved when JavaScript was awake. Coming back could catch up, but only if
+     Safari had not discarded the page.
+   - The beep was a long file of digital silence plus a backup beep fired from
+     that frozen timer. The backup is not a tap, so iOS blocks it. A muted
+     "prime" beep was also started on the same tap as the real file, and the
+     two plays raced.
+   - Checking a set never started the timer.
+   Re-rendering the page did NOT clear the countdown. That interval is kept
+   off the list renderApp wipes, on purpose.
+   What this does:
+   - endAt is a wall-clock timestamp saved in localStorage (not synced).
+   - The on-screen time is always endAt - Date.now(), including after reload.
+   - Checking OK on a set row starts the prescribed rest (a real tap, so audio
+     may start). Voice rows use that same checkbox. A sync pull does not start
+     a rest by itself.
+   - The audio file is the rest, a beep at 10 seconds, then three beeps at the
+     end, with a tiny dither so it is not digital silence. Pause / +15 / presets
+     still work. Screen Wake Lock keeps the bench phone from auto-locking.
+   - A full-width banner is the alert you can see. Vibration is called where
+     the browser has it. iOS Safari has no vibration API. Notifications only
+     exist for an installed home-screen PWA, and iOS will not deliver one later
+     once it has frozen the page. */
+var REST_KEY="m165-rest-timer";
 var RA_RATE=8000;
-function raBeepSamples(){
-  var out=[], beeps=3, on=0.28, off=0.14, amp=118;
+function raClip(beeps, amp, freq){
+  var on=Math.round(0.22*RA_RATE), off=Math.round(0.13*RA_RATE);
+  var n=beeps*on+Math.max(0,beeps-1)*off;
+  var out=new Uint8Array(n);
+  out.fill(128);
+  var p=0;
   for (var b=0;b<beeps;b++){
-    var n=Math.round(on*RA_RATE);
-    for (var i=0;i<n;i++){
-      var t=i/RA_RATE, env=Math.min(1,i/40,(n-i)/40);
-      var v=0.75*Math.sin(2*Math.PI*1000*t)+0.25*Math.sin(2*Math.PI*2000*t);
-      out.push(128+Math.round(amp*env*v));
+    for (var i=0;i<on;i++){
+      var t=i/RA_RATE, env=Math.sin(Math.PI*i/on);
+      var v=0.8*Math.sin(2*Math.PI*freq*t)+0.2*Math.sin(2*Math.PI*freq*2*t);
+      var s=128+Math.round(amp*env*v);
+      if (s<0) s=0; if (s>255) s=255;
+      out[p+i]=s;
     }
-    if (b<beeps-1) for (var j=0;j<Math.round(off*RA_RATE);j++) out.push(128);
+    p+=on+(b<beeps-1?off:0);
   }
   return out;
 }
-var RA_BEEP=raBeepSamples(), RA_BEEP_SEC=RA_BEEP.length/RA_RATE;
-function raWavBytes(silenceSec,withBeep){
-  var ns=Math.max(0,Math.round(silenceSec*RA_RATE)), nb=withBeep?RA_BEEP.length:0, n=ns+nb;
-  var buf=new Uint8Array(44+n), dv=new DataView(buf.buffer);
+function raTickClip(){
+  var on=Math.round(0.045*RA_RATE), out=new Uint8Array(on);
+  out.fill(128);
+  for (var i=0;i<on;i++){
+    var env=Math.sin(Math.PI*i/on);
+    var s=128+Math.round(28*env*Math.sin(2*Math.PI*660*i/RA_RATE));
+    if (s<0) s=0; if (s>255) s=255;
+    out[i]=s;
+  }
+  return out;
+}
+var RA_END_CLIP=raClip(3, 118, 1040);
+var RA_WARN_CLIP=raClip(2, 96, 880);
+var RA_TICK_CLIP=raTickClip();
+var RA_BEEP_SEC=RA_END_CLIP.length/RA_RATE;
+function raWrapWav(pcm){
+  var n=pcm.length, buf=new Uint8Array(44+n), dv=new DataView(buf.buffer);
   function str(o,s){ for (var i=0;i<s.length;i++) buf[o+i]=s.charCodeAt(i); }
   str(0,"RIFF"); dv.setUint32(4,36+n,true); str(8,"WAVE"); str(12,"fmt ");
   dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
   dv.setUint32(24,RA_RATE,true); dv.setUint32(28,RA_RATE,true); dv.setUint16(32,1,true); dv.setUint16(34,8,true);
   str(36,"data"); dv.setUint32(40,n,true);
-  buf.fill(128,44,44+ns);
-  for (var k=0;k<nb;k++) buf[44+ns+k]=RA_BEEP[k];
+  buf.set(pcm, 44);
   return buf;
 }
 function raDataUri(bytes){ var s=""; for (var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return "data:audio/wav;base64,"+btoa(s); }
-var RA_BEEP_URI=raDataUri(raWavBytes(0.05,true));   // bundled 3-beep clip (backup)
-var RA_SILENT_URI=raDataUri(raWavBytes(1,false));   // 1 s silence, looped after the alarm if needed
-var RA={running:false,endAt:0,base:90,left:90,ex:null,alerted:false,track:null,trackUrl:null,beepEl:null,iv:null,log:[]};
+function raMix(pcm, atSec, clip){
+  var at=Math.round(atSec*RA_RATE);
+  for (var i=0;i<clip.length;i++){
+    var o=at+i;
+    if (o>=0 && o<pcm.length) pcm[o]=clip[i];
+  }
+}
+function raRestPcm(sec){
+  sec=Math.max(0, Number(sec)||0);
+  var n=Math.round(sec*RA_RATE)+RA_END_CLIP.length;
+  var pcm=new Uint8Array(n);
+  pcm.fill(128);
+  var x=0x1234567;
+  for (var i=0;i<n;i+=8){
+    x=(1664525*x+1013904223)>>>0;
+    pcm[i]=128+((x>>>31)?1:-1);
+  }
+  var marks=[sec];
+  if (sec>12){ raMix(pcm, sec-10, RA_WARN_CLIP); marks.push(sec-10); }
+  for (var t=10;t<sec-1;t+=10){
+    var close=false;
+    for (var m=0;m<marks.length;m++) if (Math.abs(t-marks[m])<1.2) close=true;
+    if (!close) raMix(pcm, t, RA_TICK_CLIP);
+  }
+  raMix(pcm, sec, RA_END_CLIP);
+  return pcm;
+}
+var RA_BEEP_URI=raDataUri(raWrapWav(RA_END_CLIP));
+var RA={
+  running:false,paused:false,endAt:0,base:90,left:90,ex:null,
+  alerted:false,warned:false,warnDismissed:false,bannerOff:false,
+  track:null,trackUrl:null,trackOk:false,trackPlayedOut:false,trackStarting:false,
+  beepEl:null,iv:null,log:[],wake:null
+};
 window.__RA=RA;
 function raLog(m){ RA.log.push(m); if (RA.log.length>50) RA.log.shift(); }
+function raLeftSec(endAt, now){ return Math.max(0, Math.ceil(((endAt||0)-(now||0))/1000)); }
 var sharedAudioCtx=null;
 function unlockAudio(){
   try{
     if (!sharedAudioCtx) sharedAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
     if (sharedAudioCtx.state==="suspended") sharedAudioCtx.resume();
   }catch(e){}
-  try{
-    if (!RA.beepEl){ RA.beepEl=new Audio(RA_BEEP_URI); RA.beepEl.preload="auto"; }
-    // prime the backup beep inside the tap so iOS lets it play later
-    var b=RA.beepEl; b.muted=true; var pr=b.play(); if (pr&&pr.then) pr.then(function(){ b.pause(); b.currentTime=0; b.muted=false; }).catch(function(){ b.muted=false; });
-  }catch(e){}
 }
-function playAlertTone(){ // Web Audio fallback
+function raEnsureBeep(){
+  if (!RA.beepEl){
+    RA.beepEl=new Audio(RA_BEEP_URI);
+    RA.beepEl.preload="auto";
+    RA.beepEl.setAttribute("playsinline","");
+  }
+  return RA.beepEl;
+}
+function playAlertTone(){
   try{
     unlockAudio(); if (!sharedAudioCtx) return;
     var ctx=sharedAudioCtx, now=ctx.currentTime;
@@ -2772,21 +3001,62 @@ function playAlertTone(){ // Web Audio fallback
     });
   }catch(e){}
 }
-function raStopTrack(){
-  if (RA.track){ try{ RA.track.pause(); }catch(e){} RA.track.onended=null; RA.track=null; }
-  if (RA.trackUrl){ try{ URL.revokeObjectURL(RA.trackUrl); }catch(e){} RA.trackUrl=null; }
+function raPlayClip(el){
+  if (!el) return;
+  try{
+    el.muted=false; el.volume=1;
+    try{ el.currentTime=0; }catch(e){}
+    var p=el.play();
+    if (p&&p.catch) p.catch(function(){ raLog("clip-blocked"); playAlertTone(); });
+  }catch(e){ playAlertTone(); }
 }
-function raStartTrack(sec){
+function raStopTrack(){
+  if (RA.track){ try{ RA.track.pause(); RA.track.onended=null; }catch(e){} RA.track=null; }
+  if (RA.trackUrl){ try{ URL.revokeObjectURL(RA.trackUrl); }catch(e){} RA.trackUrl=null; }
+  RA.trackOk=false; RA.trackStarting=false;
+}
+function raTrackLive(){
+  return !!(RA.track && !RA.track.paused && !RA.track.ended && !RA.track.error && (RA.trackOk || RA.trackStarting));
+}
+function raSoundCovered(){
+  if (RA.trackPlayedOut) return true;
+  if (RA.track && RA.track.ended && RA.trackOk) return true;
+  return raTrackLive();
+}
+function raStartTrackBytes(pcm){
   raStopTrack();
   try{
-    var url=URL.createObjectURL(new Blob([raWavBytes(sec,true)],{type:"audio/wav"}));
-    var a=new Audio(url); a.preload="auto"; a.setAttribute("playsinline","");
-    RA.track=a; RA.trackUrl=url; RA.trackOk=false; RA.trackSec=sec;
-    a.onplaying=function(){ RA.trackOk=true; };
-    a.onended=function(){ raLog("track-ended"); raFinish("track"); };
-    var p=a.play(); raLog("track-start "+sec);
-    if (p&&p.catch) p.catch(function(err){ RA.trackOk=false; raLog("track-blocked"); });
-  }catch(e){ RA.trackOk=false; raLog("track-error"); }
+    var url=URL.createObjectURL(new Blob([raWrapWav(pcm)],{type:"audio/wav"}));
+    var a=new Audio(url);
+    a.preload="auto"; a.setAttribute("playsinline",""); a.volume=1;
+    RA.track=a; RA.trackUrl=url; RA.trackOk=false; RA.trackPlayedOut=false; RA.trackStarting=true;
+    a.onplaying=function(){ RA.trackOk=true; RA.trackStarting=false; };
+    a.onended=function(){ RA.trackPlayedOut=true; RA.trackStarting=false; raLog("track-ended"); if (!RA.alerted) raFinish("track"); };
+    a.onerror=function(){ RA.trackStarting=false; RA.trackOk=false; raLog("track-error"); };
+    var p=a.play(); raLog("track-start");
+    if (p&&p.catch) p.catch(function(){ RA.trackStarting=false; RA.trackOk=false; raLog("track-blocked"); });
+  }catch(e){ RA.trackStarting=false; raLog("track-error"); }
+}
+function raStartTrack(sec){
+  sec=Number(sec)||0;
+  if (sec<=0.25) return;
+  try{ raStartTrackBytes(raRestPcm(sec)); }
+  catch(e){ raLog("pcm-error"); }
+}
+function raRealignTrack(){
+  var a=RA.track;
+  if (!a || a.ended || !RA.running) return;
+  var remain=Math.max(0, (RA.endAt-Date.now())/1000);
+  if (remain<=0) return;
+  var dur=a.duration;
+  if (dur && isFinite(dur) && dur>0){
+    var target=Math.max(0, Math.min(dur-0.05, dur-RA_BEEP_SEC-remain));
+    try{ if (Math.abs((a.currentTime||0)-target)>0.4) a.currentTime=target; }catch(e){}
+  }
+  if (a.paused){
+    var p=a.play();
+    if (p&&p.catch) p.catch(function(){ raLog("resume-blocked"); });
+  }
 }
 function raMedia(title){
   try{
@@ -2797,73 +3067,304 @@ function raMedia(title){
     navigator.mediaSession.playbackState=RA.running?"playing":"paused";
   }catch(e){}
 }
-function raFmt(s){ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function raFmt(s){ s=Math.max(0, Math.round(s)||0); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function raVibrate(pattern){
+  try{ if (navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
+}
+function raMaybeNotify(title, body){
+  try{
+    if (typeof Notification==="undefined" || Notification.permission!=="granted") return;
+    var opts={body:body, icon:"icon-192.png", tag:"m165-rest"};
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration){
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if (reg && reg.showNotification) reg.showNotification(title, opts);
+        else { try{ new Notification(title, opts); }catch(e){} }
+      }).catch(function(){ try{ new Notification(title, opts); }catch(e){} });
+    } else { try{ new Notification(title, opts); }catch(e){} }
+  }catch(e){}
+}
+function raRequestWake(){
+  try{
+    if (!navigator.wakeLock || document.visibilityState!=="visible") return;
+    var p=navigator.wakeLock.request("screen");
+    if (p&&p.then) p.then(function(s){
+      RA.wake=s;
+      s.addEventListener("release", function(){ if (RA.wake===s) RA.wake=null; });
+    }).catch(function(){});
+  }catch(e){}
+}
+function raReleaseWake(){
+  try{ if (RA.wake){ var s=RA.wake; RA.wake=null; s.release(); } }catch(e){ RA.wake=null; }
+}
+function raPersist(){
+  try{
+    if (!RA.ex){ localStorage.removeItem(REST_KEY); return; }
+    var rec={
+      ex:RA.ex, base:RA.base, endAt:RA.endAt, left:RA.left,
+      running:!!RA.running, paused:!!RA.paused, alerted:!!RA.alerted, warned:!!RA.warned,
+      warnDismissed:!!RA.warnDismissed, bannerOff:!!RA.bannerOff
+    };
+    if (typeof storeLocal==="function") storeLocal(REST_KEY, JSON.stringify(rec));
+    else localStorage.setItem(REST_KEY, JSON.stringify(rec));
+  }catch(e){}
+}
+function raEnsureBanner(){
+  var b=document.getElementById("restBanner");
+  if (b) return b;
+  b=document.createElement("div");
+  b.id="restBanner";
+  b.className="done";
+  b.hidden=true;
+  b.setAttribute("role","status");
+  b.setAttribute("aria-live","assertive");
+  b.innerHTML='<div class="rb-copy"><div class="rb-k"></div><div class="rb-sub"></div></div><button type="button" class="rb-x">Dismiss</button>';
+  b.querySelector(".rb-x").addEventListener("click", function(e){ e.stopPropagation(); raDismissBanner(); });
+  document.body.appendChild(b);
+  return b;
+}
+function raShowBanner(kind){
+  var b=raEnsureBanner();
+  var warn=kind==="warn";
+  b.className=warn?"warn":"done";
+  b.hidden=false;
+  b.querySelector(".rb-k").textContent=warn?"10 seconds":"Rest is over";
+  b.querySelector(".rb-sub").textContent=(RA.ex?RA.ex+" — ":"")+(warn?"get ready for the next set":"time for the next set");
+  if (!warn){ try{ document.title="Rest is over · Mission 165"; }catch(e){} }
+}
+function raHideBanner(){
+  var b=document.getElementById("restBanner");
+  if (b) b.hidden=true;
+}
+function raDismissBanner(){
+  var b=document.getElementById("restBanner");
+  if (b && b.classList.contains("warn")) RA.warnDismissed=true;
+  else RA.bannerOff=true;
+  raHideBanner();
+  if (!RA.running){ try{ document.title="Mission 165"; }catch(e){} }
+  raPersist();
+}
+function raRestoreTitle(){ try{ document.title="Mission 165"; }catch(e){} }
 function raFinish(src){
   if (RA.alerted) return;
-  RA.alerted=true; RA.running=false; RA.left=0;
+  RA.alerted=true; RA.running=false; RA.paused=false; RA.left=0; RA.bannerOff=false;
   if (RA.iv){ clearInterval(RA.iv); RA.iv=null; }
-  // If the long track didn't actually play its beeps, use the backups.
-  var trackPlayed=src==="track" || (RA.track && RA.trackOk && !RA.track.paused && !RA.track.error);
-  if (!trackPlayed){
+  var covered=src==="track" || raSoundCovered();
+  if (!covered){
     raStopTrack();
-    var b=RA.beepEl; raLog("backup-beep");
-    try{ b.muted=false; b.currentTime=0; var p=b.play(); if (p&&p.catch) p.catch(function(){ raLog("webaudio-fallback"); playAlertTone(); }); }
-    catch(e){ raLog("webaudio-fallback"); playAlertTone(); }
-  } else raLog("alarm-by-track");
-  if (navigator.vibrate) { try{ navigator.vibrate([300,120,300,120,300]); raLog("vibrate"); }catch(e){} }
-  raMedia("Rest done — next set");
-  document.querySelectorAll(".timer-box").forEach(function(bx){ if (bx.dataset.ex===RA.ex){ bx.classList.add("timer-flash"); setTimeout(function(){ bx.classList.remove("timer-flash"); },1600); } });
+    raLog("backup-beep");
+    raPlayClip(raEnsureBeep());
+  } else raLog("alarm-by-track "+(src||""));
+  raVibrate([300,120,300,120,400]);
+  raReleaseWake();
+  raShowBanner("done");
+  raMaybeNotify("Rest is over", (RA.ex?RA.ex+". ":"")+"Time for the next set.");
+  raMedia("Rest is over");
+  raPersist();
+  document.querySelectorAll(".timer-box").forEach(function(bx){
+    if (bx.dataset.ex===RA.ex){
+      bx.classList.add("timer-flash");
+      setTimeout(function(){ bx.classList.remove("timer-flash"); },1600);
+    }
+  });
+  raPaintAll();
+}
+function raWarn(){
+  if (RA.warned || RA.alerted || RA.warnDismissed) return;
+  RA.warned=true;
+  raShowBanner("warn");
+  raVibrate([120,80,120]);
+  if (!raTrackLive()) raPlayClip(raEnsureBeep());
+  raPersist();
   raPaintAll();
 }
 function raTick(){
   if (!RA.running) return;
-  RA.left=Math.max(0,Math.ceil((RA.endAt-Date.now())/1000));
-  // grace: give the track up to ~1.5 s past the end to play its own beeps
-  if (Date.now()>=RA.endAt + ((RA.track&&RA.trackOk)?(RA_BEEP_SEC*1000+500):0)) { raFinish("clock"); return; }
+  var now=Date.now();
+  RA.left=raLeftSec(RA.endAt, now);
+  if (!RA.warned && !RA.alerted && !RA.warnDismissed && RA.base>12 && RA.left<=10 && RA.left>0 && now<RA.endAt) raWarn();
+  if (now>=RA.endAt){ raFinish("clock"); return; }
   raPaintAll();
 }
-function raStart(sec,ex){
-  unlockAudio();
-  RA.ex=ex; RA.base=sec; RA.left=sec; RA.alerted=false; RA.running=true;
-  RA.endAt=Date.now()+sec*1000;
-  raStartTrack(sec);
+function raEnsureInterval(){
   if (RA.iv) clearInterval(RA.iv);
-  RA.iv=setInterval(raTick,250);   // not trackInterval: survives re-renders
-  raMedia("Rest "+raFmt(sec)); raPaintAll();
+  RA.iv=setInterval(raTick, 250); // not trackInterval: renderApp must not kill this
+}
+function raStart(sec, ex){
+  sec=Math.max(1, Math.round(Number(sec)||0));
+  RA.ex=ex; RA.base=sec; RA.left=sec;
+  RA.alerted=false; RA.warned=false; RA.warnDismissed=false; RA.bannerOff=false;
+  RA.running=true; RA.paused=false;
+  raHideBanner();
+  raRestoreTitle();
+  var pcm=null;
+  try{ pcm=raRestPcm(sec); }catch(e){ raLog("pcm-error"); }
+  RA.endAt=Date.now()+sec*1000;
+  if (pcm) raStartTrackBytes(pcm);
+  raEnsureInterval();
+  raRequestWake();
+  raPersist();
+  raMedia("Rest "+raFmt(sec));
+  raPaintAll();
 }
 function raPause(){
   if (!RA.running) return;
-  RA.left=Math.max(0,Math.ceil((RA.endAt-Date.now())/1000)); RA.running=false;
+  RA.left=raLeftSec(RA.endAt, Date.now());
+  RA.running=false; RA.paused=true;
   if (RA.iv){ clearInterval(RA.iv); RA.iv=null; }
-  raStopTrack(); raMedia("Paused "+raFmt(RA.left)); raPaintAll();
+  raStopTrack();
+  raReleaseWake();
+  raPersist();
+  raMedia("Rest paused "+raFmt(RA.left));
+  raRestoreTitle();
+  raPaintAll();
 }
-function raResume(){ if (!RA.running && RA.left>0 && RA.ex) { var b=RA.base; raStart(RA.left,RA.ex); RA.base=b; raPaintAll(); } }
-function raAdd(n,ex){
+function raResume(){
+  if (RA.running || RA.alerted || !RA.ex || RA.left<=0) return;
+  var b=RA.base;
+  raStart(RA.left, RA.ex);
+  RA.base=b;
+  raPersist();
+  raPaintAll();
+}
+function raAdd(n, ex){
   if (RA.ex!==ex) return;
+  n=Number(n)||0;
   if (RA.running){
-    unlockAudio();
-    RA.endAt+=n*1000; RA.base+=n;
-    raStartTrack(Math.max(0,(RA.endAt-Date.now())/1000));
+    RA.endAt+=n*1000;
+    RA.base+=n;
+    RA.left=raLeftSec(RA.endAt, Date.now());
+    if (RA.left>10){ RA.warned=false; RA.warnDismissed=false; raHideBanner(); raRestoreTitle(); }
+    raStartTrack(Math.max(0, (RA.endAt-Date.now())/1000));
+    raPersist();
     raTick();
-  } else { RA.left+=n; RA.base=Math.max(RA.base,RA.left); RA.alerted=false; raPaintAll(); }
+  } else {
+    RA.left=(RA.left||0)+n;
+    RA.base=Math.max(RA.base||0, RA.left);
+    RA.alerted=false; RA.bannerOff=false;
+    raHideBanner();
+    raPersist();
+    raPaintAll();
+  }
 }
-function raReset(ex,base){ if (RA.ex===ex){ RA.running=false; if (RA.iv){clearInterval(RA.iv);RA.iv=null;} raStopTrack(); RA.ex=null; RA.alerted=false; raMedia("Rest timer"); } raPaintAll(); }
-document.addEventListener("visibilitychange",function(){ if (document.visibilityState==="visible") raTick(); });
+function raReset(ex){
+  if (RA.ex!==ex) return;
+  RA.running=false;
+  if (RA.iv){ clearInterval(RA.iv); RA.iv=null; }
+  raStopTrack();
+  raReleaseWake();
+  RA.ex=null; RA.paused=false; RA.alerted=false; RA.warned=false; RA.warnDismissed=false; RA.bannerOff=false; RA.left=0;
+  raHideBanner();
+  raRestoreTitle();
+  raPersist();
+  raMedia("Rest timer");
+  raPaintAll();
+}
+function raOnVisible(){
+  if (document.visibilityState==="hidden"){ raPersist(); return; }
+  if (RA.running){
+    raRequestWake();
+    raRealignTrack();
+    raEnsureInterval();
+  }
+  raTick();
+}
+document.addEventListener("visibilitychange", raOnVisible);
+window.addEventListener("pageshow", function(){
+  if (RA.running) raEnsureInterval();
+  raTick();
+});
+document.addEventListener("pointerdown", function(e){
+  if (!RA.running || RA.alerted) return;
+  if (raTrackLive()) return;
+  var t=e.target;
+  if (t && t.closest && t.closest(".timer-box, .sg-c, #restBanner")) return;
+  raStartTrack(Math.max(0, (RA.endAt-Date.now())/1000));
+}, true);
 function raPaintBox(box){
-  var mine=RA.ex===box.dataset.ex, base=parseInt(box.dataset.base,10)||60;
-  var left=mine?RA.left:base, tot=mine?RA.base:base, running=mine&&RA.running;
-  box.querySelector(".timer-time").textContent=raFmt(left);
-  box.querySelector(".timer-time").classList.toggle("done",mine&&left===0);
-  var bar=box.querySelector(".timer-bar>div"); bar.style.width=(tot?left/tot*100:0)+"%"; bar.classList.toggle("done",mine&&left===0);
-  var st=box.querySelector(".t-main"); st.textContent=running?"Pause":(mine&&left===0?"Restart":(mine&&left<tot?"Resume":"Start")); st.className="t-btn t-main "+(running?"pause":"start");
+  var mine=RA.ex===box.dataset.ex;
+  var base=parseInt(box.dataset.base,10)||60;
+  var left=mine?RA.left:base;
+  var tot=mine?Math.max(RA.base||base,1):base;
+  var running=!!(mine&&RA.running);
+  var done=!!(mine&&RA.alerted);
+  var paused=!!(mine&&RA.paused&&!done&&left>0);
+  var warn=running&&!done&&!!RA.warned&&left<=10;
+  var time=box.querySelector(".timer-time");
+  time.textContent=done?"0:00":raFmt(left);
+  time.classList.toggle("done", done);
+  time.classList.toggle("warn", warn);
+  var bar=box.querySelector(".timer-bar>div");
+  bar.style.width=(done?0:Math.max(0, Math.min(100, (left/tot)*100)))+"%";
+  bar.classList.toggle("done", done);
+  var st=box.querySelector(".t-main");
+  var label=running?"Pause":(done?"Restart":(paused?"Resume":"Start"));
+  st.textContent=label;
+  st.className="t-btn t-main "+(running?"pause":"start");
+  box.dataset.state=running?"running":(done?"done":(paused?"paused":"idle"));
 }
-function raPaintAll(){ document.querySelectorAll(".timer-box[data-ex]").forEach(raPaintBox); }
+function raPaintChrome(){
+  var chip=document.getElementById("restChip");
+  if (chip){
+    var show=!!(RA.ex && (RA.running || RA.alerted || RA.paused));
+    chip.style.display=show?"":"none";
+    chip.classList.toggle("warn", !!(RA.running && RA.warned && RA.left<=10));
+    chip.classList.toggle("done", !!RA.alerted);
+    if (show) chip.textContent=RA.alerted?"Rest over":("Rest "+raFmt(RA.left)+(RA.running?"":" paused"));
+  }
+  try{
+    if (RA.running){
+      var title="Rest "+raFmt(RA.left)+" · Mission 165";
+      if (document.title!==title) document.title=title;
+    }
+  }catch(e){}
+}
+function raPaintAll(){
+  document.querySelectorAll(".timer-box[data-ex]").forEach(raPaintBox);
+  raPaintChrome();
+}
 function parseRestSeconds(restStr){
   var s=String(restStr), nums=(s.match(/\d+/g)||[]).map(Number);
   if (nums.length===0) return 60;
   var v=nums.length===1?nums[0]:(nums[0]+nums[1])/2;
   if (/min/i.test(s)) v=v*60;
   return Math.round(v);
+}
+function raRestore(){
+  var rec=null;
+  try{ rec=JSON.parse(localStorage.getItem(REST_KEY)||"null"); }catch(e){ rec=null; }
+  if (!rec || !rec.ex || !rec.endAt) return;
+  var now=Date.now();
+  if (now>rec.endAt+3*60*1000){
+    try{ localStorage.removeItem(REST_KEY); }catch(e){}
+    return;
+  }
+  if (!rec.running && !rec.alerted && !(rec.left>0)){
+    try{ localStorage.removeItem(REST_KEY); }catch(e){}
+    return;
+  }
+  RA.ex=rec.ex;
+  RA.base=rec.base||90;
+  RA.endAt=rec.endAt;
+  RA.warned=!!rec.warned;
+  RA.warnDismissed=!!rec.warnDismissed;
+  RA.bannerOff=!!rec.bannerOff;
+  RA.alerted=!!rec.alerted;
+  RA.paused=!!rec.paused && !rec.alerted && !rec.running;
+  RA.running=!!rec.running && !rec.alerted;
+  if (RA.alerted){
+    RA.running=false; RA.left=0;
+    if (!RA.bannerOff) raShowBanner("done");
+  } else if (!RA.running){
+    RA.left=rec.left||0;
+  } else if (now>=RA.endAt){
+    raFinish("restore");
+  } else {
+    RA.left=raLeftSec(RA.endAt, now);
+    if (!RA.warned && !RA.warnDismissed && RA.base>12 && RA.left<=10) raWarn();
+    raEnsureInterval();
+    raRequestWake();
+  }
+  raPaintAll();
 }
 function attachTimer(box,restLabel,exName){
   var base=parseRestSeconds(restLabel);
@@ -2872,12 +3373,16 @@ function attachTimer(box,restLabel,exName){
   box.querySelector(".t-main").addEventListener("click",function(e){
     e.stopPropagation();
     if (RA.ex===ex()&&RA.running) return raPause();
-    if (RA.ex===ex()&&RA.left>0&&!RA.alerted) return raResume();
-    raStart(RA.ex===ex()&&RA.left===0?RA.base:base,ex());
+    if (RA.ex===ex()&&RA.paused&&!RA.alerted&&RA.left>0) return raResume();
+    raStart(RA.ex===ex()&&RA.base?RA.base:base, ex());
   });
-  box.querySelector(".plus").addEventListener("click",function(e){ e.stopPropagation(); if (RA.ex!==ex()) { RA.ex=ex(); RA.base=RA.left=base; RA.running=false; RA.alerted=false; } raAdd(15,ex()); });
-  box.querySelector(".rst").addEventListener("click",function(e){ e.stopPropagation(); raReset(ex(),base); });
-  box.querySelectorAll(".t-pre").forEach(function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); raStart(parseInt(b.dataset.s,10),ex()); }); });
+  box.querySelector(".plus").addEventListener("click",function(e){
+    e.stopPropagation();
+    if (RA.ex!==ex()){ RA.ex=ex(); RA.base=RA.left=base; RA.running=false; RA.alerted=false; RA.warned=false; }
+    raAdd(15, ex());
+  });
+  box.querySelector(".rst").addEventListener("click",function(e){ e.stopPropagation(); raReset(ex()); });
+  box.querySelectorAll(".t-pre").forEach(function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); raStart(parseInt(b.dataset.s,10), ex()); }); });
   raPaintBox(box);
 }
 /* ============================= HISTORY VIEW ============================= */
@@ -3039,7 +3544,7 @@ function renderHistoryView(){
       if (x.sets&&x.sets.length){
         setHtml=x.sets.map(function(s){
           var wBlank=isBlankVal(s.weight), rBlank=isBlankVal(s.reps);
-          return '<div class="b">set '+s.n+': '+(wBlank?'<span class="pend-miss">weight not recorded</span>':esc(setVal(s.weight)))+' x '+(rBlank?'<span class="pend-miss">reps not recorded</span>':esc(setVal(s.reps)))+(s.note?' · '+esc(s.note):'')+'</div>';
+          return '<div class="b">'+(s.source==="voice"?voiceMicHTML("hist-mic"):"")+'set '+s.n+': '+(wBlank?'<span class="pend-miss">weight not recorded</span>':esc(setVal(s.weight)))+' x '+(rBlank?'<span class="pend-miss">reps not recorded</span>':esc(setVal(s.reps)))+(s.note?' · '+esc(s.note):'')+'</div>';
         }).join("");
       }
       var d=el('<div class="hist-ex"><div class="row"><span>✓ '+esc(x.name)+'</span>'+
@@ -3325,19 +3830,8 @@ function renderRecoverView(){
 }
 /* ============================= v2: MILESTONES (read-only) ============================= */
 // Built into the app, not stored, so they can never be lost or overwritten.
-var MILESTONES=[
-  {date:"2026-03-01",label:"Mar 2026",weight:207,text:"<b>Mission start: 207 lb</b>"},
-  {date:"2026-04-24",weight:200.1,text:"Styku body scan: <b>200.1 lb</b>, <b>32.5%</b> body fat"},
-  {date:"2026-05-17",weight:198,text:"<b>198 lb</b>"},
-  {date:"2026-09-19",weight:173.4,text:"<b>173.4 lb</b>"},
-  {date:"2026-11-13",weight:165.1,goal:true,text:"<b>165.1 lb: GOAL MET</b>"},
-  {date:"2026-11-15",weight:163.7,text:"<b>163.7 lb</b>, <b>24.1%</b> body fat"},
-  {date:"2026-11-17",weight:164.0,text:"Smart scale: <b>164.0 lb</b>, body fat <b>24.1%</b>, subcutaneous fat 21.1%, visceral fat 10, metabolic age 58, muscle mass 118.1 lb, BMR 1,557"}
-];
-var LIFT_MILESTONES=[
-  {text:"Leg press: <b>210 \u2192 400 lb</b>"},
-  {text:"Hip thrust: <b>270 lb \u00d7 10</b>"}
-];
+var MILESTONES=[];
+var LIFT_MILESTONES=[];
 function renderMilestonesCard(){
   var c=el('<div class="ms-card"><div class="k">\ud83c\udfc6 Milestones (read-only)</div></div>');
   MILESTONES.forEach(function(m){
@@ -3350,22 +3844,7 @@ function renderMilestonesCard(){
   return c;
 }
 // Nov 17 2026 Smith full-body session, in the app's normal history format.
-var SEED_SESSIONS=[
-  {id:"2026-11-17-smith",date:"2026-11-17",dayId:4,dayTitle:"Smith Full Body",durationMin:null,exercises:[
-    {name:"Smith RDL",weight:"50x20, 80x10, 100x10, 110x10, 120x10, 140x10, 150x8",bonus:"",topSet:{weight:150,reps:8}},
-    {name:"Smith Hip Thrust",weight:"80, 100, 110, 120, 140, 150 x10 each",bonus:"",topSet:{weight:150,reps:10}},
-    {name:"Smith Bent-Over Row",weight:"80x10, 100x8, 110x8, 120x6, 140x6, 150x4",bonus:"",topSet:{weight:150,reps:4}},
-    {name:"Lateral Curtsy Lunge",weight:"20x10, 40x8, 50x6",bonus:"",topSet:{weight:50,reps:6}},
-    {name:"Bicep Curl",weight:"20x10, 40x8, 50x6",bonus:"",topSet:{weight:50,reps:6}},
-    {name:"Calf Raise",weight:"80x20, 160x20, 270x14",bonus:"",topSet:{weight:270,reps:14}},
-    {name:"Reverse Shoulder Shrugs",weight:"25x10, 45x10, 80x6",bonus:"",topSet:{weight:80,reps:6}},
-    {name:"Smith Kneeling Good Morning",weight:"80x10, 100x10, 120x8",bonus:"",topSet:{weight:120,reps:8}},
-    {name:"Smith Incline Bench",weight:"50x10, 50x10, 50x8",bonus:"",topSet:{weight:50,reps:10}},
-    {name:"Reverse Dips",weight:"3x20 (bodyweight)",bonus:"",topSet:null},
-    {name:"Plank",weight:"2 x 1:30",bonus:"",topSet:null},
-    {name:"Windshield Wipers",weight:"1x8 each side",bonus:"",topSet:null}
-  ]}
-];
+var SEED_SESSIONS=[];
 SEED_SESSIONS.forEach(function(s){ s.doneCount=s.exercises.length; s.total=s.exercises.length; });
 function seedHistory(){
   // Adds the seed sessions only if a session with that id isn't already there.
@@ -3453,6 +3932,7 @@ function workingSets(ex, deload){
 function daySetTotals(day, deload){
   var req=0, opt=0;
   (day.exercises||[]).forEach(function(ex){
+    if (ex.suspended) return;
     var n=workingSets(ex, deload);
     if (ex.optional) opt+=n; else req+=n;
   });
@@ -3483,6 +3963,7 @@ function estimateSession(day, deload){
   exercises.forEach(function(ex){
     var bouts=boutCount(ex, deload);
     var secs=bouts*workSeconds(ex)+Math.max(0,bouts-1)*restSeconds(ex);
+    if (ex.suspended) return;
     if (ex.optional) optional+=secs; else required+=secs;
     if (!first && !ex.optional) first=ex;
     if (prev && prev.superset && prev.superset===ex.superset){}
@@ -3502,6 +3983,7 @@ function cutVolume(opts){
   var direct={}, indirect={};
   DAYS.forEach(function(d){
     d.exercises.forEach(function(ex){
+      if (ex.suspended) return;
       if (opts.optionalOnly && !ex.optional) return;
       if (!opts.includeOptional && ex.optional) return;
       var n=workingSets(ex, !!opts.deload);
@@ -3639,8 +4121,8 @@ function renderExportBanner(){
 }
 /* ============================= v3: WORKOUT BUILDER ============================= */
 // Goal profile + rules (well-established hypertrophy/recomp principles, not medical advice).
-var GOAL_PROFILE={age:54,weight:"162–164 lb",bodyFat:"~24%",kcal:"1,900–2,100",protein:"160–175 g",
-  goal:"Defined, not bulky · proportioned upper/lower · thick, round, firm glutes · thick legs"};
+var GOAL_PROFILE={age:"",weight:"",bodyFat:"",kcal:"1,900–2,000 lifting days; Week 8 at maintenance",protein:"",
+  goal:"8-week cut, then a build block. Same exercises all cycle."};
 var GOAL_RULES=[
   "Glutes are the priority: <b>16–20 hard sets a week</b>, spread over all 4 days and mixing hip thrusts, squats/hinges and abduction/kickbacks. Quads and hamstrings: <b>10–14</b>.",
   "Upper body stays moderate so you look proportioned, not bulky: back and chest <b>10–12</b> hard sets a week, shoulders <b>8–12</b>, biceps and triceps <b>6–10</b>.",
@@ -4371,30 +4853,9 @@ function renderPeptideView(){
 /* ============================= v4b: RECOVERED HISTORY (one-time, add-only) ============================= */
 var HIST_SEED_KEY="m165-seed-hist-v4";
 var HIST_NOTE="Historical estimate (recovered from Claude/GPT chats)";
-var HIST_WEIGHTS=[
-  {date:"2026-10-10",weight:171.6,note:"recovered · morning"},
-  {date:"2026-10-11",weight:169.4,note:"recovered · morning"},
-  {date:"2026-10-12",weight:168.9,note:"recovered · morning"},
-  {date:"2026-10-23",weight:169,note:"recovered · approx., morning"}
-]; // Mar 2026 start (207 lb) and Nov 13 (165.1 lb, goal met) are already milestones on the chart.
-var HIST_PROTEIN=[
-  {date:"2026-10-10",p:193,c:1267,range:"192–193 g · ~1,262–1,272 kcal",note:"Full food list not recovered."},
-  {date:"2026-11-01",p:215,c:1682,range:"~215 g · ~1,682 kcal",note:"Frito pie & hot dog date unresolved (Nov 1 or 2), not counted twice."},
-  {date:"2026-11-02",p:213,c:2110,range:"206–220 g · 1,955–2,265 kcal",note:"Overlapping entries with Nov 1."},
-  {date:"2026-11-06",p:224,c:0,range:"~224 g · calories not recovered",note:"Chicken portion ambiguous."},
-  {date:"2026-11-07",p:53,c:0,range:"53 g · post-gym meal only",note:"Post-gym meal subtotal only, not a full day."},
-  {date:"2026-11-15",p:214,c:1922,range:"203.5–223.5 g · 1,772–2,072 kcal",note:"Casserole portions uncertain."}
-];
-var V4_SAVED_MEALS=[
-  {name:"Fit Mania tilapia",p:65,c:505,note:"Fit Mania · Santa Fe"},
-  {name:"Fit Mania chicken & veg",p:74,c:520,note:"Fit Mania"},
-  {name:"Fit Mania turkey & veg w/ rice",p:61,c:550,note:"Fit Mania"},
-  {name:"Isopure RTD",p:32,c:140,note:""},
-  {name:"Isopure scoop",p:25,c:110,note:""},
-  {name:"MuscleEgg 1 cup",p:26,c:120,note:""},
-  {name:"PBfit 2 tbsp",p:8,c:60,note:"≈8 g (blurry label)"},
-  {name:"Frog Fuel",p:15,c:60,note:""}
-];
+var HIST_WEIGHTS=[];
+var HIST_PROTEIN=[];
+var V4_SAVED_MEALS=[];
 function seedRecoveredHistoryV4(){
   if (store.get(HIST_SEED_KEY)) return 0;
   var added=0;
@@ -4418,17 +4879,8 @@ function seedRecoveredHistoryV4(){
   return added;
 }
 function renderRecoveredHistoryCard(){
-  var c=el('<details class="fuel-card hist-recovered"><summary class="k" style="cursor:pointer">📜 Recovered history (estimates) — tap to open</summary>'+
-    '<div class="rec-note" style="font-size:11px;margin:6px 0">Recovered from earlier Claude/GPT chats. All numbers are historical estimates; the notes keep what was uncertain. The 185–187 lb in that record was an older reading, not your current weight.</div></details>');
-  c.appendChild(el('<div class="pep-slot">Weights</div>'));
-  [{date:"2026-03-01",weight:207,note:"Mission start (Mar 2026)"}].concat(HIST_WEIGHTS,[{date:"2026-11-13",weight:165.1,note:"GOAL MET"}]).forEach(function(w){
-    c.appendChild(el('<div class="met-row"><span class="d">'+esc(w.date==="2026-03-01"?"Mar 2026":formatDate(w.date))+'</span><span class="vals"><b>'+w.weight+' lb</b> · '+esc(w.note)+'</span></div>'));
-  });
-  c.appendChild(el('<div class="pep-slot">Daily protein</div>'));
-  HIST_PROTEIN.forEach(function(h){
-    c.appendChild(el('<div class="met-row" style="display:block"><span class="d">'+esc(formatDate(h.date))+'</span> <span class="vals">'+esc(h.range)+'</span><div class="vals" style="font-size:10.5px;color:var(--amber)">'+esc(h.note)+'</div></div>'));
-  });
-  return c;
+  return el('<details class="fuel-card hist-recovered"><summary class="k" style="cursor:pointer">Saved history</summary>'+
+    '<div class="rec-note" style="font-size:11px;margin:6px 0">This build does not ship a personal history list. Records already saved on this device stay in their stores and are not deleted.</div></details>');
 }
 
 /* ============================= v4b: DIHEXA (log only) ============================= */
@@ -4467,15 +4919,7 @@ var MPF={
 var PREBED=["Bedtime","Pre-bed: sleep shot after your shift"];
 var LIFT_TIMES=[["9:30 AM","Breakfast"],["11:00 AM","Pre-gym"],["1:30 PM","Post-gym meal (before 3 PM patrol)"],["5:30 PM","On patrol"],["8:30 PM","Last food"],PREBED];
 var OFF_TIMES=[["9:30 AM","Breakfast"],["1:00 PM","Lunch"],["4:30 PM","Snack"],["8:00 PM","Last food"],PREBED];
-var MEAL_PLAN={ // getDay(): 5 Fri, 6 Sat, 0 Sun, 1 Mon (lift + patrol) · 2 Tue, 3 Wed, 4 Thu (off). Last slot = pre-bed Frog Fuel Reset.
-  5:[["EGG3","PB","BAN","RICE"],["FFB","BAN"],["FMC","RICE"],["ALM","COL","WHEY","BAN"],["CC"],["FFR"]],
-  6:[["ME","EGG3","BAN","RICE"],["ICL","BAN"],["TIL","RICE"],["ALM","BAN"],["CC"],["FFR"]],
-  0:[["ME","BAN","RICE"],["ISO","PB","BAN"],["BOWL"],["ALM2","BAN"],["CC"],["FFR"]],
-  1:[["ME","EGG3","BAN","RICE"],["FFB","BAN"],["FMT","RICE"],["ALM","COL","WHEY"],["CC"],["FFR"]],
-  2:[["ME","EGG3","BAN"],["TIL","RICE","RICE"],["FFB","PB","BAN"],["CC","ALM"],["FFR"]],
-  3:[["EGG3","BAN","PB","RICE"],["FMC","RICE"],["ISO","PB","BAN","ALM"],["CC"],["FFR"]],
-  4:[["ME","EGG3","BAN"],["STEAK","RICE"],["RTD"],["CC","ALM"],["FFR"]]
-};
+var MEAL_PLAN={5:[],6:[],0:[],1:[],2:[],3:[],4:[]};
 var PLAN_ORDER=[5,6,0,1,2,3,4], PLAN_DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 /* Collagen is incomplete, so Friday and Monday keep it on the plate but leave it out of the 165 g total. */
 var PLAN_SKIP_PROTEIN={COL:1};
@@ -4491,21 +4935,8 @@ function planDay(w){
 }
 var SUPPS_KEY="m165-mealplan-supps", SUPPS_SEED_KEY="m165-seed-supps-v4c";
 /* Damian's current supplements, per serving from his labels (Nov 19, 2026). Editable in the app. */
-var V4_SUPPS=[
-  {name:"Frog Fuel Power Protein (blue, berry)",amount:"1 fl oz shot",time:"Post-gym / afternoon",p:15,c:60,note:""},
-  {name:"Frog Fuel Reset Sleep+Recovery (purple)",amount:"1 shot",time:"Pre-bed, after shift",p:2,c:15,note:"200 mg magnesium citrate, 6 g Dreamweave complex, GABA + L-theanine, no melatonin. Protein/cal approximate."},
-  {name:"Isopure Zero Carb RTD (Alpine Punch)",amount:"1 bottle",time:"",p:32,c:"",note:""},
-  {name:"Isopure Clear Protein (Citrus Lemonade)",amount:"1 scoop",time:"Pre-gym",p:20,c:85,note:"Whey isolate · ~14 servings/tub · calories approximate (≈80–90)"},
-  {name:"Isopure unflavored powder",amount:"1 scoop (31 g)",time:"",p:25,c:110,note:"0 carbs"},
-  {name:"Vital Proteins Collagen Peptides (unflavored)",amount:"4 tbsp (20 g)",time:"",p:18,c:70,note:"110 mg sodium. Incomplete protein: don't count on it for the whole target."},
-  {name:"PBfit peanut butter powder",amount:"2 tbsp (16 g)",time:"",p:8,c:60,note:"≈8 g protein (blurry label) · 6 g carbs · 2 g fat"},
-  {name:"Member's Mark roasted almonds",amount:"1 oz",time:"",p:6,c:165,note:"Approximate (standard 1 oz ≈ 160–170 cal, 6 g protein)"}
-];
-var V4C_SAVED=[
-  {name:"Frog Fuel Reset (purple)",p:2,c:15,note:"pre-bed"},
-  {name:"Vital Proteins collagen 4 tbsp",p:18,c:70,note:"incomplete protein"},
-  {name:"Member's Mark almonds 1 oz",p:6,c:165,note:"≈"}
-];
+var V4_SUPPS=[];
+var V4C_SAVED=[];
 function seedSuppsV4c(){
   if (store.get(SUPPS_SEED_KEY)) return;
   var sup=jparse(store.get(SUPPS_KEY),[]); if (!Array.isArray(sup)) sup=[];
@@ -4732,6 +5163,7 @@ function mergeSetRows(localRows, incomingRows, ctx){
       if (isBlankVal(row[f])){
         if (row.confirmed && !deliberate) return;
         row[f]=inc;
+        if (!row.source && s.source) row.source=s.source;
         return;
       }
       if (String(row[f])!==String(inc)){
@@ -4750,51 +5182,70 @@ function mergeSetRows(localRows, incomingRows, ctx){
 function mergeSetGridObjects(localGrid, incomingGrid, ctx){
   localGrid=(localGrid && typeof localGrid==="object" && !Array.isArray(localGrid))?localGrid:{};
   incomingGrid=(incomingGrid && typeof incomingGrid==="object" && !Array.isArray(incomingGrid))?incomingGrid:{};
-  var names={}, out={};
-  Object.keys(localGrid).forEach(function(k){ names[k]=1; });
-  Object.keys(incomingGrid).forEach(function(k){ names[k]=1; });
-  Object.keys(names).forEach(function(k){
-    if (k==="_notes"){
-      var ln=(localGrid._notes && typeof localGrid._notes==="object")?localGrid._notes:{};
-      var inn=(incomingGrid._notes && typeof incomingGrid._notes==="object")?incomingGrid._notes:{};
-      var notes=Object.assign({}, inn);
-      Object.keys(ln).forEach(function(nk){ if (ln[nk]) notes[nk]=ln[nk]; });
-      out._notes=notes;
-      return;
-    }
-    if (k==="_sessionNote"){
-      out._sessionNote=localGrid._sessionNote || incomingGrid._sessionNote || "";
-      return;
-    }
-    if (k.charAt(0)==="_"){
-      out[k]=localGrid[k]!=null?localGrid[k]:incomingGrid[k];
-      return;
-    }
-    var folded=mergeSetRows(Array.isArray(localGrid[k])?localGrid[k]:[], Array.isArray(incomingGrid[k])?incomingGrid[k]:[], Object.assign({}, ctx||{}, {exercise:k}));
-    out[k]=folded.rows;
+  var out={};
+  var ln=(localGrid._notes && typeof localGrid._notes==="object")?localGrid._notes:{};
+  var inn=(incomingGrid._notes && typeof incomingGrid._notes==="object")?incomingGrid._notes:{};
+  var notes=Object.assign({}, inn);
+  Object.keys(ln).forEach(function(nk){ if (ln[nk]) notes[nk]=ln[nk]; });
+  var foldedNotes={};
+  Object.keys(notes).forEach(function(nk){
+    var ck=exerciseStorageName(nk);
+    if (notes[nk] && !foldedNotes[ck]) foldedNotes[ck]=notes[nk];
+  });
+  if (Object.keys(foldedNotes).length) out._notes=foldedNotes;
+  if (localGrid._sessionNote || incomingGrid._sessionNote) out._sessionNote=localGrid._sessionNote || incomingGrid._sessionNote || "";
+  var order=[], seen={};
+  function claim(grid){
+    Object.keys(grid||{}).forEach(function(k){
+      if (!k || k.charAt(0)==="_") return;
+      var ck=exerciseStorageName(k);
+      if (!seen[ck]){ seen[ck]=1; order.push(ck); }
+    });
+  }
+  claim(localGrid);
+  claim(incomingGrid);
+  order.forEach(function(name){
+    var localRows=[], incomingRows=[];
+    Object.keys(localGrid).forEach(function(k){
+      if (!k || k.charAt(0)==="_") return;
+      if (exerciseStorageName(k)===name && Array.isArray(localGrid[k])) localRows=localRows.concat(localGrid[k]);
+    });
+    Object.keys(incomingGrid).forEach(function(k){
+      if (!k || k.charAt(0)==="_") return;
+      if (exerciseStorageName(k)===name && Array.isArray(incomingGrid[k])) incomingRows=incomingRows.concat(incomingGrid[k]);
+    });
+    out[name]=mergeSetRows(localRows, incomingRows, Object.assign({}, ctx||{}, {exercise:name})).rows;
+  });
+  ["localGrid","incomingGrid"].forEach(function(which){
+    var grid=which==="localGrid"?localGrid:incomingGrid;
+    Object.keys(grid).forEach(function(k){
+      if (!k || k.charAt(0)!=="_" || k==="_notes" || k==="_sessionNote") return;
+      if (out[k]==null) out[k]=grid[k];
+    });
   });
   return out;
 }
 function mergeExerciseLists(localEx, incomingEx, ctx){
   var byName={}, order=[];
-  (localEx||[]).forEach(function(ex){
+  function take(ex, incoming){
     if (!ex||!ex.name) return;
-    if (!byName[ex.name]) order.push(ex.name);
-    byName[ex.name]=Object.assign({}, ex, {sets:(ex.sets||[]).map(function(s){ return Object.assign({}, s); })});
-  });
-  (incomingEx||[]).forEach(function(ex){
-    if (!ex||!ex.name) return;
-    if (!byName[ex.name]){
-      order.push(ex.name);
-      byName[ex.name]=Object.assign({}, ex, {sets:(ex.sets||[]).map(function(s){ return Object.assign({confirmed:false}, s); })});
-      return;
-    }
-    var cur=byName[ex.name];
-    var merged=mergeSetRows(cur.sets, ex.sets, Object.assign({}, ctx||{}, {exercise:ex.name}));
+    var name=exerciseStorageName(ex.name);
+    var sets=(ex.sets||[]).map(function(s){
+      return incoming?Object.assign({confirmed:false}, s):Object.assign({}, s);
+    });
+    var copy=Object.assign({}, ex, {name:name, sets:sets});
+    if (!byName[name]){ order.push(name); byName[name]=copy; return; }
+    var cur=byName[name];
+    var merged=mergeSetRows(cur.sets, sets, Object.assign({}, ctx||{}, {exercise:name}));
     cur.sets=merged.rows;
-    if (ex.note && !cur.note) cur.note=ex.note;
-    byName[ex.name]=cur;
-  });
+    if (copy.note && !cur.note) cur.note=copy.note;
+    if (copy.bonus && !cur.bonus) cur.bonus=copy.bonus;
+    if (copy.topSet && !cur.topSet) cur.topSet=copy.topSet;
+    if (copy.weight && !cur.weight) cur.weight=copy.weight;
+    byName[name]=cur;
+  }
+  (localEx||[]).forEach(function(ex){ take(ex, false); });
+  (incomingEx||[]).forEach(function(ex){ take(ex, true); });
   return order.map(function(n){ return byName[n]; });
 }
 function mergePendingEntry(local, incoming){
@@ -4855,10 +5306,13 @@ var VOICE_SHORTCUTS={
   "shrug":"Smith Shrug",
   "smith shrug":"Smith Shrug"
 };
+var EX_NAME_ALIASES={"rdl":"Smith Romanian Deadlift","smith rdl":"Smith Romanian Deadlift","squat":"Barbell Back Squat","leg press":"Deep Leg Press","deep leg press":"Deep Leg Press","hip thrust":"Banded Barbell Hip Thrust"};
 function canonicalExerciseName(name){
   var raw=String(name||"").trim();
   if (!raw) return "";
   if (EX_BY_NAME[raw]) return raw;
+  var key=raw.toLowerCase();
+  if (EX_NAME_ALIASES[key]) return EX_NAME_ALIASES[key];
   return raw;
 }
 function voiceShortcutTarget(name){
@@ -5029,9 +5483,20 @@ function defaultSetRows(ex){
   for (var i=1;i<=n;i++) rows.push({n:i, weight:null, reps:null, confirmed:false, note:"", source:"manual", planned:false});
   return rows;
 }
+function matchingGridRows(grid, name){
+  var canon=exerciseStorageName(name);
+  if (Array.isArray(grid[canon]) && grid[canon].length) return grid[canon];
+  var found=null;
+  Object.keys(grid||{}).forEach(function(k){
+    if (found || !k || k.charAt(0)==="_") return;
+    if (exerciseStorageName(k)===canon && Array.isArray(grid[k]) && grid[k].length) found=grid[k];
+  });
+  return found;
+}
 function getRows(ex){
   var grid=loadSetGrid(state.logDate, DAYS[state.dayIdx].id);
-  if (Array.isArray(grid[ex.name]) && grid[ex.name].length) return grid[ex.name];
+  var rows=matchingGridRows(grid, ex.name);
+  if (rows) return rows;
   return defaultSetRows(ex);
 }
 function noteFor(ex){
@@ -5044,6 +5509,9 @@ function writeRows(ex, rows){
   if (folded.skipped.length) showDupNotice();
   var grid=loadSetGrid(state.logDate, dayId);
   grid[ex.name]=folded.rows;
+  Object.keys(grid).forEach(function(k){
+    if (k!==ex.name && k.charAt(0)!=="_" && exerciseStorageName(k)===ex.name) delete grid[k];
+  });
   saveSetGrid(state.logDate, dayId, grid);
 }
 function copyRows(ex){
@@ -5134,6 +5602,12 @@ function rotationCue(name, setN){
   var item=rotItem(name, setN);
   return item?item.cue:"";
 }
+function voiceMicHTML(cls){
+  return '<span class="'+(cls||"sg-mic")+'" title="From voice" aria-label="From voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-4.3 5.2V19h2v2h-6v-2h2v-2.8A5.3 5.3 0 0 1 6.7 11H8a4 4 0 0 0 8 0h1.3z"/></svg></span>';
+}
+function rowsHaveVoice(ex){
+  return getRows(ex).some(function(r){ return r && r.source==="voice"; });
+}
 var CABLE_MACHINES=[
   {id:"",label:"Cable machine"},
   {id:"lf-1",label:"Life Fitness column 1"},
@@ -5156,14 +5630,14 @@ function setGridHTML(ex){
   var hasRot=!!SET_ROT[ex.name];
   var h='<div class="sg-box" data-ex="'+esc(ex.name)+'">';
   h+='<div class="box-k">Set by set</div>';
-  if (voice) h+='<div class="sg-voice">From the voice log. An empty weight or rep was not recorded, so it stays blank. Check OK on a row before it is saved.</div>';
+  if (voice) h+='<div class="sg-voice">From voice. A mic marks each set that came in that way. An empty weight or rep stays blank.</div>';
   if (hasRot) h+='<div class="rot-note">Rotate the setup across the sets so every head gets a turn. Three working sets cover them. You do not do three sets of each head.</div>';
   if (notes) h+='<div class="sg-exnote">'+esc(notes)+'</div>';
   h+='<table class="sg"><thead><tr><th>Set</th><th>Weight</th><th>Reps</th><th>OK</th></tr></thead><tbody>';
   rows.forEach(function(row){
     h+='<tr data-n="'+row.n+'"'+(row.confirmed?' class="is-ok"':'')+'>';
     var flagMissing=rowNeedsFlag(row);
-    h+='<td class="n">'+row.n+(row.planned?'<span class="planned-tag">plan</span>':"")+'</td>';
+    h+='<td class="n">'+row.n+(row.source==="voice"?voiceMicHTML("sg-mic"):"")+(row.planned?'<span class="planned-tag">plan</span>':"")+'</td>';
     h+='<td>'+setCellHTML(row.weight,"sg-w",flagMissing)+'</td>';
     h+='<td>'+setCellHTML(row.reps,"sg-r",flagMissing)+'</td>';
     h+='<td class="ok"><input class="sg-c" type="checkbox" aria-label="Confirm set '+row.n+'"'+(row.confirmed?" checked":"")+'></td>';
@@ -5218,6 +5692,10 @@ function wireSetGrid(detail, ex){
       row.confirmed=!!c.checked;
       writeRows(ex, next);
       tr.classList.toggle("is-ok", row.confirmed);
+      // Voice-log rows use this same checkbox, so checking one starts the rest too.
+      // A sync pull does not: those rows can arrive long after the set, there is no
+      // tap to unlock sound, and it is not "I just racked the bar."
+      if (row.confirmed) raStart(parseRestSeconds(ex.rest), ex.name);
     });
   });
   box.querySelectorAll(".sg-m").forEach(function(sel){
@@ -5285,33 +5763,33 @@ function buildLowerAEntry(){
     dayId:1,
     dayTitle:"Lower A — Glute & Quad Strength",
     source:"voice",
-    note:"Santa Fe Spa. Smith is the Body Masters BE 218 (bar counterbalanced about 22 lb). The hip thrust was on the Hammer Strength machine with a band just above the knees, because no barbell was available. The glute-driver sets are that machine. OPEN ITEM: you started to mention something else to check and did not finish.",
+    note:"Synthetic self-check fixture. Not a saved workout.",
     exercises:[
-      {name:"Banded Barbell Hip Thrust", note:"Hammer Strength glute driver / hip thrust with a band just above the knees. No barbell. 175 x 10: reps 8-10 needed deep breathing, rep 9 was slower, rep 10 needed a pause. 270 x 8 is the top set (3 x 45 lb plates per side). The machine starting weight is not included. Confirm this is the same machine as the glute driver.",
+      {name:"Banded Barbell Hip Thrust", note:"Synthetic fixture.",
         sets:[
-          {n:1, weight:92, reps:10, note:""},
-          {n:2, weight:112, reps:10, note:""},
-          {n:3, weight:122, reps:10, note:""},
-          {n:4, weight:175, reps:10, note:"Reps 8-10 needed deep breathing. Rep 9 slower. Rep 10 needed a pause."},
-          {n:5, weight:270, reps:8, note:"Top set. 3 x 45 lb plates per side. Machine starting weight not included."}
+          {n:1, weight:40, reps:10, note:""},
+          {n:2, weight:50, reps:10, note:""},
+          {n:3, weight:60, reps:10, note:""},
+          {n:4, weight:70, reps:10, note:""},
+          {n:5, weight:80, reps:8, note:""}
         ]},
-      {name:"Barbell Back Squat", note:"Smith machine, feet forward, toes out, glute focus. The squat was done. The plan was 3 x 8-10, but no weights and no reps were recorded. These 3 rows are only the plan. Every number is blank on purpose.",
+      {name:"Barbell Back Squat", note:"Plan rows stay blank.",
         sets:[
           {n:1, weight:null, reps:null, note:"", planned:true},
           {n:2, weight:null, reps:null, note:"", planned:true},
           {n:3, weight:null, reps:null, note:"", planned:true}
         ]},
-      {name:"Deep Leg Press", note:"Life Fitness Signature Series linear leg press. Totals include the 103 lb sled. Set 3 was controlled, full depth, and comfortable. Reps for sets 1 and 2 were not recorded.",
+      {name:"Deep Leg Press", note:"Synthetic fixture. Two reps stay blank on purpose.",
         sets:[
-          {n:1, weight:193, reps:null, note:"1 x 45 lb plate per side (90) + 103 lb sled. Pushing forward."},
-          {n:2, weight:283, reps:null, note:"2 x 45 lb plates per side (180) + 103 lb sled."},
-          {n:3, weight:463, reps:10, note:"4 x 45 lb plates per side (360) + 103 lb sled. Controlled, full depth."}
+          {n:1, weight:100, reps:null, note:""},
+          {n:2, weight:110, reps:null, note:""},
+          {n:3, weight:120, reps:10, note:""}
         ]},
-      {name:"Leg Press Calf Raise", note:"Life Fitness leg press. Balls of the feet at the bottom of the plate. Logged as 180 lb total (80 lb per side). That total was not adjusted. Reps were not recorded.",
+      {name:"Leg Press Calf Raise", note:"Synthetic fixture. Reps stay blank.",
         sets:[
-          {n:1, weight:180, reps:null, note:"Toes in. 180 lb total (80 lb per side)."},
-          {n:2, weight:180, reps:null, note:"Toes out. 180 lb total (80 lb per side)."},
-          {n:3, weight:180, reps:null, note:"Toes straight. 180 lb total (80 lb per side)."}
+          {n:1, weight:40, reps:null, note:""},
+          {n:2, weight:40, reps:null, note:""},
+          {n:3, weight:40, reps:null, note:""}
         ]},
       {name:"Bench Reverse Crunch", note:"Bodyweight. No external weight was recorded, so the weight stays blank.",
         sets:[
@@ -5324,14 +5802,7 @@ function buildLowerAEntry(){
 }
 function seedLowerA20261120(){
   if (store.get(LOWER_A_SEED_FLAG)) return;
-  var entry=buildLowerAEntry();
-  var pending=loadPending();
-  if (!pending.some(function(e){ return e && e.id===entry.id; })){
-    pending.push(entry);
-    savePending(pending);
-  }
-  applyPendingListToGrids([entry]);
-  store.set(LOWER_A_SEED_FLAG, "1");
+  try{ localStorage.setItem(LOWER_A_SEED_FLAG, "1"); }catch(e){}
 }
 
 var POS_MAPS={};
@@ -5838,14 +6309,14 @@ function m165SelfCheck(){
   assert("five exercises", entry.exercises.length===5);
   assert("one hip thrust", entry.exercises.filter(function(e){return e.name==="Banded Barbell Hip Thrust";}).length===1);
   var ht=entry.exercises[0];
-  assert("hip numbers", ht.sets.map(function(s){return s.weight+"x"+s.reps;}).join(",")==="92x10,112x10,122x10,175x10,270x8");
+  assert("hip numbers", ht.sets.map(function(s){return s.weight+"x"+s.reps;}).join(",")==="40x10,50x10,60x10,70x10,80x8");
   var sq=entry.exercises[1];
   assert("squat blanks", sq.sets.length===3 && sq.sets.every(function(s){return s.weight===null && s.reps===null && s.planned;}));
   var lp=entry.exercises[2];
-  assert("leg press loads", lp.sets[0].weight===193 && lp.sets[1].weight===283 && lp.sets[2].weight===463);
+  assert("leg press loads", lp.sets[0].weight===100 && lp.sets[1].weight===110 && lp.sets[2].weight===120);
   assert("leg press reps", lp.sets[0].reps===null && lp.sets[1].reps===null && lp.sets[2].reps===10);
   var calf=entry.exercises[3];
-  assert("calf 180 not recalculated", calf.sets.every(function(s){return s.weight===180 && s.reps===null;}));
+  assert("calf 40 not recalculated", calf.sets.every(function(s){return s.weight===40 && s.reps===null;}));
   var cr=entry.exercises[4];
   assert("crunch reps", cr.sets.map(function(s){return s.reps;}).join(",")==="12,15,15" && cr.sets.every(function(s){return s.weight===null;}));
   var merged=mergeSetRows([{n:1, weight:193, reps:null, confirmed:false}], [{n:1, weight:999, reps:10}]);
@@ -5900,24 +6371,31 @@ function m165SelfCheck(){
   var friAbd=DAYS[0].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
   var sunAbd=DAYS[2].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
   assert("abduction friday and sunday", friAbd.length===1 && sunAbd.length===1 && friAbd[0].sets===2 && sunAbd[0].sets===2);
-  assert("v4 required sets", daySetTotals(DAYS[0]).required===17 && daySetTotals(DAYS[1]).required===22 && daySetTotals(DAYS[2]).required===21 && daySetTotals(DAYS[3]).required===21);
+  assert("v4 required sets", daySetTotals(DAYS[0]).required===17 && daySetTotals(DAYS[1]).required===21 && daySetTotals(DAYS[2]).required===21 && daySetTotals(DAYS[3]).required===19);
   assert("v4 optional sets", daySetTotals(DAYS[2]).optional===2 && daySetTotals(DAYS[3]).optional===2 && daySetTotals(DAYS[0]).optional===0);
   var rope=DAYS[1].exercises.filter(function(e){return e.name==="Rope Triceps Pushdown";})[0];
-  assert("rope 3x12-15", rope && rope.sets===3 && rope.reps==="12-15" && rope.rest==="60s");
+  assert("rope 2x10-12", rope && rope.sets===2 && rope.reps==="10-12" && rope.rest==="60s");
   assert("deload rounding", deloadSets(4)===2 && deloadSets(3)===2 && deloadSets(2)===1 && deloadWeight(200)===120 && deloadWeight(185)===110);
   ["2026-12-18","2026-12-25","2027-01-01","2027-01-08","2027-01-15","2027-01-22","2027-01-29","2027-02-05"].forEach(function(iso, idx){
     assert("cycle week "+(idx+1), cycleWeekForDate(iso, "2026-12-18")===(idx+1));
   });
   assert("week 8 is deload number", cycleWeekForDate("2027-02-05","2026-12-18")===8);
   assert("voice does not rename stored squat", canonicalExerciseName("Barbell Back Squat")==="Barbell Back Squat");
-  assert("voice shortcut is separate", voiceShortcutTarget("leg press")==="Deep Leg Press" && canonicalExerciseName("leg press")==="leg press");
+  assert("voice shortcut is separate", voiceShortcutTarget("leg press")==="Deep Leg Press" && canonicalExerciseName("leg press")==="Deep Leg Press" && canonicalExerciseName("Barbell Back Squat")==="Barbell Back Squat" && canonicalExerciseName("squat")==="Barbell Back Squat");
   assert("no cross-lift PR", sameLiftNames("Heel-Raised Smith Squat").indexOf("Barbell Back Squat")<0 && sameLiftNames("Cable Row").indexOf("Single-Arm Cable Row")<0);
-  var outlier={date:"2026-12-04", exercises:[{name:"Deep Leg Press", weight:"999", sets:[{n:1,weight:999,reps:10},{n:2,weight:1000,reps:8}]}]};
-  var later={date:"2026-12-05", exercises:[{name:"Deep Leg Press", weight:"200", sets:[{n:1,weight:200,reps:10}]}]};
+  var outlier={date:"2026-12-04", exercises:[{name:"Deep Leg Press", weight:"999", sets:[{n:1,weight:999,reps:8},{n:2,weight:1000,reps:8},{n:3,weight:220,reps:10}]}]};
+  var later={date:"2026-12-01", exercises:[{name:"Leg Press", weight:"180", sets:[{n:1,weight:180,reps:10}], topSet:{weight:180,reps:10}}]};
   var beforeOut=JSON.stringify(outlier);
   var rec=recommendedLoad("Deep Leg Press", [outlier, later]);
-  assert("dec 4 outliers skipped", rec && rec.weight===200 && rec.date==="2026-12-05");
+  assert("dec 4 outliers skipped", rec && rec.weight===220 && rec.set===3 && rec.date==="2026-12-04");
   assert("outliers not annotated", JSON.stringify(outlier)===beforeOut);
+  var prevHist=state.history;
+  state.history=[outlier, later];
+  var tops=last2TopSetsFor("Deep Leg Press");
+  assert("dec 4 top set ignores flagged rows", tops.length>=1 && tops[0].weight===220);
+  var prog=getProgressionSuggestion({reps:"10", primary:["quads"]}, [{weight:220, reps:10},{weight:220, reps:10}]);
+  assert("progression does not use flagged loads", prog.status==="increase" && String(prog.reason||"").indexOf("999")<0 && String(prog.reason||"").indexOf("1000")<0);
+  state.history=prevHist;
   var keptMachine=mergeSetRows([{n:1, weight:40, reps:12, machine:"lf-1", confirmed:true, loggedAt:1000}], [{n:1, weight:40, reps:12, machine:"lf-2", loggedAt:1500}], {date:"2026-12-18", dayId:2, exercise:"Cable Row"});
   assert("cable machine stays on the same row", keptMachine.rows.length===1 && keptMachine.rows[0].machine==="lf-1");
   var addedMachine=mergeSetRows([{n:1, weight:40, reps:12, loggedAt:1000}], [{n:1, weight:40, reps:12, machine:"lf-2", edit:true, loggedAt:2000}], {mode:"edit"});
@@ -5933,6 +6411,31 @@ function m165SelfCheck(){
   var userCfg={version:1, items:[shiftItem]};
   assert("stale defaults do not replace checklist", pepConfigFrom(userCfg).items.length===1 && pepConfigFrom(userCfg).items[0].name==="Fictional Recovery Check" && pepConfigFrom(null).items.length===0);
   assert("coach lifts", ["Face Pull","Banded Barbell Hip Thrust","Deep Leg Press","Smith Romanian Deadlift","Dumbbell Hammer Curl","Cable Curl"].every(function(n){return !!COACH[n];}));
+  assert("rest 120s", parseRestSeconds("120s")===120);
+  assert("rest 90-120s", parseRestSeconds("90-120s")===105);
+  assert("rest 45s", parseRestSeconds("45s")===45);
+  assert("rest 2-3 min", parseRestSeconds("2-3 min")===150);
+  assert("wall clock remaining", raLeftSec(20000, 8500)===12);
+  assert("wall clock finished", raLeftSec(20000, 20000)===0);
+  var restPcm=raRestPcm(15);
+  function pcmLoud(at, len){
+    var hit=0;
+    for (var pi=at; pi<at+len && pi<restPcm.length; pi++) if (Math.abs(restPcm[pi]-128)>20) hit++;
+    return hit>30;
+  }
+  assert("10s warning is in the beep file", pcmLoud(Math.round(5*RA_RATE), 1600));
+  assert("end beep is in the beep file", pcmLoud(Math.round(15*RA_RATE), 1600));
+  assert("rest body stays quiet", !pcmLoud(Math.round(2*RA_RATE), 500));
+  assert("spoken squat", canonicalExerciseName("Squat")==="Barbell Back Squat");
+  assert("spoken rdl", canonicalExerciseName("RDL")==="Smith Romanian Deadlift");
+  var aliasGrid=mergeSetGridObjects({}, {"RDL":[{n:1, weight:185, reps:10, confirmed:true, source:"voice"}]});
+  assert("rdl lands on the smith rdl card", !!aliasGrid["Smith Romanian Deadlift"] && aliasGrid["Smith Romanian Deadlift"][0].weight===185 && aliasGrid["Smith Romanian Deadlift"][0].source==="voice" && !aliasGrid.RDL);
+  var histAlias=mergeHistoryArrays([], [{id:"2026-11-29-3", date:"2026-11-29", dayId:3, dayTitle:"Lower B — Glute & Hamstring Focus", total:6, exercises:[{name:"RDL", sets:[{n:1, weight:185, reps:10, source:"voice", confirmed:true}]}]}]);
+  assert("voice history uses the program day", histAlias.length===1 && histAlias[0].dayTitle==="Lower B — Hinge & Hamstrings" && histAlias[0].exercises[0].name==="Smith Romanian Deadlift" && histAlias[0].exercises[0].sets[0].source==="voice");
+  var typed=mergeSetRows([{n:1, weight:100, reps:15, confirmed:true, source:"manual"}], [{n:1, weight:200, reps:10, source:"voice", confirmed:true}], {date:"2026-11-29", dayId:3, exercise:"Leg Extension"});
+  assert("typed set survives voice", typed.rows.length===1 && typed.rows[0].weight===100 && typed.rows[0].reps===15 && typed.rows[0].source==="manual");
+  var replayVoice=mergeSetRows(aliasGrid["Smith Romanian Deadlift"], [{n:1, weight:185, reps:10, source:"voice", confirmed:true}], {date:"2026-11-29", dayId:3, exercise:"Smith Romanian Deadlift"});
+  assert("same voice set twice stays one row", replayVoice.rows.length===1 && replayVoice.skipped.length===1);
   window.__m165SelfCheck=results;
   window.__m165SelfCheckOk=results.every(function(r){return r.ok;});
   if (!window.__m165SelfCheckOk) console.error("m165 self-check failed", results.filter(function(r){return !r.ok;}));
@@ -5973,8 +6476,8 @@ seedLowerA20261120();
 /* ===================== v4d: PROFILE · NAV · TODAY · GUIDE · ANATOMY · SETTINGS · ABOUT ===================== */
 /* App defaults (generic) vs owner seed (personal). A clean build for another user sets OWNER_SEED_ON=false:
    no personal history, supplements or name get seeded, and everything is set in Settings. */
-var OWNER_SEED_ON=true;
-var OWNER_SEED={name:"Damian"};
+var OWNER_SEED_ON=false;
+var OWNER_SEED={name:""};
 var PROFILE_KEY="m165-profile", PROFILE_SEED_KEY="m165-seed-profile-v4d";
 var APP_DEFAULTS={name:"",shiftDays:[5,6,0,1],shiftStart:"15:00",shiftEnd:"01:00",liftDays:[5,6,0,1]};
 var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -6609,7 +7112,11 @@ function m165HeadCheck(){
     var shot=exShotHTML(ex.name);
     var pos=positionMapHTML(ex.name);
     if(pos.indexOf("<svg")>=0 || shot.indexOf("<svg")>=0 || shot.indexOf("move-fig")>=0) figLeft++;
-    if(!shot || shot.indexOf(".jpg")<0) blankCards.push(ex.name);
+    var placeholder=!!EX_PLACEHOLDER[ex.name];
+    if(placeholder){
+      if(shot.indexOf("ex_reverse_pushdown.jpg")>=0 || shot.indexOf("ex_abduction.jpg")>=0 || shot.indexOf("<img")>=0) blankCards.push(ex.name);
+      if(shot.indexOf("Text placeholder")<0 && shot.indexOf("text placeholder")<0 && shot.indexOf("placeholder")<0) blankCards.push(ex.name+"-label");
+    } else if(!shot || shot.indexOf(".jpg")<0) blankCards.push(ex.name);
   }); });
   var bench=exerciseMedia("Dumbbell Bench Press");
   var benchOk=!!(bench&&bench.headImages&&bench.headImages.upper.img==="ex_bench_upper.jpg"&&bench.headImages.mid.img==="ex_bench_mid.jpg"&&bench.headImages.lower.img==="ex_bench_lower.jpg");
@@ -6673,6 +7180,7 @@ ensureDefaultSync();
 loadHistory();
 loadDay(0);
 renderApp();
+raRestore();
 // Safety net: force a save whenever the app is backgrounded (switching to
 // Bluetooth/Music controls, locking the phone, etc.) so an in-progress
 // entry that was only wired to fire on input "blur" never gets stranded.

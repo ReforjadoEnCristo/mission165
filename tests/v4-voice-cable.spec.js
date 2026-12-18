@@ -56,9 +56,8 @@ test("voice shortcuts do not relabel history and Dec 4 leg-press rows stay out o
       single: recommendedLoad("Single-Arm Cable Row")
     };
   });
-  expect(result.storedSpoken).toBe("leg press");
+  expect(result.storedSpoken).toBe("Deep Leg Press");
   expect(result.gridNames).toContain("Deep Leg Press");
-  expect(result.gridNames).not.toContain("leg press");
   expect(result.historyName).toBe("Barbell Back Squat");
   expect(result.historyRaw).toBe(true);
   expect(result.leg).toEqual({ weight: 200, date: "2026-12-05", set: 1, sourceName: "Deep Leg Press" });
@@ -66,6 +65,55 @@ test("voice shortcuts do not relabel history and Dec 4 leg-press rows stay out o
   expect(result.heel).toBe(null);
   expect(result.cable).toBe(null);
   expect(result.single.weight).toBe(70);
+
+  const mixed = await page.evaluate(function(){
+    var day = {
+      id: "2026-12-04-mix",
+      date: "2026-12-04",
+      dayId: 1,
+      exercises: [{
+        name: "Deep Leg Press",
+        weight: "999x8, 1000x8, 210x10",
+        topSet: { weight: 1000, reps: 8 },
+        sets: [
+          { n: 1, weight: 999, reps: 8 },
+          { n: 2, weight: 1000, reps: 8 },
+          { n: 3, weight: 210, reps: 10 }
+        ]
+      }]
+    };
+    var older = {
+      id: "2026-11-20-lp",
+      date: "2026-11-20",
+      dayId: 1,
+      exercises: [{ name: "Leg Press", sets: [{ n: 1, weight: 180, reps: 10 }], topSet: { weight: 180, reps: 10 } }]
+    };
+    var before = JSON.stringify(day);
+    state.history = [day, older];
+    var load = recommendedLoad("Deep Leg Press");
+    var tops = last2TopSetsFor("Deep Leg Press");
+    var prog = getProgressionSuggestion({ reps: "10", primary: ["quads"] }, [
+      { weight: tops[0].weight, reps: tops[0].reps },
+      { weight: 210, reps: 10 }
+    ]);
+    var aliasOnly = recommendedLoad("Deep Leg Press", [{
+      date: "2026-12-04",
+      exercises: [{ name: "leg press", sets: [{ n: 1, weight: 999, reps: 8 }, { n: 2, weight: 1000, reps: 8 }] }]
+    }, older]);
+    return {
+      untouched: JSON.stringify(day) === before,
+      load: load,
+      top: tops[0],
+      prog: prog.reason || "",
+      aliasOnly: aliasOnly
+    };
+  });
+  expect(mixed.untouched).toBe(true);
+  expect(mixed.load).toMatchObject({ weight: 210, set: 3, date: "2026-12-04" });
+  expect(mixed.top.weight).toBe(210);
+  expect(mixed.prog).not.toContain("999");
+  expect(mixed.prog).not.toContain("1000");
+  expect(mixed.aliasOnly.weight).toBe(180);
 });
 
 test("an old squat draft is kept and is not copied onto a different lift", async function({ page }){

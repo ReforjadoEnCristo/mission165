@@ -72,9 +72,11 @@ test("every v4 card has a 3D photo and optional sets stay out of the required to
           day: d.id,
           name: ex.name,
           optional: !!ex.optional,
-          img: media && media.img,
+          img: (media && media.img) || null,
           jpg: shot.indexOf(".jpg") >= 0,
-          svg: shot.indexOf("<svg") >= 0 || shot.indexOf("move-fig") >= 0
+          svg: shot.indexOf("<svg") >= 0 || shot.indexOf("move-fig") >= 0,
+          placeholder: shot.indexOf("data-placeholder") >= 0,
+          wrong: shot.indexOf("ex_reverse_pushdown.jpg") >= 0 || (ex.name === "Seated Hip Adduction" && shot.indexOf("ex_abduction.jpg") >= 0)
         });
       });
     });
@@ -88,13 +90,22 @@ test("every v4 card has a 3D photo and optional sets stay out of the required to
   });
   expect(report.backExt).toBe("ex_backext_glut_mid.jpg");
   report.cards.forEach(function(card){
-    expect(card.jpg, card.name).toBe(true);
     expect(card.svg, card.name).toBe(false);
-    expect(card.img, card.name).toMatch(/\.jpg$/);
+    if (card.name === "Single-Arm Cable Pushdown" || card.name === "Seated Hip Adduction"){
+      expect(card.jpg, card.name).toBe(false);
+      expect(card.placeholder, card.name).toBe(true);
+      expect(card.wrong, card.name).toBe(false);
+    } else {
+      expect(card.jpg, card.name).toBe(true);
+      expect(card.img, card.name).toMatch(/\.jpg$/);
+    }
   });
-  expect(report.cards.filter(function(c){ return c.name === "Single-Arm Cable Pushdown"; })[0].img).toBe("ex_reverse_pushdown.jpg");
-  expect(report.cards.filter(function(c){ return c.name === "Seated Hip Adduction"; })[0].img).toBe("ex_abduction.jpg");
-  expect(report.totals.map(function(t){ return t.sets.required; })).toEqual([17, 22, 21, 21]);
+  expect(report.cards.filter(function(c){ return c.name === "Incline Dumbbell Curl"; })[0].img).toBe("ex_curl_outer.jpg");
+  expect(report.cards.filter(function(c){ return c.name === "Band-Assisted Chin-Up (Underhand)"; })[0].img).toBe("ex_pullup.jpg");
+  expect(report.cards.filter(function(c){ return c.name === "Single-Arm Cable Pushdown"; })[0].img).toBe(null);
+  expect(report.cards.filter(function(c){ return c.name === "Seated Hip Adduction"; })[0].img).toBe(null);
+  expect(report.volume.direct.triceps).toBe(6);
+  expect(report.totals.map(function(t){ return t.sets.required; })).toEqual([17, 21, 21, 19]);
   expect(report.totals.map(function(t){ return t.sets.optional; })).toEqual([0, 0, 2, 2]);
   report.totals.forEach(function(t){
     expect(t.time.requiredMin).toBeLessThan(60);

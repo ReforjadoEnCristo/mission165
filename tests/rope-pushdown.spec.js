@@ -47,7 +47,7 @@ function seedPayload(){
   };
 }
 
-test("Upper A rope pushdown stays 3x12-15 and the Nov 28 rows stay", async function({ page }){
+test("Upper A rope pushdown is 2x10-12 and a saved 3-set session still shows 3 rows", async function({ page }){
   const errors = [];
   page.on("pageerror", function(err){ errors.push(String(err)); });
   page.on("console", function(msg){ if (msg.type()==="error") errors.push(msg.text()); });
@@ -99,8 +99,8 @@ test("Upper A rope pushdown stays 3x12-15 and the Nov 28 rows stay", async funct
 
   const card = page.locator(".card").filter({ has: page.locator(".ex-name", { hasText: ROPE }) });
   await expect(card.locator(".ex-name")).toContainText(ROPE);
-  await expect(card.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("3");
-  await expect(card.locator(".stat", { hasText: "Reps" }).locator(".v")).toHaveText("12-15");
+  await expect(card.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("2");
+  await expect(card.locator(".stat", { hasText: "Reps" }).locator(".v")).toHaveText("10-12");
   await expect(card.locator(".stat", { hasText: "Rest" }).locator(".v")).toHaveText("60s");
   await expect(card.locator(".stat", { hasText: "Tempo" }).locator(".v")).toHaveText("2-0-2-0");
   await expect(card.locator('tbody tr[data-n]')).toHaveCount(3);
@@ -134,7 +134,7 @@ test("Upper A rope pushdown stays 3x12-15 and the Nov 28 rows stay", async funct
     { name: "Dumbbell Lateral Raise", sets: "3", reps: "15", rows: 3 },
     { name: "Face Pull", sets: "2", reps: "15", rows: 2 },
     { name: "Drag Curl", sets: "2", reps: "10-12", rows: 2 },
-    { name: ROPE, sets: "3", reps: "12-15", rows: 3 }
+    { name: ROPE, sets: "2", reps: "10-12", rows: 3 }
   ]);
 
   await page.evaluate(function(){
@@ -143,9 +143,9 @@ test("Upper A rope pushdown stays 3x12-15 and the Nov 28 rows stay", async funct
     renderApp();
   });
   const blank = page.locator(".card").filter({ has: page.locator(".ex-name", { hasText: ROPE }) });
-  await expect(blank.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("3");
-  await expect(blank.locator('tbody tr[data-n]')).toHaveCount(3);
-  for (const n of [1, 2, 3]){
+  await expect(blank.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("2");
+  await expect(blank.locator('tbody tr[data-n]')).toHaveCount(2);
+  for (const n of [1, 2]){
     const row = blank.locator('tr[data-n="' + n + '"]');
     await expect(row.locator(".sg-w")).toHaveValue("");
     await expect(row.locator(".sg-r")).toHaveValue("");

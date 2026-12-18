@@ -86,3 +86,37 @@ test("offline reload logs a set and reconnect does not duplicate it", async func
   expect(after).toEqual({ sessions: 1, sets: 1, weight: 110, machine: "lf-1" });
   expect(errors.filter(function(e){ return e.indexOf("favicon") < 0; })).toEqual([]);
 });
+
+test("activation deletes only older Mission 165 caches", async function({ page }){
+  await page.route("https://api.jsonbin.io/**", function(route){
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ record: { updatedAt: 1, data: {} }, metadata: { id: "6ae6c009ac6210605a62d670" } })
+    });
+  });
+  await page.goto("/index.html");
+  await page.evaluate(async function(){
+    var regs = await navigator.serviceWorker.getRegistrations();
+    for (var i = 0; i < regs.length; i++) await regs[i].unregister();
+    var oldCache = await caches.open("m165-old-shell");
+    await oldCache.put("/old-m165.txt", new Response("old"));
+    var sentinel = await caches.open("unrelated-sentinel");
+    await sentinel.put("/sentinel-not-m165.txt", new Response("keep-me"));
+  });
+  await page.reload();
+  await page.waitForFunction(function(){ return navigator.serviceWorker.controller; });
+  const result = await page.evaluate(async function(){
+    var names = await caches.keys();
+    var sentinel = await caches.open("unrelated-sentinel");
+    var hit = await sentinel.match("/sentinel-not-m165.txt");
+    return {
+      text: hit ? await hit.text() : "",
+      names: names,
+      oldGone: names.indexOf("m165-old-shell") < 0
+    };
+  });
+  expect(result.text).toBe("keep-me");
+  expect(result.oldGone).toBe(true);
+  expect(result.names).toContain("unrelated-sentinel");
+});
