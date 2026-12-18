@@ -2341,7 +2341,7 @@ function renderWorkout(){
   });
   eqHTML+='</div></details>';
   wrap.appendChild(el(eqHTML));
-  wrap.appendChild(el('<div class="footer-note">V4 CUT · 8 WEEKS · FRI / SAT / SUN / MON · WEEK 1 LOW END, ABOUT 2 REPS IN RESERVE · LIGHT WEEK ON WEEK 8 · TUE–THU: 1 EASY PULL-UP OR CHIN-UP SET, NO GYM</div>'));
+  wrap.appendChild(el('<div class="footer-note">'+esc(CUT_NOTE)+'</div>'));
   // Session timer live tick
   trackInterval(setInterval(updateSessionTimerUI,30000));
   return wrap;
@@ -3861,7 +3861,7 @@ function seedHistory(){
   return added;
 }
 /* ============================= v4: 8-WEEK CUT, WEEK 8 DELOAD ============================= */
-// Week 1 starts Friday 2026-12-18. Week 8 is the light week (~60% weights and sets).
+// Week 1 starts Friday 2026-12-18. Week 8 is the deload week.
 // m165-cycle-start is written once. A later manual value is never overwritten.
 var CYCLE_KEY="m165-cycle-start";
 var DEFAULT_CYCLE_START="2026-12-18";
@@ -3909,7 +3909,7 @@ function renderDeloadBanner(){
   var w=cycleWeekNum();
   var b;
   if (w===CYCLE_WEEKS){
-    b=el('<div class="deload-banner on">\ud83e\uddca <b>LIGHT WEEK (deload), week 8 of 8.</b> Use about <b>60% of your normal weights</b> and about <b>60% of the sets</b> (shown on each exercise, rounded per lift). Leave 3-4 reps in the tank. Next week starts the cycle again.<button class="cyc">Change week</button></div>');
+    b=el('<div class="deload-banner on">'+esc(CUT_NOTE)+'<button class="cyc">Change week</button></div>');
   } else {
     var nd=nextDeloadDate();
     var wk1=w===1?' Week 1 starts at the low end of each range, about 2 reps in reserve.':'';
@@ -4121,8 +4121,9 @@ function renderExportBanner(){
 }
 /* ============================= v3: WORKOUT BUILDER ============================= */
 // Goal profile + rules (well-established hypertrophy/recomp principles, not medical advice).
-var GOAL_PROFILE={age:"",weight:"",bodyFat:"",kcal:"1,900–2,000 lifting days; Week 8 at maintenance",protein:"",
-  goal:"8-week cut, then a build block. Same exercises all cycle."};
+var CUT_NOTE="8-week cut. Lift days about 1,950 kcal, rest days about 1,700 kcal, protein 172 to 180 g a day. Week 8 is a deload: weights and sets drop to about 60% while calories and protein stay the same. The muscle-building block starts after Feb 5.";
+var GOAL_PROFILE={age:"",weight:"",bodyFat:"",kcal:"",protein:"",
+  goal:CUT_NOTE};
 var GOAL_RULES=[
   "Glutes are the priority: <b>16–20 hard sets a week</b>, spread over all 4 days and mixing hip thrusts, squats/hinges and abduction/kickbacks. Quads and hamstrings: <b>10–14</b>.",
   "Upper body stays moderate so you look proportioned, not bulky: back and chest <b>10–12</b> hard sets a week, shoulders <b>8–12</b>, biceps and triceps <b>6–10</b>.",
@@ -4130,7 +4131,7 @@ var GOAL_RULES=[
   "Lower every rep slowly, <b>2–3 seconds</b>.",
   "Rest <b>2–3 min</b> on big lifts, <b>60–90 s</b> on accessories.",
   "<b>Double progression:</b> stay at a weight until you hit the top of the rep range on <b>every</b> set, then add the smallest jump (about 5 lb lower body, 2.5–5 lb upper body).",
-  "Week <b>8 of 8</b> is a light week (about 60% of the weights and about 60% of the sets, rounded on each lift). Definition comes from keeping muscle while the calorie deficit takes the fat off."
+  CUT_NOTE
 ];
 var EQUIPMENT=[
   {id:"smith",label:"Smith machine"},
@@ -4319,8 +4320,7 @@ function renderBuildView(){
   var plan=jparse(store.get(BUILD_KEY),null)||{focus:"full",seed:Date.now()%100000};
   // goal + rules
   var g=el('<div class="b-card"><div class="k">🎯 Your Goal Rules</div>'+
-    '<div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">Age '+GOAL_PROFILE.age+' · '+GOAL_PROFILE.weight+' · '+GOAL_PROFILE.bodyFat+' body fat · '+GOAL_PROFILE.kcal+' cal · '+GOAL_PROFILE.protein+' protein</div>'+
-    '<div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:6px">'+esc(GOAL_PROFILE.goal)+'</div>'+
+    '<div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:6px">'+esc(CUT_NOTE)+'</div>'+
     '<details><summary>How exercises and reps are chosen</summary><ul class="rules" style="padding-left:18px;margin:8px 0 0">'+GOAL_RULES.map(function(r){return "<li>"+r+"</li>";}).join("")+'</ul></details></div>');
   wrap.appendChild(g);
   // generator
@@ -4337,7 +4337,7 @@ function renderBuildView(){
   if (plan.generated){
     var w=generateWorkout(plan.focus,plan.seed,eq);
     if (w.picks.length===0) outEl.appendChild(el('<div class="warn-note">No exercises fit the equipment you checked. Check a few more items below.</div>'));
-    outEl.appendChild(el('<div style="font-size:12px;color:var(--muted);margin-bottom:4px">'+esc(w.title)+' · '+w.picks.length+' exercises · uses only checked equipment'+(isDeloadWeek()?' · <b style="color:#bae6fd">LIGHT WEEK: about 60% of your weights</b>':'')+'</div>'));
+    outEl.appendChild(el('<div style="font-size:12px;color:var(--muted);margin-bottom:4px">'+esc(w.title)+' · '+w.picks.length+' exercises · uses only checked equipment'+(isDeloadWeek()?' · '+esc(CUT_NOTE):'')+'</div>'));
     w.picks.forEach(function(pk,i){
       var ex=pk.ex, rx=pk.rx;
       var lw=lastWeightFor(ex.name);
