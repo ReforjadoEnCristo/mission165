@@ -2,6 +2,7 @@
   "name": "mission165",
   "private": true,
   "scripts": {
+    "test": "playwright test",
     "test:sync": "playwright test tests/voice-sync.spec.js"
   },
   "devDependencies": {

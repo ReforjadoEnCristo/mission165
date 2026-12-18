@@ -431,6 +431,11 @@
   .anat-svg .mg[data-g^="glute"].hl-primary,.anat-svg .mg[data-g^="glute"].hl-secondary{stroke-width:4;stroke-opacity:.9;}
 
   .confirm-tag{border-radius:999px;padding:1px 8px;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(244,183,64,.15);color:var(--amber);border:1px solid rgba(244,183,64,.45);}
+  .opt-tag{border-radius:999px;padding:1px 8px;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(56,189,248,.12);color:#bae6fd;border:1px solid rgba(56,189,248,.45);}
+  .ss-tag{border-radius:999px;padding:1px 8px;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(139,92,246,.15);color:#ddd6fe;border:1px solid rgba(139,92,246,.45);}
+  .day-sum{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45;}
+  .day-sum b{color:#fff;}
+  .sg-m{width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:11px;padding:6px 4px;}
 
   .sg-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px;margin:12px 0;}
   .sg-voice{font-size:11.5px;color:#fde68a;line-height:1.4;margin:4px 0 8px;}
@@ -996,184 +1001,231 @@ function verseForDate(d){ return SCRIPTURES[(dayOfYear(d)-1)%SCRIPTURES.length];
 function X(n,eq,pat,pr,P,S,T,sets,reps,rest,tempo,why,joint,setup,mist,inj,alt){
   return {name:n,equip:eq,pattern:pat,priority:pr,primary:P,secondary:S,stabilizers:T,sets:sets,reps:reps,rest:rest,tempo:tempo,why:why,joint:joint,setup:setup,mistakes:mist,injury:inj,alt:alt};
 }
+function withFlags(ex, flags){
+  Object.keys(flags||{}).forEach(function(k){ ex[k]=flags[k]; });
+  return ex;
+}
 var DAYS=[
-{id:1,title:"Lower A — Glute & Quad Strength",sub:"Hip Thrust / Squat · Friday",exercises:[
-X("Banded Barbell Hip Thrust","Barbell + Bench + Mini Band","Hip Extension — Primary Glute (Heavy)",5,["glute_max"],["glute_med","hamstrings"],["glute_min","adductors","core"],3,"6-8","120s","1-2-1-0",
-"Your heaviest glute lift. The mini band above the knees makes the deep glute layers (glute med/min and hip rotators under the glute max) work to keep the knees out, so the whole glute is trained, not just the top layer. You hit 270 x 10 last phase, so go heavier and drop to 6-8 reps. 3 hard sets is plenty: this is your main glute lift of the week.",
-"Hip extension with a posterior pelvic tilt at lockout; band adds hip abduction/external rotation.",
-["Upper back on the bench edge, bar padded in the hip crease, band just above the knees","Feet flat, shins vertical at the top","Push the knees out against the band the whole rep","Hold the top for 2 seconds and squeeze hard (paused hip thrust)"],
-["Knees caving in as the weight gets heavy","Arching the low back instead of tucking the pelvis","Bouncing off the floor"],
-"Do 2 lighter warm-up sets first. Use a bar pad and keep the ribs down.","Same lift without the band, or Smith machine hip thrust."),
-X("Barbell Back Squat","Barbell + Squat Rack","Squat — Primary Glute / Quad",5,["glute_max","quads"],["adductors","vastus_int","hamstrings"],["erectors","core","deep_core"],3,"8-10","120s","3-1-1-0",
-"The big strength builder for thighs and glutes. Going deep loads the glutes at full stretch, the vastus intermedius (the deep quad under the rectus femoris) works hard, and holding the bar builds the upper back and spinal erectors. Now 8-10 reps: pick a weight you could squat about 12 times.",
-"Hip and knee flexion/extension under a loaded spine.",
-["Bar on the upper back, feet shoulder-width, toes slightly out","Big breath, brace the core, chest up","Sit down between the hips to at least parallel","Drive up through the whole foot"],
-["Knees caving in","Chest dropping so the hips shoot up first","Cutting depth to add weight"],
-"Warm up with 2-3 ramp-up sets and use the safety arms.","Hammer Strength ground-base squat machine or Smith machine squat."),
-X("Deep Leg Press","Life Fitness Linear Leg Press","Squat — Primary Glute / Quad",5,["quads","glute_max"],["vastus_int","adductors","hamstrings"],["core"],2,"8-10","90-120s","3-1-1-0",
-"Keep pushing this one. You went from 210 to 400 in three weeks. Feet a little high and wide with a deep range loads the glutes at the stretch and the deep quad, with the back fully supported. Pair each set with the calf raise below.",
-"Hip and knee flexion/extension with the back supported.",
-["Feet shoulder-width or a bit wider, mid-to-high on the plate","Lower until the hips are just about to tuck under","Keep the hips glued to the pad","Drive through the whole foot, stop just short of lockout"],
-["Hips peeling off the pad at the bottom","Locking the knees hard","Cutting depth to move more weight"],
-"Keep the range where the pelvis stays flat on the pad.","Iso-lateral leg press or Hammer Strength squat machine."),
-X("Leg Press Calf Raise","Life Fitness Linear Leg Press","Ankle Plantarflexion (straight knee)",3,["calves"],["soleus"],["tibialis","core"],3,"12-15","45s","2-1-2-1",
-"Do this between your leg press sets so you save time. The straight-knee position hits the gastrocnemius (the big outer calf muscle) and the soleus under it. Use a weight you can control, not the full leg press load.",
-"Ankle plantarflexion with the knees extended.",
-["Balls of the feet on the lower edge of the plate","Knees soft but straight","Full stretch at the bottom, rise high and pause","Lower slowly"],
-["Bouncing out of the bottom","Short range at the top","Bending the knees"],
-"Low risk. Keep the knees soft, never locked hard.","Standing calf raise with plates."),
-X("Bench Reverse Crunch","Flat Bench","Spinal Flexion — Lower Abs",3,["core"],["deep_core"],["lats"],3,"12-15","45s","2-1-2-0",
-"Curls the pelvis toward the ribs to work the lower abs and the deep transverse abdominis that pulls your belly flat.",
-"Posterior pelvic tilt with hip flexion.",
-["Lie on the bench holding the top edge behind your head","Knees bent over the hips","Curl the pelvis up, do not just swing the legs","Lower for 2 seconds"],
-["Swinging the legs","Using momentum","Rushing the lowering"],
-"Keep it slow; stop when you lose control of the lowering.","Floor reverse crunch or captain's chair knee raise.")
+{id:1,title:"Lower A — Glute & Quad Strength",sub:"Hip Thrust / Press · Friday",exercises:[
+X("Banded Barbell Hip Thrust","Barbell + Bench + Mini Band","Hip Extension — Primary Glute (Heavy)",5,["glute_max"],["glute_med","hamstrings"],["glute_min","adductors","core"],4,"6-8","120s","1-2-1-0",
+"Main glute strength lift. The band above the knees keeps the knees out so the deeper glute layers work with the glute max. Week 1 starts at the low end of the range with about 2 reps left. Your loads stay in your log.",
+"Hip extension with a posterior pelvic tilt at lockout. The band adds hip abduction.",
+["Upper back on the bench edge, bar padded in the hip crease, band just above the knees","Feet flat, shins vertical at the top","Push the knees out against the band the whole rep","Pause and squeeze at the top"],
+["Knees caving in","Arching the low back","Bouncing off the floor"],
+"Two lighter warm-up sets first. Ribs down.","Smith machine hip thrust."),
+X("Deep Leg Press","Life Fitness Linear Leg Press","Squat — Primary Glute / Quad",5,["quads","glute_max"],["vastus_int","adductors","hamstrings"],["core"],3,"10","120s","3-1-1-0",
+"Feet high and wide, deep range, hips glued to the pad. This is the heavy supported squat pattern for Lower A.",
+"Hip and knee flexion and extension with the back supported.",
+["Feet high and wide on the plate","Lower until the hips are just about to tuck","Hips stay on the pad","Drive through the whole foot and stop short of a hard lockout"],
+["Hips peeling off the pad","Locking the knees hard","Cutting depth"],
+"Keep the range where the pelvis stays on the pad.","Single-leg press."),
+X("Smith Split Squat","Smith Machine","Single-Leg Squat — Glute / Quad",4,["glute_max","quads"],["adductors","glute_med"],["core"],2,"8-10/leg","90s","3-1-1-0",
+"A long stride on the Smith. Do both legs. Two working sets per leg.",
+"Single-leg squat with the rear foot back.",
+["Rear foot back, long stride","Torso slightly forward","Front heel stays down","Drive up through the front heel"],
+["Stride too short","Front heel lifting","Knee caving in"],
+"Shorten the stride if the knee complains.","Dumbbell split squat."),
+X("Leg Extension","Iso Leg Extension Machine","Knee Extension",3,["quads","vastus_int"],[],["core"],2,"12-15","60s","2-1-2-0",
+"Full knee extension after the presses. Slow lowering.",
+"Knee extension with the hip flexed.",
+["Back on the pad, knees at the pivot","Extend and pause","Lower for 2 seconds","Hips stay down"],
+["Swinging the weight","Hips lifting","Dropping the stack"],
+"Moderate load, slow lowering.","Spanish squat with a band."),
+withFlags(X("Seated Hip Abduction","Life Fitness Hip Abduction Machine","Hip Abduction — Glute Med/Min (Deep)",4,["glute_med","glute_min"],["glute_max"],["core"],2,"15-20","45s","2-1-2-1",
+"Superset with the cable kickback. Friday is 2 sets and Sunday is 2 more sets.",
+"Hip abduction against the pads.",
+["Superset with Cable Glute Kickback","Pads outside the knees","Push out and pause","Control the return"],
+["Bouncing the stack","Leaning and swinging","Short range"],
+"Keep the load moderate so the squeeze stays honest.","Cable hip abduction."),{superset:"fri-glute"}),
+withFlags(X("Cable Glute Kickback","Cable Column","Hip Extension — Primary Glute",4,["glute_max"],["hamstrings"],["core","glute_med"],2,"12-15/leg","60s","2-1-2-0",
+"Superset partner for the abduction. Both legs. Squeeze at the end of the kick.",
+"Hip extension with the knee softly bent.",
+["Superset with Seated Hip Abduction","Ankle cuff, torso still","Drive the heel back","Squeeze and return slowly"],
+["Swinging the leg","Arching the low back","Turning the hips open"],
+"Hold the machine and keep the ribs down.","Kneeling cable kickback."),{superset:"fri-glute"}),
+X("Smith Calf Raise","Smith Machine","Ankle Plantarflexion (straight knee)",3,["calves"],["soleus"],[],2,"12","45s","2-1-2-1",
+"Straight-knee calf raise on the Smith. Full stretch, pause at the top.",
+"Ankle plantarflexion with the knees nearly straight.",
+["Balls of the feet on a plate or step","Knees soft","Rise and pause","Lower to a full stretch"],
+["Bouncing","Short range","Locking the knees hard"],
+"Keep the knees soft.","Leg press calf raise.")
 ]},
 {id:2,title:"Upper A — Back, Shoulders & Arms",sub:"Pull / Press · Saturday",exercises:[
-X("Band-Assisted Chin-Up / Pull-Up","Pull-Up Bar + Resistance Band","Vertical Pull (bilateral)",5,["lats"],["biceps","brachialis","rhomboids","rear_delts","traps"],["core","forearms"],3,"5-8","90-120s","1-0-3-0",
-"Your main back-width and arm lift. Use chin-ups (palms toward you) for your first sets to hit the biceps harder, then a pull-up grip. Move to a lighter band when you hit the top of the rep range on every set.",
-"Shoulder adduction/extension with elbow flexion.",
-["Band over the bar and under your knee or foot","Start each rep with the shoulder blades pulled down","Chin over the bar","Lower for a slow 3 seconds"],
-["Kipping or swinging","Half reps from the bottom","Shrugging into the ears"],
-"Warm up the shoulders with a few easy hangs or scapular pulls first.","Assisted pull-up machine or lat pulldown."),
-X("Barbell Bent-Over Row","Barbell","Horizontal Pull (Heavy)",5,["lats","rhomboids","traps"],["rear_delts","biceps","brachialis"],["erectors","core","forearms"],2,"6-8","90-120s","1-1-2-0",
-"Builds the thick part of the back. The rhomboids and middle traps (the layers between your shoulder blades) do the squeeze, and the spinal erectors hold the hinge, which is the back strength you asked for.",
-"Shoulder extension with scapular retraction, hip hinged.",
-["Hinge to about 45 degrees with a flat back, bar below the knees","Pull the bar to your lower ribs","Squeeze the shoulder blades together for a second","Lower with control"],
-["Standing up and jerking the weight","Rounding the back","Pulling with the arms instead of the back"],
-"Brace the core and keep the neck neutral. Drop weight before form breaks.","Landmine T-bar row or chest-supported row."),
+X("Band-Assisted Chin-Up / Pull-Up","Pull-Up Bar + Resistance Band","Vertical Pull (bilateral)",5,["lats"],["biceps","brachialis","rhomboids","rear_delts","traps"],["core","forearms"],4,"8-10","90s","1-0-3-0",
+"Main vertical pull. Rotate the grip across the four sets. This is a different log entry from the underhand-only chin-up on Monday.",
+"Shoulder adduction and extension with elbow flexion.",
+["Band over the bar and under a knee or foot","Rotate grip across the sets","Shoulder blades down, chin over the bar","Lower for about 3 seconds"],
+["Kipping","Half reps","Shrugging into the ears"],
+"A few easy hangs first.","Lat pulldown."),
+X("Cable Row","Cable Row Station","Horizontal Pull",5,["lats","rhomboids"],["rear_delts","biceps","traps"],["core","forearms"],3,"10","90s","2-1-2-0",
+"Seated or standing cable row for 3 sets of 10. Use straps if the grip fails before the back. This is its own lift, separate from any older single-arm row log.",
+"Shoulder extension with scapular retraction.",
+["Straps if you need them","Start from a long stretch","Pull the handle to the ribs","Squeeze the shoulder blades and return slowly"],
+["Jerking with the low back","Shrugging","Cutting the stretch"],
+"Keep the ribs down.","Chest-supported row."),
 X("Dumbbell Incline Press","Dumbbells + Incline Bench","Upper Chest Push",4,["chest"],["front_delts","triceps"],["rotator_cuff","core"],3,"8-10","90s","2-0-1-0",
-"Builds the upper chest and front shoulder so your upper body matches your legs. The rotator cuff under the shoulder works to keep the joint stable through the press.",
-"Incline horizontal adduction with elbow extension.",
-["Bench at a low-to-moderate incline","Shoulder blades pinned back and down","Lower the dumbbells to the upper chest","Press up and slightly together"],
-["Elbows flared out wide","Bouncing off the chest","Shoulders rolling forward"],
-"Keep the incline moderate and the wrists stacked over the elbows.","Precor incline chest press machine."),
-X("Pec Deck Fly (or Cable Fly)","Pec Deck Machine or Cable Column","Chest Fly (Horizontal Adduction)",3,["chest"],["front_delts"],["rotator_cuff","core"],2,"12-15","60s","2-1-2-0",
-"Isolates the chest with a deep stretch and a hard squeeze in the middle, without needing the triceps. Adds chest size and shape after the press.",
-"Horizontal adduction of the shoulder with the elbow slightly bent.",
-["Seat height so handles are at mid-chest","Soft bend in the elbows, keep it fixed","Bring the hands together in a wide hug, squeeze 1 second","Open slowly to a comfortable stretch"],
-["Bending and straightening the elbows (turns it into a press)","Going too deep and stressing the shoulder","Shrugging the shoulders up"],
-"Stop the stretch where the shoulder feels safe. Light to moderate weight.","Cable fly (high-to-low) or dumbbell fly."),
-X("Face Pull","Cable Column with Rope","Rear Delt / External Rotation",4,["rear_delts","rotator_cuff"],["rhomboids","traps"],["core"],3,"12-15","60s","1-2-2-0",
-"Hits the small deep muscles that hold your shoulder healthy, the rotator cuff (infraspinatus and teres minor) and the rear delts, plus the rhomboids and lower traps. It keeps your shoulders and posture strong as you push heavier. Do 1 light warm-up set before pressing (not counted), then 3 hard sets. Superset with Dumbbell Lateral Raise.",
+"Low-to-moderate incline. Shoulder blades pinned down.",
+"Incline press.",
+["Moderate incline","Shoulder blades down and back","Lower to the upper chest","Press up and slightly together"],
+["Elbows flared wide","Bouncing","Shoulders rolling forward"],
+"Keep the incline moderate.","Smith incline press."),
+X("Cable Fly (high to low)","Cable Column","Chest Fly (High to Low)",3,["chest"],["front_delts"],["rotator_cuff","core"],2,"12-15","60s","2-1-2-0",
+"High-to-low cable fly after the press. Soft elbows, hands finish lower than the shoulders.",
+"Shoulder adduction from a high cable.",
+["Cables start high","Soft bend in the elbows stays fixed","Sweep down and together","Open to a comfortable stretch"],
+["Turning it into a press","Going too deep","Shrugging"],
+"Stop the stretch where the shoulder feels safe.","Pec deck fly."),
+withFlags(X("Dumbbell Lateral Raise","Dumbbells","Shoulder Abduction",4,["side_delts"],["traps"],["rotator_cuff","core"],3,"15","45s","2-0-2-0",
+"Superset with face pulls. Strict raises to shoulder height.",
+"Shoulder abduction.",
+["Superset with Face Pull","Slight elbow bend","Raise to shoulder height","Lower for 2 seconds"],
+["Swinging","Shrugging","Going too heavy"],
+"Light dumbbells.","Cable lateral raise."),{superset:"sat-delt"}),
+withFlags(X("Face Pull","Cable Column with Rope","Rear Delt / External Rotation",4,["rear_delts","rotator_cuff"],["rhomboids","traps"],["core"],2,"15","60s","1-2-2-0",
+"Superset partner for the lateral raise. Elbows high, hands rotate back at the end.",
 "Horizontal abduction with external rotation.",
-["Superset with Dumbbell Lateral Raise: one set of each, then rest","Rope at upper-chest to face height","Pull toward your face, elbows high","Rotate the hands back and apart at the end","Hold a second, return slowly"],
-["Going too heavy and leaning back","Elbows dropping low","Rushing the rep"],
-"Light weight, strict form. This is a quality lift, not a heavy one.","Band pull-apart or rear delt fly."),
-X("Dumbbell Lateral Raise","Dumbbells","Shoulder Abduction",4,["side_delts"],["traps"],["rotator_cuff","core"],4,"12-15","60s","2-0-2-0",
-"Builds the side delts, the muscle that makes shoulders look wide and balances a strong lower body. The supraspinatus (rotator cuff) under it starts the lift. Superset with Face Pull.",
-"Shoulder abduction in the scapular plane.",
-["Superset with Face Pull: one set of each, then rest","Dumbbells at your sides, slight bend in the elbows","Raise out to the side to shoulder height","Lead with the elbows, not the hands","Lower for 2 seconds"],
-["Swinging the body","Shrugging the shoulders up","Going too heavy"],
-"Use light weights and slow reps.","Cable lateral raise."),
-X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],2,"10-15","60s","2-0-2-0",
-"Direct arm work for the lateral and medial triceps heads, the deep medial head under the visible part. Bigger triceps are most of the size in your arm.",
+["Superset with Dumbbell Lateral Raise","Rope at face height","Elbows high","Rotate the hands apart and pause"],
+["Leaning back to move more weight","Elbows dropping","Rushing"],
+"Light enough to keep the rotation.","Band pull-apart."),{superset:"sat-delt"}),
+withFlags(X("Drag Curl","Barbell or EZ Bar","Elbow Flexion (Drag)",3,["biceps"],["brachialis","forearms"],["core"],2,"10-12","45s","2-0-2-0",
+"Superset with the rope pushdown. Drag the bar up the torso. Elbows travel back, not forward.",
+"Elbow flexion with the bar close to the body.",
+["Superset with Rope Triceps Pushdown","Bar against the torso","Elbows move back as the bar rises","Lower under control"],
+["Swinging","Elbows drifting forward","Letting the bar float away"],
+"Use a load you can keep on the body.","Cable drag curl."),{superset:"sat-arm"}),
+withFlags(X("Rope Triceps Pushdown","Cable Column with Rope","Elbow Extension",3,["triceps"],[],["core","forearms"],3,"12-15","60s","2-0-2-0",
+"Three sets of 12-15. Superset with the drag curl. Elbows stay pinned.",
 "Elbow extension with the upper arm fixed.",
-["Elbows pinned at your sides","Push the rope down and spread it at the bottom","Squeeze for a second","Let the hands rise only to chest height"],
-["Elbows drifting forward","Leaning over the weight","Bouncing"],
-"Keep the elbows still. Use a lighter weight if they move.","Straight-bar pushdown or dips."),
-X("Dumbbell Hammer Curl","Dumbbells","Elbow Flexion (Neutral Grip)",3,["brachialis","biceps"],["forearms"],["core"],2,"10-12","60s","2-0-2-0",
-"The neutral grip works the brachialis (the muscle under the biceps that pushes it up) and the forearm. Both add thickness to the arm from the side.",
-"Elbow flexion with a neutral forearm.",
-["Palms facing each other, elbows at your sides","Curl up without swinging","Squeeze at the top","Lower under control"],
-["Swinging the torso","Elbows drifting forward","Rushing the lowering"],
-"Keep the upper arms still.","Cross-body hammer curl or EZ-bar curl.")
+["Superset with Drag Curl","Elbows at your sides","Push down and spread the rope","Return only to about chest height"],
+["Elbows drifting forward","Leaning over the stack","Bouncing"],
+"Lighter load if the elbows move.","Straight-bar pushdown."),{superset:"sat-arm"})
 ]},
 {id:3,title:"Lower B — Hinge & Hamstrings",sub:"RDL / Curl · Sunday",exercises:[
-X("Smith Romanian Deadlift","Smith Machine (or Barbell)","Hip Hinge — Primary Glute / Hamstring",5,["hamstrings","glute_max"],["adductors","erectors"],["lats","core","forearms","traps"],3,"6-8","120s","3-2-1-0",
-"The best hinge for thick hamstrings and the lower glute where it meets the leg. It also builds the erectors along your spine and the adductor magnus (the big deep inner-thigh muscle) at the stretch. You did 150 x 8 on the Smith on Nov 17 (160 x 5 barbell last phase); build from there. Smith or barbell both work.",
+X("Smith Romanian Deadlift","Smith Machine","Hip Hinge — Primary Glute / Hamstring",5,["hamstrings","glute_max"],["adductors","erectors"],["lats","core","forearms","traps"],4,"6-8","120s","3-2-1-0",
+"Main hinge. Straps are fine if grip is the limiter. Pause at the bottom. This log stays the Smith RDL, not a different deadlift.",
 "Hip hinge with soft knees.",
-["Bar at the thighs (Smith or barbell), feet hip-width, soft knees","Push the hips back, bar slides down the legs","Stop at a deep hamstring stretch with a flat back","PAUSE 2 seconds at the bottom (no bounce), then drive up","Drive the hips forward and squeeze the glutes"],
-["Rounding the back","Squatting the bar down instead of hinging","Bar drifting away from the legs"],
-"Ramp up with 2 lighter sets. Brace hard before each rep.","Dumbbell RDL or cable pull-through."),
+["Straps if you need them","Bar on the thighs, soft knees","Hips back, bar close to the legs","Pause, then stand and squeeze"],
+["Rounding the low back","Squatting the bar down","Bar drifting forward"],
+"Two lighter ramp sets. Brace before each rep.","Dumbbell Romanian deadlift."),
 X("Single-Leg Standing Leg Curl","Body Masters Standing Leg Curl","Knee Flexion",4,["hamstrings"],["calves"],["glute_max"],3,"10-12/leg","60s","2-1-3-0",
-"Pure knee flexion trains the short head of the biceps femoris, a deep hamstring muscle that the RDL barely touches. Pairs with the RDL for complete hamstrings.",
+"Three sets each leg. The standing curl covers the knee-flexion hamstring work the hinge misses.",
 "Knee flexion with the hips fixed.",
-["Pad above the heel, hips square to the machine","Curl the heel toward the glute and squeeze","Take 3 seconds to lower","Switch legs"],
-["Hips lifting or twisting","Bouncing","Short range"],
-"Use a smooth tempo and stop if you feel a hamstring grab.","Prone or seated leg curl."),
-X("Seated Calf Raise","Body Masters Seated Plate-Loaded Calf Raise","Ankle Plantarflexion (bent knee)",3,["soleus"],["calves"],["tibialis"],3,"15-20","45s","2-1-2-1",
-"With the knee bent, the soleus (the deep calf muscle under the gastrocnemius) does the work. Thick lower legs need this one.",
+["Pad above the heel","Hips square","Curl and squeeze","Three-second lower"],
+["Hips twisting","Bouncing","Short range"],
+"Smooth tempo. Stop if a hamstring grabs.","Seated leg curl."),
+X("Single-Leg Press","Life Fitness Linear Leg Press","Single-Leg Press — Quad / Glute",4,["quads","glute_max"],["vastus_int","adductors"],["core"],2,"10/leg","90s","3-1-1-0",
+"Two sets each leg. Hips stay on the pad. This is not the two-leg deep leg press from Friday.",
+"Single-leg knee and hip extension.",
+["One foot high enough to stay stable","Hips glued to the pad","Lower under control","Drive through the mid-foot"],
+["The other hip lifting","Locking the knee hard","Using a two-leg load on one leg"],
+"Use less load than the two-leg press.","Smith split squat."),
+X("45-Degree Back Extension","Body Masters 45° Back Extension","Hip Extension — Glute-Focused",4,["glute_max","hamstrings"],["erectors","adductors"],["core","glute_med"],3,"12","60s","2-1-2-0",
+"Glute-focused 45-degree back extension. Pad at the hips, slight upper-back round, squeeze the glutes, and do not hyperextend the low back.",
+"Hip extension on the 45-degree bench.",
+["Pad at the hips","Slight round in the upper back","Hinge at the hips","Squeeze the glutes at the top and stop there"],
+["Hyperextending the low back","Rounding from the low back","Swinging"],
+"Bodyweight until 12 reps are easy.","Cable pull-through."),
+X("Smith Shrug","Smith Machine","Scapular Elevation",3,["traps"],["forearms"],["core"],2,"12","60s","2-1-2-0",
+"Two sets of 12. Straps if grip is the limiter. Shrug up and pause. Do not roll the shoulders.",
+"Scapular elevation.",
+["Straps if you need them","Arms straight","Shrug up and pause","Lower all the way"],
+["Rolling the shoulders","Bending the elbows","Jerking"],
+"Keep the neck neutral.","Dumbbell shrug."),
+X("Seated Calf Raise","Body Masters Seated Plate-Loaded Calf Raise","Ankle Plantarflexion (bent knee)",3,["soleus"],["calves"],["tibialis"],3,"15","45s","2-1-2-1",
+"Bent-knee calf raise for the soleus. Three sets of 15.",
 "Ankle plantarflexion with the knees flexed.",
-["Pad on the lower thighs, balls of the feet on the platform","Full stretch at the bottom","Rise high and pause for a second","Lower slowly"],
+["Pad on the lower thighs","Full stretch at the bottom","Pause at the top","Lower slowly"],
 ["Bouncing","Short range","Rushing"],
-"Low risk. Control the stretch.","Leg press calf raise with bent knees."),
-X("Leg Extension","Iso Leg Extension Machine","Knee Extension",3,["quads","vastus_int"],[],["core"],3,"12-15","60s","2-1-2-0",
-"The leg extension is the one lift that trains the rectus femoris and the vastus intermedius (the deep quad under it) through a full range. It gives your thighs a rounder, thicker look.",
-"Knee extension with the hip flexed.",
-["Back against the pad, knees aligned with the pivot","Extend until the legs are straight, pause and squeeze","Lower for 2-3 seconds","Keep the hips down"],
-["Swinging the weight up","Hips lifting off the seat","Dropping the weight on the way down"],
-"Moderate weight, slow lowering. Avoid slamming the stack.","Spanish squat with a band."),
-X("Seated Hip Abduction","Life Fitness Hip Abduction Machine","Hip Abduction — Glute Med/Min (Deep)",4,["glute_med","glute_min"],["glute_max"],["core"],2,"15-20","60s","2-1-2-1",
-"Sunday Lower B only, 2 x 15-20, right before the side plank. Builds the upper-outer glute and the deep glute min and hip rotators underneath it. Leaning your torso forward shifts more work onto the deeper fibers and the glute max.",
-"Hip abduction against resistance, seated.",
-["Sit tall, pads outside the knees","Lean forward slightly for the last set","Push out slowly and squeeze for a second","Control the return, do not let the stack slam"],
-["Bouncing the weight","Using momentum from the torso","Stopping short of full range"],
-"Low impact. Keep the weight moderate so the squeeze stays strong.","Standing cable hip abduction with ankle cuff."),
-X("Side Plank","Bodyweight (mat)","Anti-Lateral Flexion Core",3,["core","deep_core"],[],["glute_med","front_delts","erectors"],2,"30-45 s/side","45s","Controlled",
-"Works the obliques and deep core for a tight waist. The top-leg raise was dropped to keep weekly glute sets in your 16-20 target; your glutes already get plenty this week.",
-"Isometric lateral trunk stabilization.",
-["Elbow under the shoulder, feet stacked","Lift the hips into one straight line","Squeeze the glutes and brace","Breathe slowly and hold"],
-["Hips dropping","Rolling forward or back","Holding the breath"],
-"Bend the bottom knee to shorten the lever if needed.","Suitcase carry or Pallof press.")
+"Control the stretch.","Smith calf raise with a bent knee."),
+X("Seated Hip Abduction","Life Fitness Hip Abduction Machine","Hip Abduction — Glute Med/Min (Deep)",4,["glute_med","glute_min"],["glute_max"],["core"],2,"15-20","45s","2-1-2-1",
+"Sunday's 2 sets, right before the side plank. Friday already has 2 sets. Same lift, two days.",
+"Hip abduction against the pads.",
+["Sit tall, pads outside the knees","Push out and pause","Control the return","Then go to the side plank"],
+["Bouncing","Swinging the torso","Short range"],
+"Moderate load.","Cable hip abduction."),
+X("Side Plank","Bodyweight (mat)","Anti-Lateral Flexion Core",3,["core","deep_core"],[],["glute_med","front_delts","erectors"],2,"30-45s/side","45s","Controlled",
+"Two holds each side, 30-45 seconds. Hips stay up.",
+"Isometric side plank.",
+["Elbow under the shoulder","Feet stacked","Hips in one line","Breathe and hold"],
+["Hips dropping","Rolling forward","Holding the breath"],
+"Bend the bottom knee if you need a shorter lever.","Suitcase hold."),
+withFlags(X("Seated Hip Adduction","Life Fitness Hip Adduction / Abduction Combo","Hip Adduction — Optional",3,["adductors"],["glute_max"],["core"],2,"15-20","45s","2-1-2-1",
+"Optional. Two sets on the Life Fitness combo, counted apart from the 21 required sets. Skip it when time is tight.",
+"Hip adduction against the pads.",
+["Optional — not part of the required 21 sets","Pads inside the knees","Bring the knees together and pause","Control the return"],
+["Bouncing the stack","Using momentum","Treating it as a required set"],
+"Skip this station if the session is running long.","Cable hip adduction."),{optional:true})
 ]},
-{id:4,title:"Full Body + Glute Finisher",sub:"Deadlift Day · Monday",exercises:[
-X("Deadlift (Trap Bar or Barbell)","Trap Bar or Barbell","Hip Hinge / Squat — Primary Glute",5,["glute_max","quads","erectors"],["hamstrings","adductors","traps","lats"],["rhomboids","forearms","core"],3,"8-10","120s","2-0-1-0",
-"Builds total-body strength: glutes, thighs, the whole back from the traps down to the erectors, and grip. It's your back-strength anchor. Now 8-10 reps: use a weight you could lift about 12 times. Keep 2 reps in reserve because Sunday's RDL trained the same muscles.",
-"Hip and knee extension from the floor.",
-["Bar over mid-foot, hips lower than the shoulders","Big breath, brace the core, pull the slack out","Push the floor away and stand tall","Squeeze the glutes at the top, lower under control"],
-["Rounding the back","Jerking the bar off the floor","Hips shooting up first"],
-"Ramp up with light sets. Stop a set if your back rounds.","Landmine sumo deadlift or dumbbell deadlift."),
-X("Dumbbell Lateral Lunge","Dumbbells","Frontal-Plane Lunge — Primary Glute",4,["glute_max","adductors"],["quads","glute_med","hamstrings"],["glute_min","core"],2,"8-10/side","75s","3-2-1-0",
-"Steps sideways so the glute max and adductors (including the deep adductor magnus) load at a deep stretch, while the glute med/min stabilize. Thick, shaped inner and outer thighs.",
-"Frontal-plane hip and knee flexion/extension.",
-["Dumbbell held at the chest, wide stance","Step to one side and sit back into that hip","PAUSE 2 seconds at the bottom, then push back","Keep the other leg straight, both feet flat","Push back to the start"],
-["Heel lifting off","Leaning the chest forward too far","Knee caving in"],
-"Reduce depth if the groin or knee complains.","Cossack squat or goblet side lunge."),
-X("Dumbbell Bench Press","Dumbbells + Flat Bench","Horizontal Push",4,["chest"],["front_delts","triceps"],["rotator_cuff","core","lats"],3,"8-10","90s","2-0-1-0",
-"Builds the chest and triceps to match your lower body. Dumbbells let each side work on its own and give a deeper stretch than a bar.",
-"Horizontal adduction with elbow extension.",
-["Shoulder blades pinned back and down","Feet planted, small arch","Lower to the sides of the chest","Press up and slightly together"],
-["Flared elbows","Bouncing at the bottom","Butt lifting off the bench"],
-"Use a spotter or safe weights for heavy sets.","Barbell or Smith bench press."),
-X("Wide-Grip Lat Pulldown","Lat Pulldown or Cable Column","Vertical Pull (wide grip)",4,["lats"],["biceps","brachialis","rear_delts","rhomboids","traps"],["core","forearms"],3,"8-12","75-90s","2-1-2-0",
-"Back-width pull on deadlift day. A wide grip loads the lats; the biceps and brachialis help bend the elbows, and the rear delts, rhomboids and lower traps set the shoulder blades. If there is no pulldown station, do extra band-assisted chin-ups.",
-"Shoulder adduction with elbow flexion, wide grip.",
-["Grip just outside shoulder width and lean back slightly","Start each rep by pulling the shoulder blades down","Pull the bar to the upper chest","Squeeze the lats, then control the return"],
-["Pulling behind the neck","Shrugging into the ears","Using momentum"],
-"Keep the shoulders down and the low back quiet.","Extra band-assisted chin-ups."),
-X("Single-Arm Cable Row","Life Fitness Cable Column","Horizontal Pull (unilateral)",4,["lats","rhomboids"],["rear_delts","biceps","brachialis"],["core","traps"],2,"10-12/side","60-75s","2-1-2-0",
-"Rows one side at a time with a deep stretch at the front and a hard squeeze at the back. It works the lats and the rhomboids under the traps.",
-"Shoulder extension with scapular retraction.",
-["Handle at mid-chest height, staggered stance","Start with a full stretch, shoulder blade forward","Pull the elbow back and squeeze the blade","Control the return"],
-["Twisting the torso","Shrugging","Using the arm only"],
-"Keep the ribs down and the torso still.","Seated cable row or Meadows row."),
-X("45° Back Extension (glute-focused)","Body Masters 45° Back Extension","Hip Extension — Glute-Focused",4,["glute_max","hamstrings"],["erectors","adductors"],["core","glute_med"],3,"8-12","60-75s","2-1-2-0",
-"Glute-focused hip hinge on the 45° bench. Pad at the hips, a slight round through the upper back, and the hinge stays at the hips so the glutes and hamstrings do the work. Squeeze the glutes at the top and do not hyperextend the low back. The adductor magnus helps at the bottom of the hinge. Bodyweight to start; add a plate when 12 reps is easy.",
-"Hip extension with a slight upper-back round.",
-["Pad at the hips","Slight round in the upper back","Hinge at the hips","Squeeze the glutes at the top","Don't hyperextend the low back","Bodyweight to start; add a plate when 12 is easy"],
-["Hyperextending the low back","Rounding from the low back instead of the upper back","Swinging up with momentum"],
-"Stop at the glute squeeze. Shorten the range if the low back takes over.","Cable pull-through or a glute-focused hip hinge."),
-X("Cable Crunch","Cable Column with Rope","Spinal Flexion — Abs",3,["core"],["deep_core"],["glute_max","erectors"],3,"12-15","45-60s","2-1-2-0",
-"Loaded ab flexion with progressive resistance. It builds the rectus abdominis and the deep belly wall, which is what shows up as definition as body fat drops.",
+{id:4,title:"Full Body",sub:"Pump · Monday",exercises:[
+X("Heel-Raised Smith Squat","Smith Machine","Squat — Heel Raised Pump",4,["quads","glute_max"],["vastus_int","adductors"],["core"],3,"10-12","90s","2-0-1-0",
+"Heels on a small plate. Pump effort with about 2 or 3 reps left. Not a max-effort squat, and not the same log as any other squat.",
+"Smith squat with the heels raised.",
+["Heels on a small plate","Brace and sit to a comfortable depth","Keep the knees tracking over the toes","Stop with 2 or 3 reps in reserve"],
+["Heels slipping","Knees caving in","Grinding the last reps"],
+"Lower the load if the knees or heels feel off.","Deep leg press."),
+X("Cable Pull-Through","Cable Column","Hip Hinge — Glute Finish",4,["glute_max","hamstrings"],[],["core"],2,"12-15","60s","2-1-2-0",
+"Hinge with the cable between the legs. Squeeze the glutes at lockout. Easy on the low back.",
+"Hip hinge against a low cable.",
+["Rope or handle between the legs","Soft knees, hips back","Stand tall and squeeze","Do not lean back"],
+["Rounding the low back","Turning it into a squat","Using the arms to pull"],
+"Light enough to keep the hinge.","45-degree back extension."),
+X("Band-Assisted Chin-Up (Underhand)","Pull-Up Bar + Resistance Band","Vertical Pull (Underhand)",4,["lats","biceps"],["brachialis","rhomboids"],["core","forearms"],2,"6-10","90s","1-0-3-0",
+"Underhand grip only, two sets. Stored separately from Saturday's rotating chin-up so the logs do not get merged.",
+"Underhand vertical pull.",
+["Palms toward you","Band under a knee or foot","Shoulder blades down","Lower slowly"],
+["Kipping","Switching to an overhand grip mid-set","Half reps"],
+"Use more band help before the reps get ugly.","Underhand lat pulldown."),
+X("Smith Overhead Press","Smith Machine","Vertical Press",4,["front_delts"],["side_delts","triceps"],["core","rotator_cuff"],2,"10","90s","2-0-1-0",
+"Two sets of 10. Ribs down, bar in front of the shoulders.",
+"Overhead press on the Smith.",
+["Seat or stance stable","Bar starts at the front of the shoulders","Press up without leaning back hard","Lower to the chin or upper chest"],
+["Over-arching the low back","Flaring the elbows all the way out","Locking into the neck"],
+"Sit if standing makes the low back take the rep.","Dumbbell overhead press."),
+X("Smith Flat Press","Smith Machine","Horizontal Press",4,["chest"],["front_delts","triceps"],["rotator_cuff","core"],2,"10","75-90s","2-0-1-0",
+"Two flat sets of 10 on the Smith. Rest about 75 to 90 seconds.",
+"Flat horizontal press.",
+["Bench flat, shoulder blades down","Lower to the mid chest","Press up and slightly together","Feet stay planted"],
+["Bouncing","Hips leaving the bench","Elbows flared to 90 degrees"],
+"Use a load you can pause.","Dumbbell bench press."),
+withFlags(X("Incline Dumbbell Curl","Dumbbells + Incline Bench","Elbow Flexion (Incline)",3,["biceps"],["brachialis","forearms"],["core"],2,"10-12","45s","2-0-2-0",
+"Superset with the single-arm cable pushdown. Upper arms stay behind the torso.",
+"Incline dumbbell curl.",
+["Superset with Single-Arm Cable Pushdown","Bench inclined, arms hang back","Curl without swinging","Lower slowly"],
+["Swinging the dumbbells","Shoulders rolling forward","Rushing the lower"],
+"Lighter dumbbells if the shoulder takes the stretch.","Cable curl."),{superset:"mon-a"}),
+withFlags(X("Single-Arm Cable Pushdown","Cable Column","Elbow Extension (Single Arm)",3,["triceps"],[],["core","forearms"],2,"12/arm","45s","2-0-2-0",
+"Replaces the skull crusher on this day. Two sets each arm. Superset with the incline curl. Elbow stays beside the ribs.",
+"Single-arm elbow extension.",
+["Superset with Incline Dumbbell Curl","One hand on the stack or thigh","Elbow pinned","Extend and return to about chest height"],
+["The elbow drifting forward","Leaning over the stack","Using a two-arm load"],
+"Stop if the elbow gets cranky.","Rope pushdown."),{superset:"mon-a"}),
+withFlags(X("Dumbbell Hammer Curl","Dumbbells","Elbow Flexion (Neutral Grip)",3,["brachialis"],["biceps","forearms"],["core"],2,"12","45s","2-0-2-0",
+"Superset with the overhead cable extension. Neutral grip. If the forearm is irritable, hold the dumbbell or keep it light and pain-free.",
+"Neutral-grip elbow flexion.",
+["Superset with Overhead Cable Triceps Extension","Palms face each other","Elbows at your sides","Hold or lighten the load if the forearm complains"],
+["Swinging","Heavy grinding through forearm pain","Elbows drifting forward"],
+"Pain-free range only. A hold counts if curling hurts.","Cross-body hammer curl."),{superset:"mon-b"}),
+withFlags(X("Overhead Cable Triceps Extension","Cable Column with Rope","Elbow Extension (Long Head)",3,["triceps"],[],["core","rotator_cuff"],2,"12","45s","2-1-2-0",
+"Kept on Monday. Superset with the hammer curl. Elbows point forward and the ribs stay down.",
+"Overhead elbow extension.",
+["Superset with Dumbbell Hammer Curl","Face away from the stack","Elbows forward, upper arms still","Extend, then return to a tolerable stretch"],
+["Elbows flaring hard","Arching the low back","Using the shoulders"],
+"Shorten the stretch if the elbow complains.","Dumbbell overhead extension."),{superset:"mon-b"}),
+withFlags(X("Cable Crunch","Cable Column with Rope","Spinal Flexion — Abs",3,["core"],["deep_core"],["lats"],2,"12-15","45s","2-1-2-0",
+"Required ab set. Superset with the optional reverse crunch when you have time.",
 "Spinal flexion with the hips fixed.",
-["Kneel facing the stack, rope by your ears","Round the spine and pull the ribs toward the pelvis","Hips stay still","Return with control"],
+["Superset with the optional Bench Reverse Crunch when you do it","Kneel, rope by the ears","Ribs toward the pelvis","Hips stay still"],
 ["Sitting back on the heels","Pulling with the arms","Using too much weight"],
-"Keep the movement in the spine, not the hips.","Decline sit-up or reverse crunch."),
-X("Cable Curl","Cable Column with Straight or EZ Bar","Elbow Flexion",3,["biceps"],["brachialis","forearms"],["core"],2,"12-15","45s","2-0-2-0",
-"Constant cable tension for the biceps. Pair it with the triceps move below, back to back, to save time.",
-"Elbow flexion.",
-["Elbows at your sides","Curl without swinging","Squeeze at the top","Lower slowly"],
-["Swinging","Elbows moving forward","Rushing"],
-"Keep the elbows pinned.","EZ-bar curl or dumbbell curl."),
-X("Overhead Cable Triceps Extension","Cable Column with Rope","Elbow Extension (Long Head)",3,["triceps"],[],["core","rotator_cuff"],2,"12-15","45s","2-1-2-0",
-"The overhead position stretches the long head of the triceps, the biggest part of the back of the arm. It's the best move for arm size.",
-"Elbow extension with the shoulder flexed overhead.",
-["Face away from the stack, rope behind the head","Elbows pointing forward, upper arms still","Extend the arms fully overhead","Return slowly to a deep stretch"],
-["Elbows flaring out","Arching the low back","Using the shoulders"],
-"Keep the ribs down and the weight moderate.","Dumbbell overhead extension.")
+"Movement stays in the spine.","Decline crunch."),{superset:"mon-c"}),
+withFlags(X("Bench Reverse Crunch","Flat Bench","Spinal Flexion — Lower Abs",3,["core"],["deep_core"],["lats"],2,"12-15","45s","2-1-2-0",
+"Optional. Two sets, counted apart from the 21 required sets. Curl the pelvis. Do not swing the legs.",
+"Posterior pelvic tilt.",
+["Optional — not part of the required 21 sets","Hold the bench behind the head","Curl the pelvis up","Lower for 2 seconds"],
+["Swinging the legs","Counting it as a required set","Rushing"],
+"Skip it if Monday is already at the time cap.","Floor reverse crunch."),{optional:true,superset:"mon-c"})
 ]}
 ];
+
 var MUSCLE_LABELS={
   chest:"Chest",front_delts:"Front Delts",rear_delts:"Rear Delts",traps:"Traps",
   lats:"Lats",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",
@@ -1241,14 +1293,12 @@ var FOOD_PRESETS=[
 ];
 var PROTEIN_GOAL=165, CAL_GOAL=2200; // v4: overwritten from Meal Prep settings (applyMealGoals)
 /* ============================= REGIMEN (schedule tracking only) ============================= */
-var REGIMEN=[
-  {id:"tesamorelin",name:"Tesamorelin",sched:"daily",note:"Evening, 60-90 min after last meal"},
-  {id:"bpc157",name:"BPC-157",sched:"daily",note:"Daily SubQ"},
-  {id:"mblue",name:"Methylene Blue",sched:"daily",note:"Capsule, once daily"},
-  {id:"dihexa",name:"Dihexa",sched:"daily",note:"Capsule, once daily"},
-  {id:"tirzepatide",name:"Tirzepatide",sched:"weekly",note:"Once weekly SubQ"},
-  {id:"testcyp",name:"Testosterone Cyp",sched:"days",days:[3,6],note:"Wed & Sat IM"}
-];
+var REGIMEN_CFG_KEY="m165-regimen-config";
+function loadRegimen(){
+  var saved=jparse(store.get(REGIMEN_CFG_KEY), null);
+  if (Array.isArray(saved)) return saved;
+  return [];
+}
 function FK(d){return "m165-food-"+d;}
 function RK(d){return "m165-regimen-"+d;}
 function RLK(id){return "m165-reglast-"+id;}
@@ -1516,9 +1566,20 @@ function pullSnapshot(cb){
       syncPulledOnce=true;
     }
     setSyncStatus("idle");
+    var remoteHadCycle=!!(remote&&remote.data&&remote.data[CYCLE_KEY]!=null);
+    ensureCycleStart();
+    if (!remoteHadCycle && m165SeededCycle) markDirtyAndScheduleSync();
     if (cb) cb();
   }).catch(function(e){
-    if (e.status===404){ syncPulledOnce=true; setSyncStatus("idle"); if (cb) cb(); return; }
+    if (e.status===404){
+      syncPulledOnce=true;
+      ensureCycleStart();
+      if (m165SeededCycle) markDirtyAndScheduleSync();
+      setSyncStatus("idle");
+      if (cb) cb();
+      return;
+    }
+    ensureCycleStart();
     setSyncStatus("error",e.message); if (cb) cb();
   });
 }
@@ -1662,11 +1723,19 @@ function unpairSync(){
 }
 function initCloudSync(){
   ensureDefaultSync();
+  ensureCycleStart();
   if (syncPaired()) syncPull(true);
+  else ensureCycleStart();
   document.addEventListener("visibilitychange",function(){
     if (document.visibilityState==="visible") syncPull(false);
   });
   window.addEventListener("focus",function(){ syncPull(false); });
+  window.addEventListener("online",function(){ reconnectSync(); });
+}
+function reconnectSync(){
+  syncPull(true, function(){
+    if (syncPaired() && syncPulledOnce) pushSnapshot();
+  });
 }
 function PK(d){return "m165-progress-day-"+d;}
 function WK(d){return "m165-weights-day-"+d;}
@@ -1740,17 +1809,27 @@ function loadDay(idx){
   if (storedSig!==null&&storedSig!==sig){
     var oldNames=storedSig.split("|"), newIdx={};
     day.exercises.forEach(function(e,i){ newIdx[e.name]=i; });
-    function remap(obj){
+    var preserved=jparse(store.get(DRAFT_KEEP_KEY),{});
+    if (!preserved || typeof preserved!=="object" || Array.isArray(preserved)) preserved={};
+    function remap(obj, kind){
       var out={};
       Object.keys(obj||{}).forEach(function(oi){
         var nm=oldNames[Number(oi)];
-        if (nm!=null&&newIdx[nm]==null) Object.keys(NAME_ALIASES).forEach(function(k){ if (NAME_ALIASES[k].indexOf(nm)>=0&&newIdx[k]!=null) nm=k; });
-        if (nm!=null&&newIdx[nm]!=null) out[newIdx[nm]]=obj[oi];
+        if (nm==null) return;
+        if (newIdx[nm]==null){
+          var slot=preserved[day.id+"|"+nm];
+          if (!slot || typeof slot!=="object") slot={};
+          if (slot[kind]==null) slot[kind]=obj[oi];
+          preserved[day.id+"|"+nm]=slot;
+          return;
+        }
+        out[newIdx[nm]]=obj[oi];
       });
       return out;
     }
-    state.progress=remap(state.progress); state.weights=remap(state.weights);
-    state.bonus=remap(state.bonus); state.topSets=remap(state.topSets);
+    state.progress=remap(state.progress,"progress"); state.weights=remap(state.weights,"weights");
+    state.bonus=remap(state.bonus,"bonus"); state.topSets=remap(state.topSets,"topSets");
+    store.set(DRAFT_KEEP_KEY,JSON.stringify(preserved));
     store.set(PK(day.id),JSON.stringify(state.progress)); store.set(WK(day.id),JSON.stringify(state.weights));
     store.set(BK(day.id),JSON.stringify(state.bonus)); store.set(TK(day.id),JSON.stringify(state.topSets));
   }
@@ -1861,12 +1940,59 @@ function showSaveToast(msg){
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ t.classList.remove("show"); },2200);
 }
-var NAME_ALIASES={"Smith Romanian Deadlift":["Smith RDL","Barbell Romanian Deadlift"]};
-function nameMatches(logged,name){ return logged===name||(NAME_ALIASES[name]||[]).indexOf(logged)>=0; }
+var DRAFT_KEEP_KEY="m165-preserved-drafts";
+var SAME_LIFT_LABELS={
+  "Smith Romanian Deadlift":["Smith RDL"],
+  "45-Degree Back Extension":["45° Back Extension (glute-focused)","45° Back Extension"],
+  "45° Back Extension (glute-focused)":["45-Degree Back Extension"]
+};
+function sameLiftNames(name){
+  var names=[name], seen={};
+  function add(n){ if (n && !seen[n]){ seen[n]=1; names.push(n); } }
+  add(name);
+  (SAME_LIFT_LABELS[name]||[]).forEach(add);
+  Object.keys(SAME_LIFT_LABELS).forEach(function(k){
+    if ((SAME_LIFT_LABELS[k]||[]).indexOf(name)>=0) add(k);
+  });
+  return names;
+}
+function nameMatches(logged,name){ return sameLiftNames(name).indexOf(logged)>=0; }
+var REC_OUTLIERS=[
+  {date:"2026-12-04", name:"Deep Leg Press"},
+  {date:"2026-12-04", name:"Leg Press"}
+];
+function recommendationExcluded(session, ex){
+  if (!session || !ex || !ex.name) return false;
+  for (var i=0;i<REC_OUTLIERS.length;i++){
+    if (session.date===REC_OUTLIERS[i].date && ex.name===REC_OUTLIERS[i].name) return true;
+  }
+  return false;
+}
+function recommendedLoad(name, sessions){
+  var list=sessions||state.history;
+  var sorted=list.slice().sort(function(a,b){ return a.date<b.date?1:-1; });
+  for (var i=0;i<sorted.length;i++){
+    var session=sorted[i];
+    var matches=(session.exercises||[]).filter(function(e){ return e && nameMatches(e.name, name); });
+    for (var j=0;j<matches.length;j++){
+      var ex=matches[j];
+      if (recommendationExcluded(session, ex)) continue;
+      var sets=(ex.sets||[]).filter(function(s){ return s && !isBlankVal(s.weight); });
+      if (sets.length){
+        var best=sets[0];
+        sets.forEach(function(s){ if (Number(s.weight)>Number(best.weight)) best=s; });
+        return {weight:Number(best.weight), date:session.date, set:best.n, sourceName:ex.name};
+      }
+      var n=parseFloat(ex.weight);
+      if (isFinite(n)) return {weight:n, date:session.date, sourceName:ex.name};
+    }
+  }
+  return null;
+}
 function lastWeightFor(name){
   var sorted=state.history.slice().sort(function(a,b){return a.date<b.date?1:-1;});
   for (var i=0;i<sorted.length;i++){
-    var m=sorted[i].exercises.find(function(e){return nameMatches(e.name,name)&&e.weight;});
+    var m=sorted[i].exercises.find(function(e){return nameMatches(e.name,name)&&e.weight&&!recommendationExcluded(sorted[i], e);});
     if (m) return {weight:m.weight,date:sorted[i].date};
   }
   return null;
@@ -1905,9 +2031,13 @@ function renderApp(){
 }
 function counts(){
   var day=DAYS[state.dayIdx];
-  var done=0;
-  for (var i=0;i<day.exercises.length;i++) if (state.progress[i]) done++;
-  return {done:done,total:day.exercises.length,pct:day.exercises.length?Math.round(done/day.exercises.length*100):0};
+  var done=0, total=0;
+  for (var i=0;i<day.exercises.length;i++){
+    if (day.exercises[i].optional) continue;
+    total++;
+    if (state.progress[i]) done++;
+  }
+  return {done:done,total:total,pct:total?Math.round(done/total*100):0};
 }
 function renderHero(){
   var day=DAYS[state.dayIdx];
@@ -2016,6 +2146,9 @@ function renderWorkout(){
     '</div>'+
   '</div>'));
   wrap.appendChild(renderDeloadBanner());
+  var totals=daySetTotals(day, isDeloadWeek());
+  var est=estimateSession(day, isDeloadWeek());
+  wrap.appendChild(el('<div class="day-sum"><b>'+totals.required+'</b> required sets'+(totals.optional?' · <b>'+totals.optional+'</b> optional, counted separately':'')+' · about <b>'+est.requiredMin+' min</b> with warm-up, transitions, and both sides'+(totals.optional?' ('+est.withOptionalMin+' min if you add the optional work)':'')+'.</div>'));
   wrap.appendChild(renderPendingCard());
   day.exercises.forEach(function(ex,i){
     wrap.appendChild(renderCard(ex,i));
@@ -2051,7 +2184,7 @@ function renderWorkout(){
   });
   eqHTML+='</div></details>';
   wrap.appendChild(el(eqHTML));
-  wrap.appendChild(el('<div class="footer-note">PHASE 4 · FRI / SAT / SUN / MON · ROTATE VARIATIONS EVERY 4-5 WEEKS · LIGHT WEEK EVERY 6TH WEEK</div>'));
+  wrap.appendChild(el('<div class="footer-note">V4 CUT · 8 WEEKS · FRI / SAT / SUN / MON · WEEK 1 LOW END, ABOUT 2 REPS IN RESERVE · LIGHT WEEK ON WEEK 8 · TUE–THU: 1 EASY PULL-UP OR CHIN-UP SET, NO GYM</div>'));
   // Session timer live tick
   trackInterval(setInterval(updateSessionTimerUI,30000));
   return wrap;
@@ -2067,6 +2200,8 @@ function renderCard(ex,i){
       '<div class="card-title-row">'+
         '<span class="ex-name">'+esc(ex.name)+'</span>'+
         '<span class="stars">'+stars+'</span>'+
+        (ex.optional?'<span class="opt-tag">Optional</span>':"")+
+        (ex.superset?'<span class="ss-tag">Superset</span>':"")+
         (gluteFocus?'<span class="glute-tag '+gluteFocus+'">Glute '+gluteFocus+'</span>':"")+
         (gridAttention(ex)?'<span class="confirm-tag">'+gridAttention(ex)+' to confirm</span>':"")+
       '</div>'+
@@ -2125,7 +2260,24 @@ var SETUP={
   "45° Back Extension (glute-focused)":{stance:"Pad at the hips, slight round in the upper back",foot:"Feet flat on the plate",arm:"Arms crossed on the chest, or holding a plate",grip:"Hands on the chest, or on the plate"},
   "Cable Crunch":{stance:"Kneel facing the stack, hips still",foot:"Knees and toes on the floor",arm:"Rope by the ears, ribs curl toward the pelvis",grip:"Rope, hands beside the head"},
   "Cable Curl":{stance:"Stand tall, elbows pinned",foot:"Hip width",arm:"Elbows at your sides, curl without swinging",grip:"Underhand bar, or EZ bar"},
-  "Overhead Cable Triceps Extension":{stance:"Face away from the stack, ribs down",foot:"Split stance or hip width",arm:"Elbows point forward, upper arms still",grip:"Rope behind the head"}
+  "Overhead Cable Triceps Extension":{stance:"Face away from the stack, ribs down",foot:"Split stance or hip width",arm:"Elbows point forward, upper arms still",grip:"Rope behind the head"},
+  "Smith Split Squat":{stance:"Long stride, torso slightly forward",foot:"Front heel down, rear foot back",arm:"Hands on the bar",grip:"Overhand on the Smith bar"},
+  "Cable Glute Kickback":{stance:"Torso still, slight forward hinge",foot:"Ankle cuff on the working leg",arm:"Hands on the column",grip:"Light hold"},
+  "Smith Calf Raise":{stance:"Balls of the feet on a plate, knees soft",foot:"Toes forward, full stretch",arm:"Hands on the bar",grip:"Overhand"},
+  "Cable Row":{stance:"Tall or seated, ribs down",foot:"Feet braced",arm:"Pull the handle to the ribs",grip:"Neutral handle, straps if grip fails first"},
+  "Cable Fly (high to low)":{stance:"Cables start high, soft elbows",foot:"Split stance",arm:"Sweep the hands down and together",grip:"Cable handles"},
+  "Drag Curl":{stance:"Bar stays on the torso",foot:"Hip width",arm:"Elbows travel back",grip:"Underhand, shoulder width"},
+  "Single-Leg Press":{stance:"Hips on the pad, one foot on the plate",foot:"Mid-to-high foot placement",arm:"Hands on the handles",grip:"Light hold"},
+  "45-Degree Back Extension":{stance:"Pad at the hips, slight round in the upper back",foot:"Feet flat on the plate",arm:"Arms crossed, or holding a plate",grip:"Hands on the chest, or on the plate"},
+  "Smith Shrug":{stance:"Arms straight, neck neutral",foot:"Hip width",arm:"Shrug straight up and pause",grip:"Overhand, straps if needed"},
+  "Heel-Raised Smith Squat":{stance:"Heels on a small plate, brace",foot:"Heels raised, toes forward",arm:"Hands on the bar, elbows under it",grip:"Overhand"},
+  "Cable Pull-Through":{stance:"Hinge, hips back, soft knees",foot:"Hip width, facing away from the stack",arm:"Rope between the legs",grip:"Rope, neutral"},
+  "Band-Assisted Chin-Up (Underhand)":{stance:"Dead hang, shoulder blades down",foot:"Band under a knee or foot",arm:"Pull the elbows down",grip:"Underhand, palms toward you"},
+  "Smith Overhead Press":{stance:"Ribs down, bar in front of the shoulders",foot:"Feet planted, or seated",arm:"Press overhead without a hard lean",grip:"Overhand, just outside the shoulders"},
+  "Smith Flat Press":{stance:"Flat bench, shoulder blades down",foot:"Feet planted",arm:"Lower to the mid chest",grip:"Overhand, just outside the shoulders"},
+  "Incline Dumbbell Curl":{stance:"Incline bench, arms hang behind the torso",foot:"Feet flat",arm:"Upper arms stay back, curl without swinging",grip:"Underhand dumbbells"},
+  "Single-Arm Cable Pushdown":{stance:"Stand tall, one elbow pinned",foot:"Hip width or a split stance",arm:"Working elbow stays at your side",grip:"Single handle, palm down or in"},
+  "Seated Hip Adduction":{stance:"Sit tall, pads inside the knees",foot:"Feet on the pegs",arm:"Hands on the handles",grip:"Light hold"}
 };
 function setupHTML(name){
   var s=SETUP[name];
@@ -2157,7 +2309,7 @@ function buildDetail(detail,ex,i,card){
   h+=setGridHTML(ex);
   var lw=lastWeightFor(ex.name);
   if (lw) h+='<div class="last-logged">Last logged: <strong>'+esc(lw.weight)+'</strong> on '+esc(formatDate(lw.date))+'</div>';
-  if (isDeloadWeek()) h+='<div class="last-logged" style="color:#bae6fd">Light week: use about 60% of your normal weight'+(lw&&parseFloat(lw.weight)?' (about <strong>'+(Math.round(parseFloat(lw.weight)*0.6/5)*5)+' lb</strong>)':'')+' and '+deloadSets(ex.sets)+' sets.</div>';
+  if (isDeloadWeek()) h+='<div class="last-logged" style="color:#bae6fd">Light week: use about 60% of your normal weight'+(lw&&deloadWeight(lw.weight)!=null?' (about <strong>'+deloadWeight(lw.weight)+' lb</strong>)':'')+' and '+deloadSets(ex.sets)+' sets.</div>';
   h+='<button class="form-btn">▶ Watch Form Demo</button>';
   if (COACH[ex.name]) h+='<button type="button" class="form-btn coach-open">Form coach</button>';
   h+='<button class="form-btn anat-btn">🧍 Show muscles on body map</button>';
@@ -2329,7 +2481,23 @@ var EX_IMG={
   "Side Plank":{img:"ex_side_plank.jpg",cap:R+"obliques (primary)"+O+"glute med, abs (secondary)"},
   "Cable Crunch":{img:"ex_cable_crunch.jpg",cap:R+"abs (primary)"+O+"obliques, lats (secondary)"},
   "Wide-Grip Lat Pulldown":{img:"ex_pulldown_lats.jpg",cap:R+"lats (primary)"+O+"biceps (secondary)"},
-  "45° Back Extension (glute-focused)":{img:"ex_backext_glut_mid.jpg",cap:R+"glute max (primary)"+O+"hamstrings (secondary)"}
+  "45° Back Extension (glute-focused)":{img:"ex_backext_glut_mid.jpg",cap:R+"glute max (primary)"+O+"hamstrings (secondary)"},
+  "45-Degree Back Extension":{img:"ex_backext_glut_mid.jpg",cap:R+"glute max (primary)"+O+"hamstrings (secondary)"},
+  "Smith Split Squat":{img:"ex_split_squat.jpg",cap:R+"glutes and quads (primary)"+O+"adductors (secondary)"},
+  "Smith Calf Raise":{img:"ex_smith_calf.jpg",cap:R+"gastrocnemius (primary)"+O+"soleus (secondary)"},
+  "Cable Fly (high to low)":{img:"ex_cable_fly.jpg",cap:R+"lower chest (primary)"+O+"front delts (secondary)"},
+  "Cable Row":{img:"ex_cable_row.jpg",cap:R+"lats and rhomboids (primary)"+O+"rear delt, biceps (secondary)"},
+  "Drag Curl":{img:"ex_drag_curl.jpg",cap:R+"biceps (primary)"+O+"brachialis, forearms (secondary)"},
+  "Single-Leg Press":{img:"ex_single_leg_press.jpg",cap:R+"quads and glutes (primary)"+O+"adductors (secondary)"},
+  "Smith Shrug":{img:"ex_smith_shrug.jpg",cap:R+"upper traps (primary)"+O+"forearms (secondary)"},
+  "Heel-Raised Smith Squat":{img:"ex_heel_squat.jpg",cap:R+"quads (primary)"+O+"glutes (secondary)"},
+  "Cable Pull-Through":{img:"ex_pull_through.jpg",cap:R+"glute max (primary)"+O+"hamstrings (secondary)"},
+  "Band-Assisted Chin-Up (Underhand)":{img:"ex_chinup_underhand.jpg",cap:R+"lats and biceps (primary)"+O+"rhomboids (secondary)"},
+  "Smith Overhead Press":{img:"ex_smith_ohp.jpg",cap:R+"front delts (primary)"+O+"triceps (secondary)"},
+  "Smith Flat Press":{img:"ex_smith_flat_press.jpg",cap:R+"mid chest (primary)"+O+"front delts, triceps (secondary)"},
+  "Incline Dumbbell Curl":{img:"ex_incline_db_curl.jpg",cap:R+"biceps (primary)"+O+"forearms (secondary)"},
+  "Single-Arm Cable Pushdown":{img:"ex_reverse_pushdown.jpg",cap:R+"triceps (primary)"+O+"closest 3D render: reverse-grip pushdown. No separate single-arm file."},
+  "Seated Hip Adduction":{img:"ex_abduction.jpg",cap:R+"closest 3D render: seated hip machine"+O+"this photo is the abduction view. No adduction file was provided."}
 };
 function exerciseMedia(name){
   return EX_MEDIA[GLASS_BY_NAME[name]]||EX_IMG[name]||null;
@@ -2417,6 +2585,9 @@ attachHeads("45° Back Extension (glute-focused)",{
   mid:{label:"Mid glute",img:"ex_backext_glut_mid.jpg",cap:"<b>Mid glute</b> lit · "+R+"glute max"+O+"low back"},
   low:{label:"Lower glute",img:"ex_backext_glut_low.jpg",cap:"<b>Lower glute</b> lit · "+R+"lower glute"+O+"hamstrings"}
 });
+if (EX_IMG["45-Degree Back Extension"] && EX_IMG["45° Back Extension (glute-focused)"]){
+  EX_IMG["45-Degree Back Extension"].headImages=EX_IMG["45° Back Extension (glute-focused)"].headImages;
+}
 attachHeads("Banded Barbell Hip Thrust",{
   upper:{label:"Upper",img:"ex_thrust_upper.jpg",cap:"<b>Upper glute</b> lit · "+R+"glute med / min"+O+"hamstrings"},
   mid:{label:"Mid",img:"ex_thrust_mid.jpg",cap:"<b>Mid glute</b> lit · "+R+"glute max"+O+"hamstrings, quads"},
@@ -2954,7 +3125,7 @@ function renderFuelView(){
   var regDone=jparse(store.get(RK(state.fuelDate)),{});
   var regCard=el('<details class="fuel-card"><summary class="k" style="cursor:pointer">Old regimen list (v3) — tap to open</summary>'+
     '<div class="rec-note" style="margin:6px 0">Your clinic peptide schedule now lives on the <b>Peptides</b> tab. This older list is kept so nothing you logged is lost.</div></details>');
-  REGIMEN.forEach(function(item){
+  loadRegimen().forEach(function(item){
     var st=regimenStatus(item,state.fuelDate);
     var checked=!!regDone[item.id];
     var r=el('<div class="reg-row'+(st.due?"":" offday")+'">'+
@@ -3210,48 +3381,135 @@ function seedHistory(){
   }
   return added;
 }
-/* ============================= v2: LIGHT (DELOAD) WEEK ============================= */
-// Every 6th week is a light week: about 60% of normal weight and volume.
-// Week 1 = the Friday the Phase 4 program started (Oct 30, 2026). You can
-// change which week you're on from the Workout tab.
+/* ============================= v4: 8-WEEK CUT, WEEK 8 DELOAD ============================= */
+// Week 1 starts Friday 2026-12-18. Week 8 is the light week (~60% weights and sets).
+// m165-cycle-start is written once. A later manual value is never overwritten.
 var CYCLE_KEY="m165-cycle-start";
-var DEFAULT_CYCLE_START="2026-10-30";
+var DEFAULT_CYCLE_START="2026-12-18";
+var CYCLE_WEEKS=8;
+var m165SeededCycle=false;
+function ensureCycleStart(){
+  try{
+    if (localStorage.getItem(CYCLE_KEY)) return false;
+    localStorage.setItem(CYCLE_KEY, DEFAULT_CYCLE_START);
+    m165SeededCycle=true;
+    return true;
+  }catch(e){ return false; }
+}
 function cycleStartDate(){
   var v=store.get(CYCLE_KEY)||DEFAULT_CYCLE_START;
   var d=new Date(v+"T00:00:00");
   return isNaN(d.getTime())?new Date(DEFAULT_CYCLE_START+"T00:00:00"):d;
 }
-function cycleWeekNum(){
-  var a=getAnchorFriday(), s=cycleStartDate();
+function cycleWeekForDate(iso, startIso){
+  var d=new Date(String(iso).slice(0,10)+"T00:00:00");
+  var diff=(d.getDay()-5+7)%7;
+  if (diff===5||diff===6) diff-=7;
+  var a=new Date(d);
+  a.setDate(d.getDate()-diff);
+  a.setHours(0,0,0,0);
+  var s=startIso?new Date(startIso+"T00:00:00"):cycleStartDate();
   var weeks=Math.floor(Math.round((a-s)/86400000)/7);
-  return ((weeks%6)+6)%6+1; // 1..6
+  return ((weeks%CYCLE_WEEKS)+CYCLE_WEEKS)%CYCLE_WEEKS+1;
 }
-function isDeloadWeek(){ return cycleWeekNum()===6; }
-function deloadSets(n){ n=Number(n)||0; return Math.max(1,Math.round(n*0.6)); }
+function cycleWeekNum(){ return cycleWeekForDate(localISO(getAnchorFriday())); }
+function isDeloadWeek(){ return cycleWeekNum()===CYCLE_WEEKS; }
+function deloadSets(n){ n=Number(n)||0; if (n<=0) return 0; return Math.max(1,Math.round(n*0.6)); }
+function deloadWeight(lb){
+  var n=parseFloat(lb);
+  if (!isFinite(n)) return null;
+  return Math.round(n*0.6/5)*5;
+}
 function nextDeloadDate(){
   var a=new Date(getAnchorFriday());
   var w=cycleWeekNum();
-  a.setDate(a.getDate()+7*((6-w+6)%6));
+  a.setDate(a.getDate()+7*((CYCLE_WEEKS-w+CYCLE_WEEKS)%CYCLE_WEEKS));
   return a;
 }
 function renderDeloadBanner(){
   var w=cycleWeekNum();
   var b;
-  if (w===6){
-    b=el('<div class="deload-banner on">\ud83e\uddca <b>LIGHT WEEK (deload), week 6 of 6.</b> Use about <b>60% of your normal weights</b> and about <b>60% of the sets</b> (shown on each exercise). Leave 3-4 reps in the tank. Next week you go back to normal and push again.<button class="cyc">Change week</button></div>');
+  if (w===CYCLE_WEEKS){
+    b=el('<div class="deload-banner on">\ud83e\uddca <b>LIGHT WEEK (deload), week 8 of 8.</b> Use about <b>60% of your normal weights</b> and about <b>60% of the sets</b> (shown on each exercise, rounded per lift). Leave 3-4 reps in the tank. Next week starts the cycle again.<button class="cyc">Change week</button></div>');
   } else {
     var nd=nextDeloadDate();
-    b=el('<div class="deload-banner off">Training week <b>'+w+' of 6</b>. Light week: <b>'+esc(formatShortDate(nd))+'</b> (every 6th week).<button class="cyc">Change week</button></div>');
+    var wk1=w===1?' Week 1 starts at the low end of each range, about 2 reps in reserve.':'';
+    b=el('<div class="deload-banner off">Training week <b>'+w+' of 8</b>.'+wk1+' Light week: <b>'+esc(formatShortDate(nd))+'</b> (week 8).<button class="cyc">Change week</button></div>');
   }
   b.querySelector(".cyc").addEventListener("click",function(){
-    var v=prompt("Which training week is THIS week? (1-6, 6 = light week)",String(w));
+    var v=prompt("Which training week is THIS week? (1-8, 8 = light week)",String(w));
     if (v==null) return;
-    var n=parseInt(v,10); if (!(n>=1&&n<=6)) return;
+    var n=parseInt(v,10); if (!(n>=1&&n<=8)) return;
     var s=new Date(getAnchorFriday()); s.setDate(s.getDate()-7*(n-1));
     store.set(CYCLE_KEY,localISO(s));
     renderApp();
   });
   return b;
+}
+function workingSets(ex, deload){
+  var n=Number(ex.sets)||0;
+  return deload?deloadSets(n):n;
+}
+function daySetTotals(day, deload){
+  var req=0, opt=0;
+  (day.exercises||[]).forEach(function(ex){
+    var n=workingSets(ex, deload);
+    if (ex.optional) opt+=n; else req+=n;
+  });
+  return {required:req, optional:opt};
+}
+function boutCount(ex, deload){
+  var n=workingSets(ex, deload);
+  if (/\/(leg|side|arm)/.test(String(ex.reps||""))) n=n*2;
+  return n;
+}
+function workSeconds(ex){
+  var reps=String(ex.reps||"");
+  var hold=reps.match(/(\d+)\s*-\s*(\d+)\s*s/);
+  if (hold) return (Number(hold[1])+Number(hold[2]))/2;
+  var rm=reps.match(/(\d+)(?:\s*-\s*(\d+))?/);
+  var mid=rm?(rm[2]?(Number(rm[1])+Number(rm[2]))/2:Number(rm[1])):10;
+  return mid*4;
+}
+function restSeconds(ex){
+  var m=String(ex.rest||"").match(/(\d+)(?:\s*-\s*(\d+))?/);
+  if (!m) return 60;
+  return m[2]?Number(m[2]):Number(m[1]);
+}
+function estimateSession(day, deload){
+  var exercises=(day&&day.exercises)||[];
+  var required=0, optional=0, prev=null, transitions=0;
+  var first=null;
+  exercises.forEach(function(ex){
+    var bouts=boutCount(ex, deload);
+    var secs=bouts*workSeconds(ex)+Math.max(0,bouts-1)*restSeconds(ex);
+    if (ex.optional) optional+=secs; else required+=secs;
+    if (!first && !ex.optional) first=ex;
+    if (prev && prev.superset && prev.superset===ex.superset){}
+    else if (prev) transitions+=45;
+    prev=ex;
+  });
+  var warm=5*60;
+  if (first) warm+=30+restSeconds(first);
+  return {
+    requiredMin:Math.round((required+warm+transitions)/60),
+    optionalMin:Math.round(optional/60),
+    withOptionalMin:Math.round((required+optional+warm+transitions)/60)
+  };
+}
+function cutVolume(opts){
+  opts=opts||{};
+  var direct={}, indirect={};
+  DAYS.forEach(function(d){
+    d.exercises.forEach(function(ex){
+      if (opts.optionalOnly && !ex.optional) return;
+      if (!opts.includeOptional && ex.optional) return;
+      var n=workingSets(ex, !!opts.deload);
+      (ex.primary||[]).forEach(function(m){ direct[m]=(direct[m]||0)+n; });
+      (ex.secondary||[]).forEach(function(m){ indirect[m]=(indirect[m]||0)+n; });
+    });
+  });
+  return {direct:direct, indirect:indirect};
 }
 /* ============================= v2: EXPORT / IMPORT ============================= */
 function allAppData(){
@@ -3390,7 +3648,7 @@ var GOAL_RULES=[
   "Lower every rep slowly, <b>2–3 seconds</b>.",
   "Rest <b>2–3 min</b> on big lifts, <b>60–90 s</b> on accessories.",
   "<b>Double progression:</b> stay at a weight until you hit the top of the rep range on <b>every</b> set, then add the smallest jump (about 5 lb lower body, 2.5–5 lb upper body).",
-  "Every <b>6th week is a light week</b> (about 60% weight and sets). Definition comes from keeping muscle while the calorie deficit takes the fat off."
+  "Week <b>8 of 8</b> is a light week (about 60% of the weights and about 60% of the sets, rounded on each lift). Definition comes from keeping muscle while the calorie deficit takes the fat off."
 ];
 var EQUIPMENT=[
   {id:"smith",label:"Smith machine"},
@@ -3817,74 +4075,130 @@ function renderMealView(){
   return wrap;
 }
 
-/* ============================= v4: PEPTIDE SCHEDULE (log + reminders only) ============================= */
-/* Copied exactly from Damian's clinic schedule. No dosing logic here: the app only lists, logs and reminds. */
-var PEP_START="2026-11-01";
-var PEP_SLOTS=[["wake","Morning"],["shift","Before shift"],["night","Night"]];
-function P(id,name,dose){ return {id:id,name:name,dose:dose}; }
-var PEP_WOLF=P("wolverine","Wolverine","15 units");
-var PEP_TESA=P("tesa","Tesamorelin","25 units (1.0 mg)");
-var PEP_RETA=P("reta","Retatrutide","40 units (2.0 mg)");
-var PEP_TRT=P("testcyp","Testosterone Cyp","26 units IM");
-var PEP_WEEK={ // JS getDay(): 0=Sun ... 6=Sat. Fri–Thu week.
-  5:{wake:[PEP_WOLF],shift:[],night:[PEP_TESA]},
-  6:{wake:[PEP_WOLF,PEP_TRT],shift:[],night:[PEP_TESA]},
-  0:{wake:[PEP_WOLF],shift:[],night:[PEP_TESA]},
-  1:{wake:[PEP_WOLF],shift:[],night:[PEP_TESA,PEP_RETA]},
-  2:{wake:[PEP_WOLF],shift:[],night:[]},
-  3:{wake:[PEP_WOLF,PEP_TRT],shift:[],night:[PEP_TESA]},
-  4:{wake:[PEP_WOLF],shift:[],night:[]}
-};
+/* ============================= PRIVATE CHECKLIST (no schedule shipped in this file) ============================= */
+/* Items live in m165-pep-config on this device. Older m165-pep-YYYY-MM-DD logs are never deleted or rewritten. */
+var PEP_CFG_KEY="m165-pep-config";
+var PEP_SLOTS=[["wake","Morning"],["shift","Before shift"],["night","Night"],["day","Unscheduled"]];
 var PEP_ORDER=[5,6,0,1,2,3,4], PEP_DAYNAMES=["SUN","MON","TUE","WED","THU","FRI","SAT"];
-var PEP_EXPECTED=15;
-var PEP_NOTES=[
-  "Wolverine is BPC-157 5 mg plus TB-500 5 mg in 2.0 mL. 15 units every morning, fasted or with food: 375 mcg of each, about 2 weeks per vial. Once the joints and forearm settle, 10 units daily is the maintenance option (250 mcg each, about 3 weeks per vial).",
-  "Tesamorelin is 10 mg in 2.5 mL. 25 units (1.0 mg) on Friday, Saturday, Sunday, Monday, and Wednesday nights. Off Tuesday and Thursday. About 2 weeks per vial. Fasted 3–4 hours after the last meal. On shift nights the last meal is about 8:30 PM and the pin is about 1:30 AM when you are home. Nothing caloric for 30 minutes after. If you ate late, pin fasted on waking instead.",
-  "Retatrutide is 10 mg in 2.0 mL. 40 units (2.0 mg) once a week, Monday night after patrol. About 5 weeks per vial. Use a separate syringe from Tesamorelin. Do not overlap it with Tirzepatide.",
-  "Testosterone Cypionate stays 26 units intramuscular, Saturday and Wednesday mornings.",
-  "On hold until you have been steady on this stack for 4 or more weeks: MOTS-c, Semax/Selank, Dihexa, and Glutathione. Tirzepatide and GLOW + KPV are off the daily checklist."
-];
-var PEP_FOOTER="U-100 insulin syringes. 100 units = 1.0 mL.";
-var PEP_HOLD=["MOTS-c","Semax/Selank","Dihexa","Glutathione"];
+var PEP_HOLD=[];
 var PEP_LOG_LABELS={tesa:"Tesamorelin",testcyp:"Testosterone Cyp",wolverine:"Wolverine",reta:"Retatrutide",glowkpv:"GLOW + KPV",motsc:"MOTS-c",semax:"Semax/Selank",gluta:"Glutathione",nad:"NAD+",tirz:"Tirzepatide",bpc157:"BPC-157"};
 var PEP_REM_KEY="m165-pep-reminders";
 function PEPK(d){ return "m165-pep-"+d; }
+function pepFactoryConfig(){ return {version:1, items:[]}; }
+function pepConfigFrom(saved){
+  if (saved && Array.isArray(saved.items)) return saved;
+  return pepFactoryConfig();
+}
+function pepConfig(){ return pepConfigFrom(jparse(store.get(PEP_CFG_KEY), null)); }
+function ensurePepConfig(){
+  try{
+    if (localStorage.getItem(PEP_CFG_KEY)!=null) return false;
+    localStorage.setItem(PEP_CFG_KEY, JSON.stringify(pepFactoryConfig()));
+    return true;
+  }catch(e){ return false; }
+}
+function savePepConfig(cfg){
+  var cur=pepConfig();
+  var next={version:1, items:Array.isArray(cfg&&cfg.items)?cfg.items:(cur.items||[])};
+  store.set(PEP_CFG_KEY, JSON.stringify(next));
+}
+function pepDoseLabel(it){
+  if (!it || !it.doseConfirmed) return "";
+  return String(it.dose||"");
+}
+function pepDoseDisplay(it){
+  if (!it || !it.doseConfirmed) return "dose not confirmed";
+  return it.dose?String(it.dose):"";
+}
+function pepTimeLabel(it){
+  if (!it || !it.time) return "";
+  return String(it.time);
+}
 function pepDosesFor(dateStr){
-  var day=PEP_WEEK[new Date(dateStr+"T00:00:00").getDay()], out=[];
-  PEP_SLOTS.forEach(function(sl){ (day[sl[0]]||[]).forEach(function(it){ out.push({key:sl[0]+"-"+it.id,slot:sl[0],name:it.name,dose:it.dose}); }); });
+  var dow=new Date(dateStr+"T00:00:00").getDay();
+  var out=[];
+  (pepConfig().items||[]).forEach(function(it){
+    var days=Array.isArray(it.days)?it.days:[];
+    if (days.indexOf(dow)<0) return;
+    out.push({
+      key:(it.slot||"day")+"-"+it.id,
+      slot:it.slot||"day",
+      name:it.name||"Checklist item",
+      dose:pepDoseLabel(it),
+      doseConfirmed:!!it.doseConfirmed,
+      shiftLabel:it.shiftLabel||"",
+      overnight:!!it.overnight,
+      reminders: it.overnight ? false : !!it.reminders,
+      time: pepTimeLabel(it),
+      item:it
+    });
+  });
   return out;
 }
-function pepWeeklySticks(){ var n=0; PEP_ORDER.forEach(function(w){ var d=PEP_WEEK[w]; PEP_SLOTS.forEach(function(sl){ n+=(d[sl[0]]||[]).length; }); }); return n; }
-function pepWeekNum(dateStr){ return Math.floor((new Date(dateStr+"T00:00:00")-new Date(PEP_START+"T00:00:00"))/(7*86400000))+1; }
-function pepRem(){ return Object.assign({on:false,wake:"09:00",shift:"14:00",night:"22:00",home:"01:16"},jparse(store.get(PEP_REM_KEY),{})); }
-/* "Home from shift": early mornings after Fri–Mon 3 PM–1 AM patrol = Sat, Sun, Mon, Tue (getDay 6,0,1,2). No doses. */
-var HOME_DAYS=[6,0,1,2], HOME_LABEL="Home — Tesamorelin if last night was a shift night (fasted) + log";
-function homeReminderDue(){
-  var r=pepRem(); if (!r.home) return false;
-  if (homeDays().indexOf(new Date().getDay())<0) return false;
-  var hm=nowHM(); if (hm<r.home) return false;
-  var mins=(Number(hm.slice(0,2))*60+Number(hm.slice(3)))-(Number(r.home.slice(0,2))*60+Number(r.home.slice(3)));
-  return mins<=90;
+function pepWeeklyItems(){
+  var n=0;
+  (pepConfig().items||[]).forEach(function(it){ n+=(Array.isArray(it.days)?it.days.length:0); });
+  return n;
 }
-function showHomeBanner(){
-  if (document.getElementById("homeBanner")) return;
-  var b=el('<div id="homeBanner" style="position:fixed;left:10px;right:10px;top:10px;z-index:9999;background:#1e1b4b;border:1px solid var(--violet);border-radius:12px;padding:10px 12px;color:var(--text);font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.5)">'+
-    '<div style="font-weight:800;margin-bottom:6px">🏠 '+esc(HOME_LABEL)+'</div>'+
-    '<div style="display:flex;gap:8px"><button class="v4-btn hb-open">Open Peptides</button><button class="v4-btn ghost hb-x">Dismiss</button></div></div>');
-  function dismiss(){ try{ localStorage.setItem("m165local-home-"+todayStr(),"1"); }catch(e){} b.remove(); }
-  b.querySelector(".hb-open").addEventListener("click",function(){ dismiss(); state.view="peptide"; state.pepDate=yesterdayStr(); renderApp(); }); // last night's doses
-  b.querySelector(".hb-x").addEventListener("click",dismiss);
-  document.body.appendChild(b);
+function pepRem(){
+  var base={on:false,wake:"",shift:"",night:"",home:""};
+  var saved=jparse(store.get(PEP_REM_KEY), null);
+  if (!saved || typeof saved!=="object") return base;
+  return Object.assign(base, saved);
 }
-function homeReminderTick(){
-  if (!homeReminderDue()) return;
-  var flag="m165local-home-"+todayStr();
-  try{ if (localStorage.getItem(flag)) return; }catch(e){ return; }
-  showHomeBanner();
-  var nf="m165local-homenote-"+todayStr();
-  if (pepRem().on && !localStorage.getItem(nf) && pepNotify("Mission 165",HOME_LABEL)) localStorage.setItem(nf,"1");
+function nowHMFrom(d){ return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function pepShiftDate(item, now){
+  now=now||new Date();
+  if (!item || !item.overnight) return localISO(now);
+  var want=(item.days&&item.days.length)?Number(item.days[0]):now.getDay();
+  if (now.getDay()===want) return localISO(now);
+  var prev=new Date(now.getTime());
+  prev.setDate(prev.getDate()-1);
+  if (prev.getDay()===want) return localISO(prev);
+  return localISO(now);
 }
-function nowHM(){ var d=new Date(); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function pepStamp(item, now){
+  now=now||new Date();
+  var shift=pepShiftDate(item, now);
+  return {
+    hm:nowHMFrom(now),
+    at:now.toISOString(),
+    local:localISO(now)+" "+nowHMFrom(now),
+    shiftDate:shift,
+    shiftLabel:item&&item.shiftLabel?String(item.shiftLabel):"",
+    dose:item&&item.doseConfirmed?String(item.dose||""):"",
+    doseConfirmed:!!(item&&item.doseConfirmed),
+    reminders:!(item&&item.overnight)&&!!(item&&item.reminders)
+  };
+}
+function pepLogValueText(v){
+  if (v==null) return "";
+  if (typeof v==="string") return v;
+  var bits=[];
+  if (v.shiftLabel) bits.push(v.shiftLabel);
+  if (v.local) bits.push(v.local);
+  else if (v.at) bits.push(v.at);
+  else if (v.hm) bits.push(v.hm);
+  if (v.doseConfirmed && v.dose) bits.push(v.dose);
+  else if (!v.doseConfirmed) bits.push("dose not confirmed");
+  return bits.join(" · ");
+}
+function pepRecordCheck(dateStr, dose, now){
+  var item=dose.item||dose;
+  var stamp=pepStamp(item, now||new Date());
+  var keyDate=item&&item.overnight?stamp.shiftDate:dateStr;
+  var logged=jparse(store.get(PEPK(keyDate)),{});
+  if (typeof logged!=="object" || logged==null || Array.isArray(logged)) logged={};
+  if (logged[dose.key]) delete logged[dose.key];
+  else logged[dose.key]=stamp;
+  store.set(PEPK(keyDate), JSON.stringify(logged));
+  return {keyDate:keyDate, stamp:stamp, logged:logged};
+}
+var HOME_LABEL="Overnight checklist items keep the shift-day label. Reminders stay off for those items.";
+function homeReminderDue(){ return false; }
+function showHomeBanner(){}
+function homeReminderTick(){}
+function nowHM(){ return nowHMFrom(new Date()); }
 function pepNotify(title,body){
   try{
     if (!("Notification" in window)||Notification.permission!=="granted") return false;
@@ -3903,22 +4217,28 @@ function pepReminderTick(){
   PEP_SLOTS.forEach(function(sl){
     var at=r[sl[0]]; if (!at||hm<at) return;
     var mins=(Number(hm.slice(0,2))*60+Number(hm.slice(3)))-(Number(at.slice(0,2))*60+Number(at.slice(3)));
-    if (mins>90) return; // only nudge within 90 min of the set time
+    if (mins>90) return;
     var flag="m165local-pepnote-"+t+"-"+sl[0];
     try{ if (localStorage.getItem(flag)) return; }catch(e){ return; }
-    var due=pepDosesFor(t).filter(function(d){ return d.slot===sl[0]&&!logged[d.key]; });
+    var due=pepDosesFor(t).filter(function(d){
+      if (d.overnight || d.reminders===false) return false;
+      if (!pepTimeLabel(d.item||d) && !at) return false;
+      return d.slot===sl[0] && !logged[d.key];
+    });
     if (!due.length) return;
-    if (pepNotify("Mission 165 · "+sl[1],due.map(function(d){return d.name+" "+d.dose;}).join(" · "))) localStorage.setItem(flag,"1");
+    var body=due.map(function(d){ return d.name+(d.dose?(" "+d.dose):""); }).join(" · ");
+    if (pepNotify("Mission 165 · "+sl[1], body)) localStorage.setItem(flag,"1");
   });
 }
-function startPepReminderLoop(){ pepReminderTick(); homeReminderTick(); setInterval(function(){ pepReminderTick(); homeReminderTick(); },30000);
-  document.addEventListener("visibilitychange",function(){ if (document.visibilityState==="visible") homeReminderTick(); }); }
+function startPepReminderLoop(){ pepReminderTick(); setInterval(pepReminderTick,30000); }
 function renderPeptideView(){
   var wrap=el('<div class="content"></div>');
+  ensurePepConfig();
   if (!state.pepDate) state.pepDate=todayStr();
-  var date=state.pepDate, logged=jparse(store.get(PEPK(date)),{}), doses=pepDosesFor(date);
+  var date=state.pepDate, doses=pepDosesFor(date), logged=jparse(store.get(PEPK(date)),{});
+  if (typeof logged!=="object"||logged==null||Array.isArray(logged)) logged={};
   var dn=PEP_DAYNAMES[new Date(date+"T00:00:00").getDay()];
-  var dr=el('<div class="logfor-row" style="padding:0 0 12px"><span class="logfor-label">Doses for:</span></div>');
+  var dr=el('<div class="logfor-row" style="padding:0 0 12px"><span class="logfor-label">Checklist for:</span></div>');
   var tB=el('<button class="logfor-btn today'+(date===todayStr()?" active":"")+'">Today</button>');
   var yB=el('<button class="logfor-btn yest'+(date===yesterdayStr()?" active":"")+'">Yesterday</button>');
   var dI=el('<input type="date" class="logfor-date" value="'+esc(date)+'">');
@@ -3926,60 +4246,92 @@ function renderPeptideView(){
   yB.addEventListener("click",function(){ state.pepDate=yesterdayStr(); renderApp(); });
   dI.addEventListener("change",function(){ if(dI.value){ state.pepDate=dI.value; renderApp(); } });
   dr.appendChild(tB); dr.appendChild(yB); dr.appendChild(dI); wrap.appendChild(dr);
-  var mapJump=el('<button type="button" class="v4-btn ghost" style="width:100%;margin-bottom:10px">Open peptide map</button>');
-  mapJump.addEventListener("click",function(){ goView("map"); });
-  wrap.appendChild(mapJump);
   var nDone=doses.filter(function(d){return logged[d.key];}).length;
-  var wn=pepWeekNum(date);
-  var tc=el('<div class="fuel-card pep-today"><div class="k">'+dn+' · '+esc(formatDate(date))+' — '+nDone+'/'+doses.length+' logged</div>'+
-    '<div class="rec-note" style="font-size:10.5px;color:var(--muted)">Active stack. U-100 units (100 units = 1.0 mL).'+(wn>=1?' Week '+wn+' since Nov 1.':'')+' Logging and reminders only.</div></div>');
+  var tc=el('<div class="fuel-card pep-today"><div class="k">'+dn+' · '+esc(formatDate(date))+' — '+nDone+'/'+doses.length+' checked</div>'+
+    '<div class="rec-note" style="font-size:10.5px;color:var(--muted)">Private checklist on this device. Nothing is pre-filled. An unconfirmed dose stays unconfirmed. An overnight shift keeps the shift-day label, stores the real local time, and does not set a reminder.</div></div>');
+  if (!doses.length) tc.appendChild(el('<div class="pep-note">Nothing on this weekday yet. Add an item below. Older checkoffs stay in the history log.</div>'));
   PEP_SLOTS.forEach(function(sl){
     var list=doses.filter(function(d){return d.slot===sl[0];}); if (!list.length) return;
     tc.appendChild(el('<div class="pep-slot">'+esc(sl[1])+'</div>'));
     list.forEach(function(d){
       var on=!!logged[d.key];
-      var r=el('<div class="chk-row'+(on?" on":"")+'" data-key="'+d.key+'"><span class="bx">'+(on?"✓":"")+'</span><span class="tx">'+esc(d.name)+' <small>'+esc(d.dose)+'</small></span>'+(on?'<span class="tm">'+esc(logged[d.key])+'</span>':'')+'</div>');
-      r.addEventListener("click",function(){
-        if (logged[d.key]) delete logged[d.key]; else logged[d.key]=nowHM();
-        store.set(PEPK(date),JSON.stringify(logged)); renderApp();
-      });
+      var when=on?pepLogValueText(logged[d.key]):"";
+      var extra=d.shiftLabel?(' · '+esc(d.shiftLabel)):'';
+      var doseTxt=pepDoseDisplay(d.item||d);
+      var r=el('<div class="chk-row'+(on?" on":"")+'" data-key="'+esc(d.key)+'"><span class="bx">'+(on?"✓":"")+'</span><span class="tx">'+esc(d.name)+extra+' <small>'+esc(doseTxt)+(d.overnight?" · reminders off":"")+'</small></span>'+(on?'<span class="tm">'+esc(when)+'</span>':'')+'</div>');
+      r.addEventListener("click",function(){ pepRecordCheck(date, d, new Date()); renderApp(); });
       tc.appendChild(r);
     });
   });
   wrap.appendChild(tc);
+  var cfg=pepConfig();
+  var form=el('<div class="fuel-card pep-config"><div class="k">Add a checklist item</div>'+
+    '<div class="mp-set" style="grid-template-columns:1fr 1fr"><div><label>Name</label><input class="pc-name" placeholder="Your label"></div><div><label>Dose text (optional)</label><input class="pc-dose" placeholder="Leave blank if unconfirmed"></div></div>'+
+    '<label class="set-row"><span>Dose confirmed</span><input type="checkbox" class="pc-ok"></label>'+
+    '<div class="mp-set" style="grid-template-columns:1fr 1fr"><div><label>Weekday</label><select class="pc-day">'+PEP_DAYNAMES.map(function(n,i){return '<option value="'+i+'">'+n+'</option>';}).join("")+'</select></div><div><label>Slot</label><select class="pc-slot">'+PEP_SLOTS.map(function(s){return '<option value="'+s[0]+'">'+esc(s[1])+'</option>';}).join("")+'</select></div></div>'+
+    '<div class="mp-set" style="grid-template-columns:1fr"><div><label>Shift label (optional)</label><input class="pc-shift" placeholder="For example: Monday night after patrol"></div></div>'+
+    '<label class="set-row"><span>Overnight shift (label stays on the shift day, clock time is the real local time, reminders off)</span><input type="checkbox" class="pc-over"></label>'+
+    '<label class="set-row"><span>Reminder for this item</span><input type="checkbox" class="pc-rem"></label>'+
+    '<button class="v4-btn pc-add" style="width:100%;margin-top:8px">Save item on this device</button>'+
+    '<div class="pep-list"></div></div>');
+  var listEl=form.querySelector(".pep-list");
+  (cfg.items||[]).forEach(function(it, idx){
+    var row=el('<div class="entry-row"><span>'+esc(it.name||"Item")+' <span class="meta">'+esc((it.shiftLabel||PEP_DAYNAMES[(it.days&&it.days[0])||0])+(it.overnight?" · overnight · reminders off":""))+'</span></span><button class="del" type="button">×</button></div>');
+    row.querySelector(".del").addEventListener("click",function(){
+      var items=(pepConfig().items||[]).slice();
+      items.splice(idx,1);
+      savePepConfig({items:items});
+      renderApp();
+    });
+    listEl.appendChild(row);
+  });
+  form.querySelector(".pc-over").addEventListener("change",function(){
+    if (form.querySelector(".pc-over").checked) form.querySelector(".pc-rem").checked=false;
+  });
+  form.querySelector(".pc-add").addEventListener("click",function(){
+    var name=form.querySelector(".pc-name").value.trim();
+    if (!name) return;
+    var overnight=!!form.querySelector(".pc-over").checked;
+    var items=(pepConfig().items||[]).slice();
+    items.push({
+      id:"item-"+Date.now(),
+      name:name,
+      dose:form.querySelector(".pc-dose").value.trim(),
+      doseConfirmed:!!form.querySelector(".pc-ok").checked,
+      days:[Number(form.querySelector(".pc-day").value)],
+      slot:form.querySelector(".pc-slot").value,
+      shiftLabel:form.querySelector(".pc-shift").value.trim(),
+      overnight:overnight,
+      reminders:overnight?false:!!form.querySelector(".pc-rem").checked,
+      time:""
+    });
+    savePepConfig({items:items});
+    renderApp();
+  });
+  wrap.appendChild(form);
   wrap.appendChild(renderDihexaCard(date));
-  // notes + footer
-  var nc=el('<div class="fuel-card"><div class="k">Clinic notes</div>'+PEP_NOTES.map(function(n){return '<div class="pep-note">'+esc(n)+'</div>';}).join("")+'</div>');
-  wrap.appendChild(nc);
-  wrap.appendChild(el('<div class="fuel-card"><div class="k">On hold</div><div class="pep-note">'+esc(PEP_HOLD.join(" · "))+'</div><div class="rec-note" style="font-size:10.5px;color:var(--muted)">Add these only after 4 or more weeks steady on the active stack. Tirzepatide and GLOW + KPV are off this checklist. Older checkoffs stay in the history log.</div></div>'));
-  wrap.appendChild(el('<div class="pep-foot">⚠️ '+esc(PEP_FOOTER)+'</div>'));
-  // weekly view (current Fri-Thu week containing the selected date)
   var sel=new Date(date+"T00:00:00"), back=(sel.getDay()-5+7)%7, fri=new Date(sel); fri.setDate(sel.getDate()-back);
-  var sticks=pepWeeklySticks();
-  var wc=el('<div class="fuel-card pep-weekly"><div class="k">This week (Fri–Thu) · '+sticks+' pins '+(sticks===PEP_EXPECTED?'<span style="color:var(--green)">✓ active stack ('+PEP_EXPECTED+')</span>':'<span style="color:var(--rose)">⚠ expected '+PEP_EXPECTED+'</span>')+'</div>'+
-    '<table class="pep-week"><tr><th>Day</th><th>Waking</th><th>Shift</th><th>Night</th><th>#</th></tr></table></div>');
+  var sticks=pepWeeklyItems();
+  var wc=el('<div class="fuel-card pep-weekly"><div class="k">This week (Fri–Thu) · '+sticks+' checklist row'+(sticks===1?"":"s")+'</div>'+
+    '<table class="pep-week"><tr><th>Day</th><th>Items</th><th>#</th></tr></table></div>');
   var tbl=wc.querySelector("table");
   PEP_ORDER.forEach(function(w,i){
-    var d=new Date(fri); d.setDate(fri.getDate()+i); var ds=localISO(d), lg=jparse(store.get(PEPK(ds)),{}), day=PEP_WEEK[w];
-    var cnt=0, done=0;
-    function cell(slot){ return (day[slot]||[]).map(function(it){ cnt++; var k=slot+"-"+it.id; if (lg[k]) done++; return (lg[k]?'<span class="ok">✓</span> ':'')+esc(it.name)+' '+esc(it.dose.split(" (")[0]); }).join("<br>")||'—'; }
-    var cw=cell("wake"), cs=cell("shift"), cn=cell("night");
-    var tr=el('<table><tr class="'+(ds===todayStr()?"today":"")+'"><td class="d">'+PEP_DAYNAMES[w]+'<br><span style="color:var(--muted);font-weight:600">'+(d.getMonth()+1)+'/'+d.getDate()+'</span></td><td>'+cw+'</td><td>'+cs+'</td><td>'+cn+'</td><td>'+(done?done+'/':'')+cnt+'</td></tr></table>').querySelector("tr");
+    var d=new Date(fri); d.setDate(fri.getDate()+i); var ds=localISO(d);
+    var dayDoses=pepDosesFor(ds), lg=jparse(store.get(PEPK(ds)),{});
+    var done=dayDoses.filter(function(d0){return lg[d0.key];}).length;
+    var cell=dayDoses.map(function(d0){ return (lg[d0.key]?'<span class="ok">✓</span> ':'')+esc(d0.name)+(d0.shiftLabel?' <small>'+esc(d0.shiftLabel)+'</small>':''); }).join("<br>")||"—";
+    var tr=el('<table><tr class="'+(ds===todayStr()?"today":"")+'"><td class="d">'+PEP_DAYNAMES[w]+'<br><span style="color:var(--muted);font-weight:600">'+(d.getMonth()+1)+'/'+d.getDate()+'</span></td><td>'+cell+'</td><td>'+(dayDoses.length?(done+"/"+dayDoses.length):"—")+'</td></tr></table>').querySelector("tr");
     tbl.querySelector("tbody").appendChild(tr);
   });
   wrap.appendChild(wc);
-  // reminders
   var r=pepRem(), perm=("Notification" in window)?Notification.permission:"unsupported";
   var rc=el('<div class="fuel-card pep-rem"><div class="k">Reminders</div>'+
+    '<div class="rec-note" style="font-size:10.5px;color:var(--muted)">Times stay blank until you set them. Overnight items never remind.</div>'+
     '<div class="rem-row"><span style="flex:1">On waking</span><input type="time" class="r-wake" value="'+esc(r.wake)+'"></div>'+
     '<div class="rem-row"><span style="flex:1">Before shift</span><input type="time" class="r-shift" value="'+esc(r.shift)+'"></div>'+
-    '<div class="rem-row"><span style="flex:1">Bedtime</span><input type="time" class="r-night" value="'+esc(r.night)+'"></div>'+
-    '<div class="rem-row"><span style="flex:1">Home from shift <small style="color:var(--muted)">('+esc(homeDays().map(function(d){return DOW[d];}).join("/"))+' early AM)</small></span><input type="time" class="r-home" value="'+esc(r.home)+'"></div>'+
-    '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="v4-btn r-toggle">'+(r.on&&perm==="granted"?"Turn reminders off":"🔔 Turn on reminders")+'</button><button class="v4-btn ghost r-test">Test</button></div>'+
-    '<div class="rec-note r-status" style="font-size:10.5px;color:var(--muted);margin-top:8px">'+
-      (perm==="unsupported"?"This browser can't show notifications. On iPhone, add Mission 165 to your Home Screen first (iOS 16.4+).":
-       "Status: "+(r.on?"on":"off")+" · permission: "+perm+". Reminders only pop up while the app is open or in the background; they skip doses you've already checked off. The Home-from-shift banner shows in the app when you open it within 90 min after its time.")+'</div></div>');
-  ["wake","shift","night","home"].forEach(function(k){
+    '<div class="rem-row"><span style="flex:1">Night</span><input type="time" class="r-night" value="'+esc(r.night)+'"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="v4-btn r-toggle">'+(r.on&&perm==="granted"?"Turn reminders off":"Turn on reminders")+'</button><button class="v4-btn ghost r-test">Test</button></div></div>');
+  ["wake","shift","night"].forEach(function(k){
     rc.querySelector(".r-"+k).addEventListener("change",function(e){ var x=pepRem(); x[k]=e.target.value; store.set(PEP_REM_KEY,JSON.stringify(x)); });
   });
   rc.querySelector(".r-toggle").addEventListener("click",function(){
@@ -3988,31 +4340,29 @@ function renderPeptideView(){
     if (!("Notification" in window)){ alert("This browser can't show notifications."); return; }
     Notification.requestPermission().then(function(p){
       var y=pepRem(); y.on=(p==="granted"); store.set(PEP_REM_KEY,JSON.stringify(y));
-      showSaveToast(p==="granted"?"Reminders on ✓":"Notifications were not allowed"); renderApp();
+      showSaveToast(p==="granted"?"Reminders on":"Notifications were not allowed"); renderApp();
     });
   });
   rc.querySelector(".r-test").addEventListener("click",function(){
-    if (!pepNotify("Mission 165 · test","Peptide reminders are working.")) alert("Turn on reminders first (tap the button and allow notifications).");
+    if (!pepNotify("Mission 165 · test","Checklist reminders are on.")) alert("Turn on reminders first.");
   });
   wrap.appendChild(rc);
-  // history log
   var keys=[]; for (var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if (k&&/^m165-pep-\d{4}-\d{2}-\d{2}$/.test(k)) keys.push(k); }
   keys.sort().reverse();
   var hc=el('<div class="fuel-card pep-history"><div class="k">History log</div></div>');
-  if (!keys.length) hc.appendChild(el('<div class="rec-note">No doses logged yet.</div>'));
+  if (!keys.length) hc.appendChild(el('<div class="rec-note">No checklist rows stored yet. Older rows stay here when you add them.</div>'));
   keys.forEach(function(k){
-    var ds=k.slice(9), lg=jparse(store.get(k),{}), all=pepDosesFor(ds);
-    var lines=[], seen={};
-    all.forEach(function(d){ if (lg[d.key]){ seen[d.key]=1; lines.push(esc(d.name)+" "+esc(String(d.dose).split(" (")[0])+" @"+esc(lg[d.key])); } });
+    var ds=k.slice(9), lg=jparse(store.get(k),{}), lines=[];
+    if (!lg || typeof lg!=="object") return;
     Object.keys(lg).forEach(function(key){
-      if (!lg[key]||seen[key]) return;
+      if (!lg[key]) return;
       var id=key.split("-").slice(1).join("-");
-      lines.push(esc(PEP_LOG_LABELS[id]||id)+" @"+esc(lg[key]));
+      var known=(pepConfig().items||[]).filter(function(it){ return it.id===id; })[0];
+      var label=known?known.name:(PEP_LOG_LABELS[id]||id);
+      lines.push(esc(label)+" · "+esc(pepLogValueText(lg[key])));
     });
     if (!lines.length) return;
-    var gotN=all.filter(function(d){return lg[d.key];}).length;
-    hc.appendChild(el('<div class="met-row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="d">'+esc(formatDate(ds))+'</span><span class="'+(all.length&&gotN===all.length?"ok":"")+'" style="color:'+(all.length&&gotN===all.length?"var(--green)":"var(--muted)")+';font-weight:700">'+(all.length?gotN+"/"+all.length:lines.length)+'</span></div>'+
-      '<div class="vals" style="font-size:11px;margin-top:2px">'+lines.join(" · ")+'</div></div>'));
+    hc.appendChild(el('<div class="met-row" style="display:block"><div class="d">'+esc(formatDate(ds))+'</div><div class="vals" style="font-size:11px;margin-top:2px">'+lines.join(" · ")+'</div></div>'));
   });
   wrap.appendChild(hc);
   return wrap;
@@ -4088,7 +4438,7 @@ function renderDihexaCard(date){
   var set=Object.assign({amount:"",timing:""},jparse(store.get(DIHEXA_SET_KEY),{}));
   var log=jparse(store.get(DHK(date)),{}), on=!!log.taken;
   var c=el('<div class="fuel-card dihexa-card"><div class="k">Dihexa — log only</div>'+
-    '<div class="rec-note" style="font-size:10.5px;color:var(--muted)">On hold. Add Dihexa only after 4 or more weeks steady on Wolverine, Tesamorelin, and Retatrutide. Old Dihexa logs stay in their own store and are not erased.</div>'+
+    '<div class="rec-note" style="font-size:10.5px;color:var(--muted)">On hold until you add it. Amount and timing stay blank until you enter them. Old logs stay in their own store and are not erased.</div>'+
     '<div class="mp-set" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><label>Amount (yours)</label><input class="dh-amt" placeholder="—" value="'+esc(set.amount)+'"></div><div><label>Timing (yours)</label><input class="dh-time" placeholder="—" value="'+esc(set.timing)+'"></div></div>'+
     '<div class="chk-row dh-chk'+(on?" on":"")+'"><span class="bx">'+(on?"✓":"")+'</span><span class="tx">Dihexa taken · '+esc(formatDate(date))+(set.amount||set.timing?' <small>'+esc([set.amount,set.timing].filter(Boolean).join(" · "))+'</small>':'')+'</span>'+(on?'<span class="tm">'+esc(log.taken)+'</span>':'')+'</div>'+
     '<input class="dh-note" placeholder="Notes for this day (optional)" value="'+esc(log.note||"")+'" style="width:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-size:12px"></div>');
@@ -4105,7 +4455,7 @@ function renderDihexaCard(date){
 }
 
 /* ============================= v4b: 7-DAY MEAL PLAN ============================= */
-/* Estimated macros. Patrol Fri–Mon 3 PM–1 AM, gym ~noon on lift days, last food by 8:30 PM (fasted for bedtime tesamorelin). */
+/* Estimated macros. Patrol Fri–Mon 3 PM–1 AM, gym around noon on lift days, last food by 8:30 PM when a fast is on the private checklist. */
 var MPF={
   EGG3:["3 whole eggs",18,215], BAN:["Banana",1,105], RICE:["1 cup white rice",4,205], ISO:["Isopure unflavored scoop (31 g)",25,110], PB:["PBfit 2 tbsp (≈8 g, blurry label)",8,60],
   ME:["MuscleEgg 1 cup",26,120], RTD:["Isopure Zero Carb RTD (Alpine Punch)",32,140], ALM:["Member's Mark almonds 1 oz (≈)",6,165], ALM2:["Member's Mark almonds 2 oz (≈)",12,330],
@@ -4114,9 +4464,9 @@ var MPF={
   CC:["Daisy cottage cheese + 1½ tbsp honey",13,210], TIL:["Fit Mania tilapia",65,505], FMC:["Fit Mania chicken & veg",74,520],
   FMT:["Fit Mania turkey & veg w/ rice",61,550], BOWL:["Chicken & broth rice bowl",74,670], STEAK:["8 oz steak + 8 oz sweet potato",66,650]
 };
-var PREBED=["Bedtime","Pre-bed: sleep shot after your shift (if you took tesamorelin, wait the 30 min first)"];
-var LIFT_TIMES=[["9:30 AM","Breakfast (after waking doses)"],["11:00 AM","Pre-gym"],["1:30 PM","Post-gym meal (before 3 PM patrol)"],["5:30 PM","On patrol"],["8:30 PM","Last food (fasted for bedtime tesamorelin)"],PREBED];
-var OFF_TIMES=[["9:30 AM","Breakfast"],["1:00 PM","Lunch"],["4:30 PM","Snack"],["8:00 PM","Last food (fasted for bedtime tesamorelin)"],PREBED];
+var PREBED=["Bedtime","Pre-bed: sleep shot after your shift"];
+var LIFT_TIMES=[["9:30 AM","Breakfast"],["11:00 AM","Pre-gym"],["1:30 PM","Post-gym meal (before 3 PM patrol)"],["5:30 PM","On patrol"],["8:30 PM","Last food"],PREBED];
+var OFF_TIMES=[["9:30 AM","Breakfast"],["1:00 PM","Lunch"],["4:30 PM","Snack"],["8:00 PM","Last food"],PREBED];
 var MEAL_PLAN={ // getDay(): 5 Fri, 6 Sat, 0 Sun, 1 Mon (lift + patrol) · 2 Tue, 3 Wed, 4 Thu (off). Last slot = pre-bed Frog Fuel Reset.
   5:[["EGG3","PB","BAN","RICE"],["FFB","BAN"],["FMC","RICE"],["ALM","COL","WHEY","BAN"],["CC"],["FFR"]],
   6:[["ME","EGG3","BAN","RICE"],["ICL","BAN"],["TIL","RICE"],["ALM","BAN"],["CC"],["FFR"]],
@@ -4171,7 +4521,7 @@ function seedSuppsV4c(){
 function renderMealPlanCard(date){
   var set=mealSettings(), selW=new Date(date+"T00:00:00").getDay();
   var c=el('<div class="fuel-card meal-plan"><div class="k">7-day meal plan (Fri–Thu) · ~'+set.protein+' g protein/day</div>'+
-    '<div class="rec-note" style="font-size:10.5px;color:var(--muted);margin-bottom:6px">Lift + patrol days Fri–Mon: gym ~noon, patrol 3 PM–1 AM. Last food by 8:30 PM so you\'re fasted for bedtime tesamorelin; the only later item is the 15-cal Frog Fuel Reset sleep shot. Macros are estimates; ≈ = approximate label. *Collagen stays on Friday and Monday but is an incomplete protein, so those 18 g are not counted toward the 165 g target. A whey scoop (about 25 g, 120 cal) or extra cottage cheese is there so complete protein still reaches about 165 g.</div></div>');
+    '<div class="rec-note" style="font-size:10.5px;color:var(--muted);margin-bottom:6px">Lift + patrol days Fri–Mon: gym around noon, patrol 3 PM–1 AM. Last food by 8:30 PM. The later item is the 15-cal Frog Fuel Reset sleep shot. Macros are estimates; ≈ = approximate label. *Collagen stays on Friday and Monday but is an incomplete protein, so those 18 g are not counted toward the 165 g target. A whey scoop (about 25 g, 120 cal) or extra cottage cheese is there so complete protein still reaches about 165 g.</div></div>');
   PLAN_ORDER.forEach(function(w){
     var d=planDay(w), lo=d.lift?set.liftLo:set.offLo, hi=d.lift?set.liftHi:set.offHi;
     var ok=d.c>=lo&&d.c<=hi;
@@ -4356,23 +4706,26 @@ function mergeSetRows(localRows, incomingRows, ctx){
       var nn=max+1;
       order.push(nn);
       byN[nn]={n:nn, weight:weight, reps:reps, note:s.note||"", confirmed:!!s.confirmed, planned:!!s.planned, source:s.source||"voice", loggedAt:when};
+      if (s.machine) byN[nn].machine=String(s.machine);
       return;
     }
     var n=Number(s.n);
     if (!byN[n]){
       order.push(n);
       byN[n]={n:n, weight:weight, reps:reps, note:s.note||"", confirmed:!!s.confirmed, planned:!!s.planned, source:s.source||"voice", loggedAt:when};
+      if (s.machine) byN[n].machine=String(s.machine);
       return;
     }
     var row=byN[n];
+    var deliberate=mode==="edit" || !!s.edit || !!ctx.edit;
     var changesW=!isBlankVal(weight) && !loadsEqual(row.weight, weight);
     var changesR=!isBlankVal(reps) && !loadsEqual(row.reps, reps);
     if (!changesW && !changesR && !isBlankVal(weight) && !isBlankVal(reps) && loadsEqual(row.weight, weight) && loadsEqual(row.reps, reps)){
       noteSkip(s, n, "same set");
       if (s.confirmed) row.confirmed=true;
+      if (s.machine && (deliberate || !row.machine)) row.machine=String(s.machine);
       return;
     }
-    var deliberate=mode==="edit" || !!s.edit || !!ctx.edit;
     ["weight","reps"].forEach(function(f){
       var inc=s[f];
       if (isBlankVal(inc)) return;
@@ -4387,6 +4740,7 @@ function mergeSetRows(localRows, incomingRows, ctx){
       }
     });
     if (s.note && !row.note) row.note=s.note;
+    if (s.machine && (deliberate || !row.machine)) row.machine=String(s.machine);
     if (s.confirmed) row.confirmed=true;
     if (s.planned && isBlankVal(row.weight) && isBlankVal(row.reps)) row.planned=true;
   });
@@ -4464,33 +4818,64 @@ function mergePendingLists(local, incoming){
   });
   return order.map(function(id){ return byId[id]; });
 }
-var EX_NAME_ALIASES={
+var VOICE_SHORTCUTS={
   "hip thrust":"Banded Barbell Hip Thrust",
   "banded hip thrust":"Banded Barbell Hip Thrust",
   "glute driver":"Banded Barbell Hip Thrust",
-  "hammer strength hip thrust":"Banded Barbell Hip Thrust",
-  "squat":"Barbell Back Squat",
-  "smith squat":"Barbell Back Squat",
-  "back squat":"Barbell Back Squat",
   "leg press":"Deep Leg Press",
   "deep leg press":"Deep Leg Press",
-  "calf raise":"Leg Press Calf Raise",
-  "leg press calf raise":"Leg Press Calf Raise",
-  "reverse crunch":"Bench Reverse Crunch",
-  "bench reverse crunch":"Bench Reverse Crunch",
+  "smith split squat":"Smith Split Squat",
+  "split squat":"Smith Split Squat",
+  "smith calf raise":"Smith Calf Raise",
+  "seated calf raise":"Seated Calf Raise",
   "rdl":"Smith Romanian Deadlift",
-  "romanian deadlift":"Smith Romanian Deadlift",
   "smith rdl":"Smith Romanian Deadlift",
+  "45-degree back extension":"45-Degree Back Extension",
+  "back extension":"45-Degree Back Extension",
+  "cable row":"Cable Row",
+  "drag curl":"Drag Curl",
+  "rope pushdown":"Rope Triceps Pushdown",
+  "rope triceps pushdown":"Rope Triceps Pushdown",
   "face pull":"Face Pull",
+  "lateral raise":"Dumbbell Lateral Raise",
   "hammer curl":"Dumbbell Hammer Curl",
-  "cable curl":"Cable Curl"
+  "heel squat":"Heel-Raised Smith Squat",
+  "heel-raised smith squat":"Heel-Raised Smith Squat",
+  "pull-through":"Cable Pull-Through",
+  "cable pull-through":"Cable Pull-Through",
+  "underhand chin-up":"Band-Assisted Chin-Up (Underhand)",
+  "underhand chin":"Band-Assisted Chin-Up (Underhand)",
+  "single-arm cable pushdown":"Single-Arm Cable Pushdown",
+  "single arm pushdown":"Single-Arm Cable Pushdown",
+  "smith overhead press":"Smith Overhead Press",
+  "smith flat press":"Smith Flat Press",
+  "incline curl":"Incline Dumbbell Curl",
+  "hip abduction":"Seated Hip Abduction",
+  "hip adduction":"Seated Hip Adduction",
+  "shrug":"Smith Shrug",
+  "smith shrug":"Smith Shrug"
 };
 function canonicalExerciseName(name){
   var raw=String(name||"").trim();
   if (!raw) return "";
   if (EX_BY_NAME[raw]) return raw;
+  return raw;
+}
+function voiceShortcutTarget(name){
+  var raw=String(name||"").trim();
+  if (!raw) return "";
+  if (EX_BY_NAME[raw]) return "";
   var key=raw.toLowerCase();
-  if (EX_NAME_ALIASES[key]) return EX_NAME_ALIASES[key];
+  return VOICE_SHORTCUTS[key]||"";
+}
+function cardNameForVoice(spoken, dayId){
+  var raw=String(spoken||"").trim();
+  var day=null;
+  DAYS.forEach(function(d){ if (d.id===dayId) day=d; });
+  if (day && day.exercises.some(function(e){ return e.name===raw; })) return raw;
+  var target=voiceShortcutTarget(raw);
+  if (target && day && day.exercises.some(function(e){ return e.name===target; })) return target;
+  if (!dayId && target) return target;
   return raw;
 }
 function normalizeExercise(ex){
@@ -4592,12 +4977,13 @@ function applyPendingListToGrids(entries){
     var grid=loadSetGrid(entry.date, dayId);
     if (!grid._notes || typeof grid._notes!=="object") grid._notes={};
     (entry.exercises||[]).forEach(function(ex){
+      var gridName=cardNameForVoice(ex.name, dayId);
       var incoming=(ex.sets||[]).map(function(s){ return Object.assign({}, s, {source:entry.source||"voice"}); });
-      var merged=mergeSetRows(Array.isArray(grid[ex.name])?grid[ex.name]:[], incoming, {mode:"merge", date:entry.date, dayId:dayId, exercise:ex.name});
-      grid[ex.name]=merged.rows;
+      var merged=mergeSetRows(Array.isArray(grid[gridName])?grid[gridName]:[], incoming, {mode:"merge", date:entry.date, dayId:dayId, exercise:gridName});
+      grid[gridName]=merged.rows;
       report.conflicts+=merged.conflicts.length;
       report.skipped=(report.skipped||0)+(merged.skipped?merged.skipped.length:0);
-      if (ex.note && !grid._notes[ex.name]) grid._notes[ex.name]=ex.note;
+      if (ex.note && !grid._notes[gridName]) grid._notes[gridName]=ex.note;
     });
     if (entry.note && !grid._sessionNote) grid._sessionNote=entry.note;
     saveSetGrid(entry.date, dayId, grid);
@@ -4684,7 +5070,9 @@ function confirmedSetsFor(exName){
   var rows=grid[exName];
   if (!Array.isArray(rows)) return [];
   return rows.filter(function(r){ return r && r.confirmed; }).map(function(r){
-    return {n:r.n, weight:isBlankVal(r.weight)?null:r.weight, reps:isBlankVal(r.reps)?null:r.reps, note:r.note||"", confirmed:true};
+    var out={n:r.n, weight:isBlankVal(r.weight)?null:r.weight, reps:isBlankVal(r.reps)?null:r.reps, note:r.note||"", confirmed:true};
+    if (r.machine) out.machine=r.machine;
+    return out;
   });
 }
 function uncheckedAttentionCount(){
@@ -4746,6 +5134,21 @@ function rotationCue(name, setN){
   var item=rotItem(name, setN);
   return item?item.cue:"";
 }
+var CABLE_MACHINES=[
+  {id:"",label:"Cable machine"},
+  {id:"lf-1",label:"Life Fitness column 1"},
+  {id:"lf-2",label:"Life Fitness column 2"},
+  {id:"lf-3",label:"Life Fitness column 3"},
+  {id:"adjustable",label:"Adjustable cable"}
+];
+function exerciseUsesCable(ex){
+  return /cable/i.test(((ex&&ex.equip)||"")+" "+((ex&&ex.name)||""));
+}
+function machineChoices(selected){
+  return CABLE_MACHINES.map(function(m){
+    return '<option value="'+esc(m.id)+'"'+(String(selected||"")===m.id?" selected":"")+'>'+esc(m.label)+'</option>';
+  }).join("");
+}
 function setGridHTML(ex){
   var rows=getRows(ex);
   var notes=noteFor(ex);
@@ -4767,6 +5170,7 @@ function setGridHTML(ex){
     h+='</tr>';
     var rot=rotItem(ex.name, row.n);
     if (rot&&rot.cue) h+='<tr class="rot-row"><td colspan="4"><button type="button" class="rot-tag" data-head="'+esc(rot.head)+'">'+esc(rot.cue)+'</button></td></tr>';
+    if (exerciseUsesCable(ex)) h+='<tr class="sg-machine-row"><td></td><td colspan="3"><select class="sg-m" data-n="'+row.n+'" aria-label="Cable machine for set '+row.n+'">'+machineChoices(row.machine)+'</select></td></tr>';
     if (row.note) h+='<tr class="sg-note-row"><td></td><td colspan="3" class="sg-note">'+esc(row.note)+'</td></tr>';
   });
   h+='</tbody></table>';
@@ -4816,6 +5220,19 @@ function wireSetGrid(detail, ex){
       tr.classList.toggle("is-ok", row.confirmed);
     });
   });
+  box.querySelectorAll(".sg-m").forEach(function(sel){
+    sel.addEventListener("change", function(){
+      var n=Number(sel.getAttribute("data-n"));
+      var next=copyRows(ex);
+      var row=null;
+      next.forEach(function(item){ if (item.n===n) row=item; });
+      if (!row) return;
+      row.machine=sel.value;
+      row.edit=true;
+      row.loggedAt=Date.now();
+      writeRows(ex, next);
+    });
+  });
   var plus=box.querySelector(".sg-plus"), minus=box.querySelector(".sg-minus");
   if (plus) plus.addEventListener("click", function(e){
     e.stopPropagation();
@@ -4842,7 +5259,7 @@ function entryFullyConfirmed(entry){
   var grid=loadSetGrid(entry.date, dayId);
   var ok=true;
   (entry.exercises||[]).forEach(function(ex){
-    var rows=grid[ex.name];
+    var rows=grid[cardNameForVoice(ex.name, dayId)];
     if (!Array.isArray(rows)){ ok=false; return; }
     (ex.sets||[]).forEach(function(s){
       var row=null;
@@ -5321,7 +5738,7 @@ function openPendingEntry(entry, dayId){
   state.open={};
   var opened=false;
   DAYS[idx].exercises.forEach(function(ex,i){
-    if (!opened && copy.exercises.some(function(e){ return e.name===ex.name; })){ state.open[i]=true; opened=true; }
+    if (!opened && copy.exercises.some(function(e){ return cardNameForVoice(e.name, dayId)===ex.name || e.name===ex.name; })){ state.open[i]=true; opened=true; }
   });
   loadDay(idx);
   renderApp();
@@ -5480,9 +5897,41 @@ function m165SelfCheck(){
   var si=lower.map(function(e){return e.name;}).indexOf("Side Plank");
   assert("abduction before side plank", ai>=0 && si===ai+1);
   assert("lower B is 2 sets", lower[ai].sets===2 && lower[ai].reps==="15-20");
-  var upper=DAYS[1].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
-  var onlyLower=DAYS.filter(function(d){ return d.exercises.some(function(e){ return e.name==="Seated Hip Abduction"; }); });
-  assert("saturday removed", upper.length===0 && onlyLower.length===1 && onlyLower[0].id===3);
+  var friAbd=DAYS[0].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
+  var sunAbd=DAYS[2].exercises.filter(function(e){return e.name==="Seated Hip Abduction";});
+  assert("abduction friday and sunday", friAbd.length===1 && sunAbd.length===1 && friAbd[0].sets===2 && sunAbd[0].sets===2);
+  assert("v4 required sets", daySetTotals(DAYS[0]).required===17 && daySetTotals(DAYS[1]).required===22 && daySetTotals(DAYS[2]).required===21 && daySetTotals(DAYS[3]).required===21);
+  assert("v4 optional sets", daySetTotals(DAYS[2]).optional===2 && daySetTotals(DAYS[3]).optional===2 && daySetTotals(DAYS[0]).optional===0);
+  var rope=DAYS[1].exercises.filter(function(e){return e.name==="Rope Triceps Pushdown";})[0];
+  assert("rope 3x12-15", rope && rope.sets===3 && rope.reps==="12-15" && rope.rest==="60s");
+  assert("deload rounding", deloadSets(4)===2 && deloadSets(3)===2 && deloadSets(2)===1 && deloadWeight(200)===120 && deloadWeight(185)===110);
+  ["2026-12-18","2026-12-25","2027-01-01","2027-01-08","2027-01-15","2027-01-22","2027-01-29","2027-02-05"].forEach(function(iso, idx){
+    assert("cycle week "+(idx+1), cycleWeekForDate(iso, "2026-12-18")===(idx+1));
+  });
+  assert("week 8 is deload number", cycleWeekForDate("2027-02-05","2026-12-18")===8);
+  assert("voice does not rename stored squat", canonicalExerciseName("Barbell Back Squat")==="Barbell Back Squat");
+  assert("voice shortcut is separate", voiceShortcutTarget("leg press")==="Deep Leg Press" && canonicalExerciseName("leg press")==="leg press");
+  assert("no cross-lift PR", sameLiftNames("Heel-Raised Smith Squat").indexOf("Barbell Back Squat")<0 && sameLiftNames("Cable Row").indexOf("Single-Arm Cable Row")<0);
+  var outlier={date:"2026-12-04", exercises:[{name:"Deep Leg Press", weight:"999", sets:[{n:1,weight:999,reps:10},{n:2,weight:1000,reps:8}]}]};
+  var later={date:"2026-12-05", exercises:[{name:"Deep Leg Press", weight:"200", sets:[{n:1,weight:200,reps:10}]}]};
+  var beforeOut=JSON.stringify(outlier);
+  var rec=recommendedLoad("Deep Leg Press", [outlier, later]);
+  assert("dec 4 outliers skipped", rec && rec.weight===200 && rec.date==="2026-12-05");
+  assert("outliers not annotated", JSON.stringify(outlier)===beforeOut);
+  var keptMachine=mergeSetRows([{n:1, weight:40, reps:12, machine:"lf-1", confirmed:true, loggedAt:1000}], [{n:1, weight:40, reps:12, machine:"lf-2", loggedAt:1500}], {date:"2026-12-18", dayId:2, exercise:"Cable Row"});
+  assert("cable machine stays on the same row", keptMachine.rows.length===1 && keptMachine.rows[0].machine==="lf-1");
+  var addedMachine=mergeSetRows([{n:1, weight:40, reps:12, loggedAt:1000}], [{n:1, weight:40, reps:12, machine:"lf-2", edit:true, loggedAt:2000}], {mode:"edit"});
+  assert("cable machine can be recorded", addedMachine.rows.length===1 && addedMachine.rows[0].machine==="lf-2");
+  var oldRow=mergeSetRows([{n:1, weight:40, reps:12, loggedAt:1000}], [{n:2, weight:50, reps:10, loggedAt:4000}]);
+  assert("old set rows still merge", oldRow.rows.length===2 && oldRow.rows[0].machine==null);
+  var shiftItem={id:"fic", name:"Fictional Recovery Check", dose:"40 units", doseConfirmed:false, days:[1], slot:"night", shiftLabel:"Monday night after patrol", overnight:true, reminders:false, time:""};
+  var shiftNow=new Date(2027,0,5,1,16,0);
+  var shiftStamp=pepStamp(shiftItem, shiftNow);
+  assert("shift label is monday", shiftStamp.shiftDate==="2027-01-04" && shiftStamp.shiftLabel==="Monday night after patrol");
+  assert("shift clock is tuesday", shiftStamp.local.indexOf("2027-01-05")===0 && shiftStamp.reminders===false);
+  assert("unconfirmed dose not converted", pepDoseLabel(shiftItem)==="" && pepDoseDisplay(shiftItem)==="dose not confirmed" && pepTimeLabel(shiftItem)==="");
+  var userCfg={version:1, items:[shiftItem]};
+  assert("stale defaults do not replace checklist", pepConfigFrom(userCfg).items.length===1 && pepConfigFrom(userCfg).items[0].name==="Fictional Recovery Check" && pepConfigFrom(null).items.length===0);
   assert("coach lifts", ["Face Pull","Banded Barbell Hip Thrust","Deep Leg Press","Smith Romanian Deadlift","Dumbbell Hammer Curl","Cable Curl"].every(function(n){return !!COACH[n];}));
   window.__m165SelfCheck=results;
   window.__m165SelfCheckOk=results.every(function(r){return r.ok;});
@@ -5501,7 +5950,19 @@ window.__m165={
   isBlankVal:isBlankVal,
   loadSetGrid:loadSetGrid,
   loadPending:loadPending,
-  COACH:COACH
+  COACH:COACH,
+  cycleWeekForDate:cycleWeekForDate,
+  deloadSets:deloadSets,
+  deloadWeight:deloadWeight,
+  daySetTotals:daySetTotals,
+  estimateSession:estimateSession,
+  cutVolume:cutVolume,
+  canonicalExerciseName:canonicalExerciseName,
+  voiceShortcutTarget:voiceShortcutTarget,
+  recommendedLoad:recommendedLoad,
+  pepStamp:pepStamp,
+  pepConfigFrom:pepConfigFrom,
+  cardNameForVoice:cardNameForVoice
 };
 
 /* ============================= INIT ============================= */
@@ -5589,8 +6050,9 @@ function renderTodayTop(){
   pc.querySelector(".t-more").addEventListener("click",function(){ goView("fuel"); });
   w.appendChild(pc);
   var nx=nextPeptideDue(), home=(typeof homeReminderDue==="function"&&homeReminderDue());
+  var dosesToday=pepDosesFor(t);
   var pp=el('<div class="t-card t-pep"><div class="t-row"><span class="t-k">Next up</span><button class="t-more">Peptides ›</button></div><div class="t-next"></div></div>');
-  pp.querySelector(".t-next").innerHTML=home?'🏠 '+esc(HOME_LABEL):(nx?'<b>'+esc(nx.slot)+'</b>'+(nx.at?' · '+esc(fmt12(nx.at)):'')+'<br><span class="t-dim">'+esc(nx.names.join(" · "))+'</span>':'<span class="t-dim">All of today\'s peptides are logged ✓</span>');
+  pp.querySelector(".t-next").innerHTML=home?' '+esc(HOME_LABEL):(nx?'<b>'+esc(nx.slot)+'</b>'+(nx.at?' · '+esc(fmt12(nx.at)):'')+'<br><span class="t-dim">'+esc(nx.names.join(" · "))+'</span>':(dosesToday.length?'<span class="t-dim">All of today\'s checklist items are checked.</span>':'<span class="t-dim">Nothing due on your checklist.</span>'));
   pp.querySelector(".t-more").addEventListener("click",function(){ if(home) state.pepDate=yesterdayStr(); goView("peptide"); });
   w.appendChild(pp);
   if (isWalkChecklistDay(t)) w.appendChild(renderWalkChecklist(t));
@@ -5601,7 +6063,7 @@ function isWalkChecklistDay(dateStr){ var d=new Date(dateStr+"T00:00:00").getDay
 function walkKey(d){ return "m165-offwalk-"+d; }
 function renderWalkChecklist(date){
   var on=!!jparse(store.get(walkKey(date)),{}).done;
-  var c=el('<div class="t-card"><div class="t-k">Today</div><div class="chk-row'+(on?" on":"")+'"><span class="bx">'+(on?"✓":"")+'</span><span class="tx">Easy walk or hike 30-45 min</span></div></div>');
+  var c=el('<div class="t-card"><div class="t-k">Today</div><div class="chk-row'+(on?" on":"")+'"><span class="bx">'+(on?"✓":"")+'</span><span class="tx">Easy walk or hike 30-45 min</span></div><div class="pep-note">Off-day pull-up practice: 1 easy set, about half your max reps. No gym needed.</div></div>');
   c.querySelector(".chk-row").addEventListener("click",function(){
     var cur=jparse(store.get(walkKey(date)),{});
     cur.done=!cur.done;
@@ -5612,12 +6074,12 @@ function renderWalkChecklist(date){
 }
 
 /* ---------- Peptide Guide (offline, educational, no doses) ---------- */
-var GUIDE={"peps": [{"id": "tesa", "name": "Tesamorelin", "glance": ["Tesamorelin", "44-AA GHRH analog", "FDA-approved (Egrifta) for HIV lipodystrophy, not general weight loss", "Night × 5 (not Tue, Thu)", "Clinic: fasted 2+ hours before, 30 min after"], "items": [{"label": "What it is", "value": "A lab-made copy of the body’s growth-hormone-releasing hormone (GHRH), with a small chemical cap on the front end so it lasts a little longer in the blood. Sold as the FDA-approved drug Egrifta (including Egrifta WR and Egrifta SV)."}, {"label": "Purpose", "value": "The approved use is to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. It is not approved as a general weight-loss drug. Your clinic is using it on its own plan; that use is directed by them, not by the approved label."}, {"label": "Makeup", "value": "44 amino acids, the same chain as human GHRH, plus a trans-3-hexenoyl group attached to the first amino acid (tyrosine), and an amide at the last amino acid (leucine). Sequence of the 44-amino-acid chain: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2."}, {"label": "How it works", "value": "It docks on GHRH receptors in the pituitary and triggers pulses of your own growth hormone. Growth hormone then helps break down fat and supports tissue repair, in part by raising IGF-1. Because it uses your own pulses rather than injected growth hormone, the effect still depends on a working pituitary."}, {"label": "Regulatory status", "value": "FDA-approved (2010) as tesamorelin for injection, brand Egrifta, only for the HIV lipodystrophy use above. It is classified as a biologic, so compounding pharmacies generally may not make a copy of it. The official label does not set a time of day or a fasting rule."}, {"label": "Timing on your schedule", "value": "Your clinic lists it at night on Friday, Saturday, Sunday, Monday, and Wednesday — not Tuesday or Thursday. Clinic notes: last food at least 2 hours before, and nothing for 30 minutes after. You already stop eating at 8–9 PM, and you go to bed around 2 AM after patrol. The approved product is labeled once daily; the main Egrifta studies used morning injections (about 6 AM to noon). Nighttime use is a clinic practice, often chosen to line up with a fasted state and with the body’s sleep-related growth-hormone pulse."}, {"label": "Common side effects", "value": "The label’s most common reactions are joint pain, redness or itch at the injection site, pain in an arm or leg, swelling in the hands or feet, and muscle pain. It can also raise blood sugar and IGF-1, and can cause fluid retention or carpal-tunnel symptoms. It is contraindicated if the pituitary-hypothalamic axis is disrupted, if there is active cancer, if you are allergic to tesamorelin or its ingredients, or in pregnancy. The label asks for IGF-1 and glucose monitoring. Rotate abdominal injection sites; do not inject into scars, bruises, or the navel."}], "ask": "Ask your clinic whether “at night” means after you get home around bedtime (~2 AM), when you are off patrol and already fasted, rather than the app’s 10 PM reminder while you are still on shift. Also ask whether the two nights off (Tuesday and Thursday) are intentional, because the approved product is once daily."}, {"id": "glow", "name": "GLOW + KPV", "glance": ["GLOW + KPV", "Usual clinic blend: BPC-157, TB-500, GHK-Cu, plus KPV; confirm contents", "Research only; not FDA-approved. Former compounding Category 2 concerns still posted", "Every morning", "4 weeks on, 2–4 weeks off; KPV continues"], "items": [{"label": "What it is", "value": "Your clinic lists GLOW + KPV as one syringe, every morning. GLOW is a common clinic name for a blend of three research peptides: BPC-157, TB-500, and GHK-Cu. Adding KPV matches the four-part blend some clinics call KLOW. Confirm the exact ingredients with your clinic; the notes below assume that usual four-part mix."}, {"label": "Purpose", "value": "Clinics use this kind of blend for tissue repair, skin and connective-tissue support, and calming inflammation. Those uses come from animal and lab research, not from large, well-controlled human trials, and none of these peptides is FDA-approved as a drug for those purposes."}, {"label": "Makeup", "value": "BPC-157 is a 15-amino-acid fragment of a gastric protein, sequence GEPPPGKPADDAGLV (Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val). TB-500 is the name usually given to a 7-amino-acid piece of thymosin β4, sequence Ac-LKKTETQ (the actin-binding fragment); full thymosin β4 is 43 amino acids. GHK-Cu is the tripeptide Gly-His-Lys bound to copper. KPV is the tripeptide Lys-Pro-Val, the last three amino acids of alpha-MSH."}, {"label": "How it works", "value": "In preclinical work, BPC-157 has been studied for gut lining and tendon or ligament healing. TB-500 / thymosin β4 is involved in cell movement and actin binding, which is part of wound repair. GHK-Cu is a naturally occurring copper-binding peptide studied for skin remodeling. KPV is an anti-inflammatory fragment of alpha-MSH that acts on melanocortin pathways in lab and animal studies. Human evidence for injectable use is still thin."}, {"label": "Regulatory status", "value": "None of these is an FDA-approved drug for injection. FDA previously placed BPC-157, injectable GHK-Cu, TB-500 (the LKKTETQ fragment), and KPV in compounding Category 2, citing immunogenicity, peptide impurities, and little or no human safety data — and, for KPV and TB-500, no identified human exposure data at all. Those nominations were later withdrawn; FDA’s safety-risk page, current as of April 22, 2026, still lists the same concerns on the withdrawn table. Withdrawal is not an approval to compound and is not a finding that the peptides are safe. Non-injectable GHK-Cu was put back under Category 1 evaluation in May 2026; that does not cover the injectable form in a blend."}, {"label": "Timing on your schedule", "value": "Every morning, including patrol days. Clinic notes: GLOW runs 4 weeks on, then 2–4 weeks off; KPV continues alone during the off weeks. The cycle on your app starts November 1, 2026, so by mid-November you were in the first on-stretch. Morning doses can move with your actual wake-up after a 2 AM bedtime."}, {"label": "Common side effects", "value": "There is no approved label, so there is no official side-effect list. Reported issues are mostly local (redness, itch, or irritation at the injection site). FDA’s concern is the unknown: immune reactions to peptide impurities or aggregates, and the lack of solid human safety data. Confirm the exact contents, and any signs that should make you hold a dose, with your clinic."}], "ask": "Ask your clinic to confirm what is in the GLOW syringe and when the first off-stretch starts, so KPV-only weeks are planned and not guessed."}, {"id": "motsc", "name": "MOTS-c", "glance": ["MOTS-c", "16-AA mitochondrial peptide", "Not FDA-approved; no solid human exposure data", "Fri, Mon, Wed mornings", "Fri note: before gym or work"], "items": [{"label": "What it is", "value": "A 16-amino-acid peptide that the body can make from a short reading frame in mitochondrial 12S rRNA. The name stands for mitochondrial open reading frame of the 12S rRNA type-c."}, {"label": "Purpose", "value": "In animal and cell studies it improves insulin sensitivity, helps muscle use glucose, and acts a bit like an exercise signal. It is being researched for metabolism and physical decline with age. It is not approved to treat obesity, diabetes, or anything else in people."}, {"label": "Makeup", "value": "16 amino acids. Published human sequence: MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)."}, {"label": "How it works", "value": "Its best-described path is in skeletal muscle: it interferes with the folate cycle and de novo purine making, which raises a natural AMPK activator (AICAR) and turns on AMPK. AMPK helps the muscle take up glucose and burn fat. A 2021 Nature Communications paper also described MOTS-c as an exercise-induced mitochondrial signal that supports muscle homeostasis in aging animals."}, {"label": "Regulatory status", "value": "Not FDA-approved. FDA previously listed it in compounding Category 2: no human exposure data, plus concern about immunogenicity and peptide impurities. That nomination was later withdrawn (FDA page current as of April 22, 2026); withdrawal is not approval. In a July 23–24, 2026 Pharmacy Compounding Advisory Committee briefing, FDA staff proposed not adding MOTS-c (free base or acetate) to the 503A bulks list, citing poor characterization and the lack of human safety and effectiveness data. An advisory-committee discussion is not a final FDA decision, and MOTS-c is still not an approved drug."}, {"label": "Timing on your schedule", "value": "Friday morning (clinic note: before gym or work), Monday morning, and Wednesday morning. Friday and Monday are lift-and-patrol days, with the gym around noon; Wednesday is an off day. Because some of the research is about muscle metabolism and exercise, it is fair to ask whether the third day should stay on Wednesday or sit closer to training. Do not change the day on your own."}, {"label": "Common side effects", "value": "There is no approved label and, as FDA has said, no identified human exposure data, so side effects in people are not well described. Unknown immune reactions and product quality are the main regulatory concerns. Report anything unusual to your clinic."}], "ask": "Ask whether Friday’s “before gym or work” timing should also apply on Monday, and whether Wednesday (an off day) is the right third morning."}, {"id": "semax", "name": "Semax/Selank", "glance": ["Semax/Selank", "Two 7-AA Russian neuropeptides, listed as one item", "Not FDA-approved in the U.S.", "Before shift Fri–Mon; Tue on waking; none Thu", "Confirm route (often nasal in published use)"], "items": [{"label": "What it is", "value": "Your clinic lists Semax and Selank together as one item. They are two related seven-amino-acid peptides developed in Russia. Semax is an analog of a piece of ACTH; Selank is an analog of tuftsin, a short immune peptide. In Russia they are registered drugs (often as nose drops); they are not FDA-approved in the United States."}, {"label": "Purpose", "value": "Semax has been used in Russia as a nootropic and in stroke recovery research. Selank has been used there for anxiety and tension. Human studies are mostly small Russian trials, often without the kind of blinding and placebo control expected in a modern FDA review. There is little evidence they improve cognition in healthy people."}, {"label": "Makeup", "value": "Semax is Met-Glu-His-Phe-Pro-Gly-Pro (MEHFPGP), seven amino acids: the ACTH(4–7) core plus a Pro-Gly-Pro tail that helps it last longer. Selank is Thr-Lys-Pro-Arg-Pro-Gly-Pro (TKPRPGP), seven amino acids: tuftsin (Thr-Lys-Pro-Arg) plus the same Pro-Gly-Pro tail."}, {"label": "How it works", "value": "Semax, in animal work, can raise BDNF (a brain growth factor) in the hippocampus and cortex and does not act like a steroid hormone the way full ACTH does. Selank, in animal work, appears to ease anxiety by modulating the GABA system (the same calming system benzodiazepines use, though not at the same binding site) and by affecting enkephalin breakdown. Those mechanisms are not as firmly established in people."}, {"label": "Regulatory status", "value": "Not FDA-approved. FDA previously listed Semax (heptapeptide) and Selank acetate (TP-7) in compounding Category 2 over immunogenicity, aggregation, peptide impurities, and limited or missing human safety information. Those nominations were later withdrawn; the same concerns remain on FDA’s withdrawn list (page current as of April 22, 2026). Withdrawal is not approval to compound."}, {"label": "Timing on your schedule", "value": "Before shift, around 2 PM, on Friday, Saturday, Sunday, and Monday — which lines up with a 3 PM start. On Tuesday (an off day) it moves to waking. Thursday has none. Published clinical use is usually in the nose; your clinic sheet does not state the route, so confirm the form with them. Afternoon timing on work days is a reasonable fit if the aim is alertness and calm on patrol; morning on a day off is a different pattern."}, {"label": "Common side effects", "value": "Human safety data are limited. Intranasal use may irritate the nose. Because FDA flagged immunogenicity and impurities, unusual allergic or systemic symptoms should be reported to your clinic. Do not mix this with a new anxiety or stimulant medicine without asking them."}], "ask": "Ask whether Thursday should have a dose, and whether off-day timing should stay at waking or match the afternoon work-day slot. Also confirm whether this is a nasal or injectable form."}, {"id": "tirz", "name": "Tirzepatide", "glance": ["Tirzepatide", "39-AA dual GIP/GLP-1 agonist", "FDA-approved (Mounjaro, Zepbound); routine compounding after the shortage ended is restricted", "Mon night, Thu night", "Approved label is once weekly, any time, with or without food"], "items": [{"label": "What it is", "value": "A long-acting lab-made peptide that turns on two gut-hormone receptors at once: GIP and GLP-1. The FDA-approved brands are Mounjaro (type 2 diabetes) and Zepbound (chronic weight management)."}, {"label": "Purpose", "value": "On the approved labels it improves blood sugar in type 2 diabetes and helps with long-term weight management in people who meet the labeled criteria. It slows stomach emptying, reduces appetite, and improves insulin signaling."}, {"label": "Makeup", "value": "A 39-amino-acid peptide with two aminoisobutyric acid (Aib) substitutions and a C20 fatty-diacid chain attached, which lets it bind albumin and last about a week. The official labels describe that structure; the exact residue-by-residue chain is in the chemistry reviews for the approved products."}, {"label": "How it works", "value": "By activating both GIP and GLP-1 receptors it increases insulin when glucose is high, lowers glucagon, slows how fast food leaves the stomach, and reduces appetite. That is why nausea and a smaller appetite are common when it is started or increased."}, {"label": "Regulatory status", "value": "FDA-approved. After FDA declared the tirzepatide injection shortage resolved in late 2024, routine compounding of an essentially identical product was no longer under shortage discretion (enforcement discretion ended in early 2025 for 503A and 503B compounders). Your clinic should be using a lawful prescribed product; that is worth confirming with them, not changing on your own."}, {"label": "Timing on your schedule", "value": "Monday night and Thursday night. The approved labels are once weekly, any time of day, with or without food, on the same day each week. Your sheet lists two nights. Your clinic app already notes that tirzepatide (along with testosterone and NAD+) was carried over from a previous stack and should be confirmed. Monday night also falls at the end of a patrol shift."}, {"label": "Common side effects", "value": "Nausea, diarrhea, vomiting, constipation, stomach pain, and lower appetite are common. There is a boxed warning about thyroid C-cell tumors in rodents; it is contraindicated if you or a family member has had medullary thyroid cancer, or if you have MEN2. Other label warnings include pancreatitis, gallbladder problems, kidney issues from dehydration, delayed stomach emptying (which can affect other oral medicines), and, in people with diabetes, possible worsening of diabetic retinopathy. Tell your clinic about severe abdominal pain, persistent vomiting, or a neck mass."}], "ask": "Ask your clinic to confirm the twice-weekly nights against the approved once-weekly labeling, and whether the Monday shot should wait until you are home from patrol. This is a confirmation question, not a suggestion to change the amount."}, {"id": "testcyp", "name": "Testosterone Cyp", "glance": ["Testosterone Cyp", "Steroid ester, not a peptide", "FDA-approved IM for male hypogonadism", "Sat and Wed mornings, IM", "Confirm with clinic (carried over)"], "items": [{"label": "What it is", "value": "Not a peptide. It is testosterone attached to a cypionate ester, which slows release after an intramuscular shot. FDA-approved examples include Depo-Testosterone and other testosterone cypionate injections."}, {"label": "Purpose", "value": "The approved use is testosterone replacement in men with confirmed hypogonadism (the testes or the pituitary-hypothalamic signal is not making enough). It is not approved as an anti-aging or performance drug. Your clinic directs this part of the plan."}, {"label": "Makeup", "value": "The hormone testosterone (a steroid, not an amino-acid chain) linked to cyclopentylpropionate (the cypionate ester) so it dissolves in oil and releases over several days after an intramuscular injection."}, {"label": "How it works", "value": "After the ester is cleaved, testosterone binds androgen receptors in muscle, bone, skin, and other tissues, supporting male sexual function, red-cell production, muscle, and bone. Exogenous testosterone also suppresses the body’s own signal to the testes, which can reduce fertility while you are on it."}, {"label": "Regulatory status", "value": "FDA-approved as an intramuscular injection for male hypogonadism. It is a controlled substance. The official label describes deep intramuscular injection (typically the gluteal muscle) on a less frequent interval than twice a week; splitting the week (your Wednesday and Saturday mornings) is a common clinic practice to keep levels steadier, but it is still your clinic’s plan."}, {"label": "Timing on your schedule", "value": "Wednesday morning (an off day) and Saturday morning (a patrol day, with the gym later around noon). Morning intramuscular shots before the day starts usually fit both days; Saturday is the one that has to sit comfortably with training and a 3 PM shift."}, {"label": "Common side effects", "value": "Injection-site pain, acne or oily skin, swelling, a rise in red-cell count (hematocrit), higher blood pressure, worsening sleep apnea, breast tenderness, lower sperm production, and mood or libido changes. The label also warns about blood clots and prostate monitoring. Clinics typically watch hematocrit, PSA, blood pressure, and blood lipids. Your clinic app already says to confirm this item with them because it was carried over from a previous stack."}], "ask": "Confirm with your clinic that Wednesday and Saturday mornings still fit, and that Saturday’s intramuscular shot sits comfortably with a noon gym session and a 3 PM shift."}, {"id": "gluta", "name": "Glutathione", "glance": ["Glutathione", "3-AA antioxidant peptide", "Not approved as a wellness injection; 503A Category 1 (under evaluation)", "Sat, Tue, Thu nights", "Sat night is a patrol night"], "items": [{"label": "What it is", "value": "The body’s main small antioxidant peptide, used by clinics as a compounded injection. It is not an FDA-approved injectable drug for wellness or detox."}, {"label": "Purpose", "value": "In the body it helps recycle oxidative stress and support liver detoxification pathways. Clinics offer injections for energy, recovery, or “detox.” Those wellness uses are not FDA-approved indications."}, {"label": "Makeup", "value": "A tripeptide: gamma-glutamyl-cysteinyl-glycine (γ-Glu-Cys-Gly). The unusual gamma bond between glutamate and cysteine is what makes it glutathione rather than an ordinary three-amino-acid chain."}, {"label": "How it works", "value": "The cysteine thiol is the working part: it can neutralize reactive oxygen species and is rebuilt by glutathione reductase. Oral glutathione is poorly absorbed, which is why some clinics use an injection. That does not, by itself, prove a health benefit in someone who is not deficient."}, {"label": "Regulatory status", "value": "Not FDA-approved as a sterile injection for these uses. Glutathione is on FDA’s 503A Category 1 list (under evaluation for compounding, not an approval). FDA has separately warned compounders not to use dietary-supplement-grade glutathione in sterile injectables, because of endotoxin and other contaminants, and has reported fevers, chills, shock-like symptoms, and hospitalizations. There have also been recalls of compounded glutathione for high endotoxin. Product quality matters here."}, {"label": "Timing on your schedule", "value": "Saturday night (a patrol night, paired with tesamorelin), Tuesday night (an off night, no tesamorelin), and Thursday night (an off night, paired with tirzepatide). Saturday’s shot has the same on-duty problem as other night doses."}, {"label": "Common side effects", "value": "When the product is clean, injections are often well tolerated; some people notice brief flushing or irritation at the site. Contaminated or high-endotoxin lots have caused fever, chills, and more serious reactions — seek care and tell your clinic if that happens. Inhaled glutathione has been linked to breathing trouble in people with asthma; that is a different route than a shot."}], "ask": "Ask your clinic about the order of Saturday night’s two shots (tesamorelin and glutathione), and whether Saturday’s glutathione should wait until you are home from patrol."}, {"id": "nad", "name": "NAD+", "items": [{"label": "What it is", "value": "Not a peptide. NAD+ is nicotinamide adenine dinucleotide, a coenzyme every cell uses in energy metabolism. Clinics offer it as a compounded injection or infusion. It is not an FDA-approved shot for aging or energy."}, {"label": "Purpose", "value": "NAD+ is required for mitochondrial energy production and for enzymes such as sirtuins. Levels tend to fall with age in research settings. Wellness clinics market injections for energy, recovery, and “longevity.” Those uses are not approved indications."}, {"label": "Makeup", "value": "A dinucleotide: nicotinamide (a form of vitamin B3) joined to adenine through two phosphate groups. It is a small molecule, not an amino-acid chain."}, {"label": "How it works", "value": "It shuttles electrons in metabolism (NAD+ / NADH) and is a substrate for DNA-repair and sirtuin enzymes. Giving it as a shot raises blood NAD+ metabolites; how much that changes how you feel, and for how long, is still being studied."}, {"label": "Regulatory status", "value": "Not FDA-approved as an injectable drug for these uses. NAD and NADH are on FDA’s 503A Category 1 list (under evaluation for compounding, not an approval). FDA has also reminded compounders to use ingredients suitable for sterile compounding; contaminated lots of related infusions have caused chills, shaking, vomiting, and fatigue. Your clinic app already says to confirm this item because it was carried over from a previous stack."}, {"label": "Timing on your schedule", "value": "Sunday, Tuesday, and Thursday mornings only. Clinic notes: mornings only, pushed slowly over 30–60 seconds. Sunday morning comes after a Friday–Sunday stretch of 3 PM–1 AM shifts and a ~2 AM bedtime, so “morning” may be later than 9 AM. The slow push is about comfort: pushing too fast is what tends to cause flushing, cramping, or chest tightness."}, {"label": "Common side effects", "value": "There is no approved label. People often report flushing, nausea, abdominal cramping, a feeling of chest pressure, or a faster heart rate when a push or infusion is too quick; symptoms often ease when the push is slowed or stopped. Fever or shaking can be a red flag for a contaminated product — contact your clinic or urgent care."}], "ask": "Ask what counts as “morning” after a night shift, and keep the slow-push rule even if you wake later than 9 AM.", "glance": ["NAD+", "Energy coenzyme, not a peptide", "Not approved as a wellness injection; 503A Category 1 (under evaluation)", "Sun, Tue, Thu mornings", "Mornings only, slow push, 30–60 sec"]}, {"id": "dihexa", "name": "Dihexa", "items": [{"label": "What it is", "value": "A small, lab-made molecule derived from angiotensin IV, developed at Washington State University (also called PNB-0408). Your app logs it separately from the 30-shot weekly grid, because amount and timing still come from you or your clinic."}, {"label": "Purpose", "value": "In animal studies it was investigated for synapse growth and memory. It is sometimes marketed for focus or cognition. There are no adequate human trials, and it is not approved for any use."}, {"label": "Makeup", "value": "Not a long peptide. Chemically it is N-hexanoyl-Tyr-Ile-(6-aminohexanoic) amide: a two-amino-acid core (tyrosine-isoleucine) with a hexanoyl cap on the front and a 6-aminohexanoic amide on the back. That design was meant to make an angiotensin-IV analog more stable and able to enter the brain."}, {"label": "How it works", "value": "Published work (including a 2014 Journal of Pharmacology and Experimental Therapeutics paper) reports that it binds hepatocyte growth factor (HGF) and boosts HGF/c-Met signaling, which in animals was linked to new synapses and better performance on memory tasks. c-Met is also a pathway that can be active in some cancers, which is one reason the lack of human safety data matters."}, {"label": "Regulatory status", "value": "Not FDA-approved. FDA listed dihexa acetate in compounding Category 2 because it had not identified any human exposure data by any route, and therefore could not say whether it would cause harm in people. That nomination was later withdrawn; the same “no human exposure data” language remains on FDA’s withdrawn list (page current as of April 22, 2026). Withdrawal is not approval to compound."}, {"label": "Timing on your schedule", "value": "Not on the stick schedule. An older tracker in the app described it as a once-daily capsule, but your current peptides tab leaves amount and timing blank for you or the clinic to set. Until that is written down, it should not be guessed from this page."}, {"label": "Common side effects", "value": "There is no human side-effect list, because FDA has not identified human exposure data. The theoretical concern worth asking your clinic about is long-term c-Met activation. Do not start, stop, or time this from research papers alone."}], "ask": "Ask your clinic to put Dihexa’s form, days, and time of day in writing so it can sit on the same week grid as the rest. This page will not invent that timing.", "glance": ["Dihexa", "Stabilized angiotensin-IV analog", "Not FDA-approved; FDA cited no human exposure data", "Not on the 30-shot grid", "Amount and timing still come from your clinic"]}], "ask": ["Night vs bedtime on patrol days: the sheet says “at night,” and the app’s default reminder is 10 PM, when you are still on duty until 1 AM. Ask whether tesamorelin (and Saturday glutathione, Monday tirzepatide) should wait until you are home, around your 2 AM bedtime. The official tesamorelin label does not require a time of day; your clinic’s fasting rule is already met by then.", "Tesamorelin is on five nights (Fri, Sat, Sun, Mon, Wed), not Tuesday or Thursday. The approved product is labeled once daily, and the main studies used morning injections. Ask whether the two nights off are intentional, and whether night — rather than morning — is still the right window given a 2 AM bedtime.", "Tirzepatide is listed Monday night and Thursday night. The approved labels are once weekly, any time of day, with or without food. Your clinic sheet already says to confirm tirzepatide, testosterone, and NAD+ because those were carried over from a previous stack. Ask them to confirm the twice-weekly nights, and whether Monday’s shot should be after you get home.", "Semax/Selank fits well at ~2 PM before a 3 PM shift, but Tuesday it moves to waking and Thursday has none. MOTS-c is Friday (before gym or work), Monday morning, and Wednesday morning — an off day. NAD+ is Sunday, Tuesday, and Thursday mornings only; Sunday follows night shifts. Ask whether those off-day and post-shift slots are still the ones they want, and what counts as morning after a late bedtime."], "src": [{"t": "Egrifta WR (tesamorelin) prescribing information", "s": "FDA / Theratechnologies", "d": "2025", "h": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf"}, {"t": "DailyMed: Egrifta WR (tesamorelin)", "s": "NIH DailyMed", "d": "", "h": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75"}, {"t": "Metabolic effects of a growth hormone–releasing factor in patients with HIV", "s": "New England Journal of Medicine", "d": "2007", "h": "https://www.nejm.org/doi/full/10.1056/NEJMoa072375"}, {"t": "Zepbound (tirzepatide) prescribing information", "s": "Eli Lilly / FDA", "d": "", "h": "https://pi.lilly.com/us/zepbound-uspi.pdf"}, {"t": "FDA clarifies policies for compounders as national GLP-1 supply begins to stabilize", "s": "FDA", "d": "2024–2025", "h": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"}, {"t": "Depo-Testosterone (testosterone cypionate) prescribing information", "s": "FDA / Pfizer", "d": "2025", "h": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/085635s028lbl.pdf"}, {"t": "Certain bulk drug substances for use in compounding that may present significant safety risks", "s": "FDA", "d": "Current as of Apr 22, 2026", "h": "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"}, {"t": "Bulk drug substances nominated for compounding under section 503A", "s": "FDA", "d": "", "h": "https://www.fda.gov/media/94155/download"}, {"t": "FDA briefing document: MOTS-c for the 503A bulks list", "s": "FDA Pharmacy Compounding Advisory Committee", "d": "July 23–24, 2026", "h": "https://www.fda.gov/media/193347/download"}, {"t": "FDA reminds compounders not to use dietary-supplement-grade glutathione for injectables", "s": "FDA", "d": "", "h": "https://www.fda.gov/drugs/human-drug-compounding/fda-reminds-compounders-not-use-dietary-supplement-grade-glutathione-injectables"}, {"t": "The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis", "s": "Cell Metabolism (PMC)", "d": "2015", "h": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4350682/"}, {"t": "MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline", "s": "Nature Communications (PMC)", "d": "2021", "h": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/"}, {"t": "Procognitive and synaptogenic effects of angiotensin IV–derived peptides depend on HGF/c-Met", "s": "Journal of Pharmacology and Experimental Therapeutics (PMC)", "d": "2014", "h": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4201273/"}, {"t": "A new gastric juice peptide, BPC", "s": "PubMed", "d": "1993", "h": "https://pubmed.ncbi.nlm.nih.gov/8298609/"}, {"t": "Semax: Cognitive Vitality for Researchers", "s": "Alzheimer’s Drug Discovery Foundation", "d": "", "h": "https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf"}]};
+var GUIDE={"peps":[{"id":"tesa","name":"Tesamorelin","glance":["Tesamorelin","44-AA GHRH analog","FDA-approved (Egrifta) for HIV lipodystrophy, not general weight loss","Days are on your private checklist","Clinic: fasted 2+ hours before, 30 min after"],"items":[{"label":"What it is","value":"A lab-made copy of the body’s growth-hormone-releasing hormone (GHRH), with a small chemical cap on the front end so it lasts a little longer in the blood. Sold as the FDA-approved drug Egrifta (including Egrifta WR and Egrifta SV)."},{"label":"Purpose","value":"The approved use is to reduce excess abdominal fat in adults with HIV-associated lipodystrophy. It is not approved as a general weight-loss drug. Your clinic is using it on its own plan; that use is directed by them, not by the approved label."},{"label":"Makeup","value":"44 amino acids, the same chain as human GHRH, plus a trans-3-hexenoyl group attached to the first amino acid (tyrosine), and an amide at the last amino acid (leucine). Sequence of the 44-amino-acid chain: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2."},{"label":"How it works","value":"It docks on GHRH receptors in the pituitary and triggers pulses of your own growth hormone. Growth hormone then helps break down fat and supports tissue repair, in part by raising IGF-1. Because it uses your own pulses rather than injected growth hormone, the effect still depends on a working pituitary."},{"label":"Regulatory status","value":"FDA-approved (2010) as tesamorelin for injection, brand Egrifta, only for the HIV lipodystrophy use above. It is classified as a biologic, so compounding pharmacies generally may not make a copy of it. The official label does not set a time of day or a fasting rule."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"The label’s most common reactions are joint pain, redness or itch at the injection site, pain in an arm or leg, swelling in the hands or feet, and muscle pain. It can also raise blood sugar and IGF-1, and can cause fluid retention or carpal-tunnel symptoms. It is contraindicated if the pituitary-hypothalamic axis is disrupted, if there is active cancer, if you are allergic to tesamorelin or its ingredients, or in pregnancy. The label asks for IGF-1 and glucose monitoring. Rotate abdominal injection sites; do not inject into scars, bruises, or the navel."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"glow","name":"GLOW + KPV","glance":["GLOW + KPV","Usual clinic blend: BPC-157, TB-500, GHK-Cu, plus KPV; confirm contents","Research only; not FDA-approved. Former compounding Category 2 concerns still posted","Days are on your private checklist","4 weeks on, 2–4 weeks off; KPV continues"],"items":[{"label":"What it is","value":"Your clinic lists GLOW + KPV as one syringe, every morning. GLOW is a common clinic name for a blend of three research peptides: BPC-157, TB-500, and GHK-Cu. Adding KPV matches the four-part blend some clinics call KLOW. Confirm the exact ingredients with your clinic; the notes below assume that usual four-part mix."},{"label":"Purpose","value":"Clinics use this kind of blend for tissue repair, skin and connective-tissue support, and calming inflammation. Those uses come from animal and lab research, not from large, well-controlled human trials, and none of these peptides is FDA-approved as a drug for those purposes."},{"label":"Makeup","value":"BPC-157 is a 15-amino-acid fragment of a gastric protein, sequence GEPPPGKPADDAGLV (Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val). TB-500 is the name usually given to a 7-amino-acid piece of thymosin β4, sequence Ac-LKKTETQ (the actin-binding fragment); full thymosin β4 is 43 amino acids. GHK-Cu is the tripeptide Gly-His-Lys bound to copper. KPV is the tripeptide Lys-Pro-Val, the last three amino acids of alpha-MSH."},{"label":"How it works","value":"In preclinical work, BPC-157 has been studied for gut lining and tendon or ligament healing. TB-500 / thymosin β4 is involved in cell movement and actin binding, which is part of wound repair. GHK-Cu is a naturally occurring copper-binding peptide studied for skin remodeling. KPV is an anti-inflammatory fragment of alpha-MSH that acts on melanocortin pathways in lab and animal studies. Human evidence for injectable use is still thin."},{"label":"Regulatory status","value":"None of these is an FDA-approved drug for injection. FDA previously placed BPC-157, injectable GHK-Cu, TB-500 (the LKKTETQ fragment), and KPV in compounding Category 2, citing immunogenicity, peptide impurities, and little or no human safety data — and, for KPV and TB-500, no identified human exposure data at all. Those nominations were later withdrawn; FDA’s safety-risk page, current as of April 22, 2026, still lists the same concerns on the withdrawn table. Withdrawal is not an approval to compound and is not a finding that the peptides are safe. Non-injectable GHK-Cu was put back under Category 1 evaluation in May 2026; that does not cover the injectable form in a blend."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"There is no approved label, so there is no official side-effect list. Reported issues are mostly local (redness, itch, or irritation at the injection site). FDA’s concern is the unknown: immune reactions to peptide impurities or aggregates, and the lack of solid human safety data. Confirm the exact contents, and any signs that should make you hold a dose, with your clinic."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"motsc","name":"MOTS-c","glance":["MOTS-c","16-AA mitochondrial peptide","Not FDA-approved; no solid human exposure data","Days are on your private checklist","Fri note: before gym or work"],"items":[{"label":"What it is","value":"A 16-amino-acid peptide that the body can make from a short reading frame in mitochondrial 12S rRNA. The name stands for mitochondrial open reading frame of the 12S rRNA type-c."},{"label":"Purpose","value":"In animal and cell studies it improves insulin sensitivity, helps muscle use glucose, and acts a bit like an exercise signal. It is being researched for metabolism and physical decline with age. It is not approved to treat obesity, diabetes, or anything else in people."},{"label":"Makeup","value":"16 amino acids. Published human sequence: MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)."},{"label":"How it works","value":"Its best-described path is in skeletal muscle: it interferes with the folate cycle and de novo purine making, which raises a natural AMPK activator (AICAR) and turns on AMPK. AMPK helps the muscle take up glucose and burn fat. A 2021 Nature Communications paper also described MOTS-c as an exercise-induced mitochondrial signal that supports muscle homeostasis in aging animals."},{"label":"Regulatory status","value":"Not FDA-approved. FDA previously listed it in compounding Category 2: no human exposure data, plus concern about immunogenicity and peptide impurities. That nomination was later withdrawn (FDA page current as of April 22, 2026); withdrawal is not approval. In a July 23–24, 2026 Pharmacy Compounding Advisory Committee briefing, FDA staff proposed not adding MOTS-c (free base or acetate) to the 503A bulks list, citing poor characterization and the lack of human safety and effectiveness data. An advisory-committee discussion is not a final FDA decision, and MOTS-c is still not an approved drug."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"There is no approved label and, as FDA has said, no identified human exposure data, so side effects in people are not well described. Unknown immune reactions and product quality are the main regulatory concerns. Report anything unusual to your clinic."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"semax","name":"Semax/Selank","glance":["Semax/Selank","Two 7-AA Russian neuropeptides, listed as one item","Not FDA-approved in the U.S.","Days are on your private checklist","Confirm route (often nasal in published use)"],"items":[{"label":"What it is","value":"Your clinic lists Semax and Selank together as one item. They are two related seven-amino-acid peptides developed in Russia. Semax is an analog of a piece of ACTH; Selank is an analog of tuftsin, a short immune peptide. In Russia they are registered drugs (often as nose drops); they are not FDA-approved in the United States."},{"label":"Purpose","value":"Semax has been used in Russia as a nootropic and in stroke recovery research. Selank has been used there for anxiety and tension. Human studies are mostly small Russian trials, often without the kind of blinding and placebo control expected in a modern FDA review. There is little evidence they improve cognition in healthy people."},{"label":"Makeup","value":"Semax is Met-Glu-His-Phe-Pro-Gly-Pro (MEHFPGP), seven amino acids: the ACTH(4–7) core plus a Pro-Gly-Pro tail that helps it last longer. Selank is Thr-Lys-Pro-Arg-Pro-Gly-Pro (TKPRPGP), seven amino acids: tuftsin (Thr-Lys-Pro-Arg) plus the same Pro-Gly-Pro tail."},{"label":"How it works","value":"Semax, in animal work, can raise BDNF (a brain growth factor) in the hippocampus and cortex and does not act like a steroid hormone the way full ACTH does. Selank, in animal work, appears to ease anxiety by modulating the GABA system (the same calming system benzodiazepines use, though not at the same binding site) and by affecting enkephalin breakdown. Those mechanisms are not as firmly established in people."},{"label":"Regulatory status","value":"Not FDA-approved. FDA previously listed Semax (heptapeptide) and Selank acetate (TP-7) in compounding Category 2 over immunogenicity, aggregation, peptide impurities, and limited or missing human safety information. Those nominations were later withdrawn; the same concerns remain on FDA’s withdrawn list (page current as of April 22, 2026). Withdrawal is not approval to compound."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"Human safety data are limited. Intranasal use may irritate the nose. Because FDA flagged immunogenicity and impurities, unusual allergic or systemic symptoms should be reported to your clinic. Do not mix this with a new anxiety or stimulant medicine without asking them."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"tirz","name":"Tirzepatide","glance":["Tirzepatide","39-AA dual GIP/GLP-1 agonist","FDA-approved (Mounjaro, Zepbound); routine compounding after the shortage ended is restricted","Days are on your private checklist","Approved label is once weekly, any time, with or without food"],"items":[{"label":"What it is","value":"A long-acting lab-made peptide that turns on two gut-hormone receptors at once: GIP and GLP-1. The FDA-approved brands are Mounjaro (type 2 diabetes) and Zepbound (chronic weight management)."},{"label":"Purpose","value":"On the approved labels it improves blood sugar in type 2 diabetes and helps with long-term weight management in people who meet the labeled criteria. It slows stomach emptying, reduces appetite, and improves insulin signaling."},{"label":"Makeup","value":"A 39-amino-acid peptide with two aminoisobutyric acid (Aib) substitutions and a C20 fatty-diacid chain attached, which lets it bind albumin and last about a week. The official labels describe that structure; the exact residue-by-residue chain is in the chemistry reviews for the approved products."},{"label":"How it works","value":"By activating both GIP and GLP-1 receptors it increases insulin when glucose is high, lowers glucagon, slows how fast food leaves the stomach, and reduces appetite. That is why nausea and a smaller appetite are common when it is started or increased."},{"label":"Regulatory status","value":"FDA-approved. After FDA declared the tirzepatide injection shortage resolved in late 2024, routine compounding of an essentially identical product was no longer under shortage discretion (enforcement discretion ended in early 2025 for 503A and 503B compounders). Your clinic should be using a lawful prescribed product; that is worth confirming with them, not changing on your own."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"Nausea, diarrhea, vomiting, constipation, stomach pain, and lower appetite are common. There is a boxed warning about thyroid C-cell tumors in rodents; it is contraindicated if you or a family member has had medullary thyroid cancer, or if you have MEN2. Other label warnings include pancreatitis, gallbladder problems, kidney issues from dehydration, delayed stomach emptying (which can affect other oral medicines), and, in people with diabetes, possible worsening of diabetic retinopathy. Tell your clinic about severe abdominal pain, persistent vomiting, or a neck mass."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"testcyp","name":"Testosterone Cyp","glance":["Testosterone Cyp","Steroid ester, not a peptide","FDA-approved IM for male hypogonadism","Days are on your private checklist","Confirm with clinic (carried over)"],"items":[{"label":"What it is","value":"Not a peptide. It is testosterone attached to a cypionate ester, which slows release after an intramuscular shot. FDA-approved examples include Depo-Testosterone and other testosterone cypionate injections."},{"label":"Purpose","value":"The approved use is testosterone replacement in men with confirmed hypogonadism (the testes or the pituitary-hypothalamic signal is not making enough). It is not approved as an anti-aging or performance drug. Your clinic directs this part of the plan."},{"label":"Makeup","value":"The hormone testosterone (a steroid, not an amino-acid chain) linked to cyclopentylpropionate (the cypionate ester) so it dissolves in oil and releases over several days after an intramuscular injection."},{"label":"How it works","value":"After the ester is cleaved, testosterone binds androgen receptors in muscle, bone, skin, and other tissues, supporting male sexual function, red-cell production, muscle, and bone. Exogenous testosterone also suppresses the body’s own signal to the testes, which can reduce fertility while you are on it."},{"label":"Regulatory status","value":"FDA-approved as an intramuscular injection for male hypogonadism. It is a controlled substance. The official label describes deep intramuscular injection (typically the gluteal muscle) on a less frequent interval than twice a week; splitting the week (your Wednesday and Saturday mornings) is a common clinic practice to keep levels steadier, but it is still your clinic’s plan."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"Injection-site pain, acne or oily skin, swelling, a rise in red-cell count (hematocrit), higher blood pressure, worsening sleep apnea, breast tenderness, lower sperm production, and mood or libido changes. The label also warns about blood clots and prostate monitoring. Clinics typically watch hematocrit, PSA, blood pressure, and blood lipids. Your clinic app already says to confirm this item with them because it was carried over from a previous stack."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"gluta","name":"Glutathione","glance":["Glutathione","3-AA antioxidant peptide","Not approved as a wellness injection; 503A Category 1 (under evaluation)","Days are on your private checklist","Sat night is a patrol night"],"items":[{"label":"What it is","value":"The body’s main small antioxidant peptide, used by clinics as a compounded injection. It is not an FDA-approved injectable drug for wellness or detox."},{"label":"Purpose","value":"In the body it helps recycle oxidative stress and support liver detoxification pathways. Clinics offer injections for energy, recovery, or “detox.” Those wellness uses are not FDA-approved indications."},{"label":"Makeup","value":"A tripeptide: gamma-glutamyl-cysteinyl-glycine (γ-Glu-Cys-Gly). The unusual gamma bond between glutamate and cysteine is what makes it glutathione rather than an ordinary three-amino-acid chain."},{"label":"How it works","value":"The cysteine thiol is the working part: it can neutralize reactive oxygen species and is rebuilt by glutathione reductase. Oral glutathione is poorly absorbed, which is why some clinics use an injection. That does not, by itself, prove a health benefit in someone who is not deficient."},{"label":"Regulatory status","value":"Not FDA-approved as a sterile injection for these uses. Glutathione is on FDA’s 503A Category 1 list (under evaluation for compounding, not an approval). FDA has separately warned compounders not to use dietary-supplement-grade glutathione in sterile injectables, because of endotoxin and other contaminants, and has reported fevers, chills, shock-like symptoms, and hospitalizations. There have also been recalls of compounded glutathione for high endotoxin. Product quality matters here."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"When the product is clean, injections are often well tolerated; some people notice brief flushing or irritation at the site. Contaminated or high-endotoxin lots have caused fever, chills, and more serious reactions — seek care and tell your clinic if that happens. Inhaled glutathione has been linked to breathing trouble in people with asthma; that is a different route than a shot."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose."},{"id":"nad","name":"NAD+","items":[{"label":"What it is","value":"Not a peptide. NAD+ is nicotinamide adenine dinucleotide, a coenzyme every cell uses in energy metabolism. Clinics offer it as a compounded injection or infusion. It is not an FDA-approved shot for aging or energy."},{"label":"Purpose","value":"NAD+ is required for mitochondrial energy production and for enzymes such as sirtuins. Levels tend to fall with age in research settings. Wellness clinics market injections for energy, recovery, and “longevity.” Those uses are not approved indications."},{"label":"Makeup","value":"A dinucleotide: nicotinamide (a form of vitamin B3) joined to adenine through two phosphate groups. It is a small molecule, not an amino-acid chain."},{"label":"How it works","value":"It shuttles electrons in metabolism (NAD+ / NADH) and is a substrate for DNA-repair and sirtuin enzymes. Giving it as a shot raises blood NAD+ metabolites; how much that changes how you feel, and for how long, is still being studied."},{"label":"Regulatory status","value":"Not FDA-approved as an injectable drug for these uses. NAD and NADH are on FDA’s 503A Category 1 list (under evaluation for compounding, not an approval). FDA has also reminded compounders to use ingredients suitable for sterile compounding; contaminated lots of related infusions have caused chills, shaking, vomiting, and fatigue. Your clinic app already says to confirm this item because it was carried over from a previous stack."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"There is no approved label. People often report flushing, nausea, abdominal cramping, a feeling of chest pressure, or a faster heart rate when a push or infusion is too quick; symptoms often ease when the push is slowed or stopped. Fever or shaking can be a red flag for a contaminated product — contact your clinic or urgent care."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose.","glance":["NAD+","Energy coenzyme, not a peptide","Not approved as a wellness injection; 503A Category 1 (under evaluation)","Days are on your private checklist","Mornings only, slow push, 30–60 sec"]},{"id":"dihexa","name":"Dihexa","items":[{"label":"What it is","value":"A small, lab-made molecule derived from angiotensin IV, developed at Washington State University (also called PNB-0408). Your app logs it separately from the 30-shot weekly grid, because amount and timing still come from you or your clinic."},{"label":"Purpose","value":"In animal studies it was investigated for synapse growth and memory. It is sometimes marketed for focus or cognition. There are no adequate human trials, and it is not approved for any use."},{"label":"Makeup","value":"Not a long peptide. Chemically it is N-hexanoyl-Tyr-Ile-(6-aminohexanoic) amide: a two-amino-acid core (tyrosine-isoleucine) with a hexanoyl cap on the front and a 6-aminohexanoic amide on the back. That design was meant to make an angiotensin-IV analog more stable and able to enter the brain."},{"label":"How it works","value":"Published work (including a 2014 Journal of Pharmacology and Experimental Therapeutics paper) reports that it binds hepatocyte growth factor (HGF) and boosts HGF/c-Met signaling, which in animals was linked to new synapses and better performance on memory tasks. c-Met is also a pathway that can be active in some cancers, which is one reason the lack of human safety data matters."},{"label":"Regulatory status","value":"Not FDA-approved. FDA listed dihexa acetate in compounding Category 2 because it had not identified any human exposure data by any route, and therefore could not say whether it would cause harm in people. That nomination was later withdrawn; the same “no human exposure data” language remains on FDA’s withdrawn list (page current as of April 22, 2026). Withdrawal is not approval to compound."},{"label":"Timing on your schedule","value":"No personal schedule is stored in the app. Put days and times on the private checklist. Unconfirmed times stay blank."},{"label":"Common side effects","value":"There is no human side-effect list, because FDA has not identified human exposure data. The theoretical concern worth asking your clinic about is long-term c-Met activation. Do not start, stop, or time this from research papers alone."}],"ask":"Ask your clinic to write the days and time down, then enter them on your private checklist. This page will not guess a time or convert a dose.","glance":["Dihexa","Stabilized angiotensin-IV analog","Not FDA-approved; FDA cited no human exposure data","Not on the checklist until you add it","Amount and timing still come from your clinic"]}],"ask":["Put days and times on the private checklist. This guide does not keep a personal schedule, and it does not convert an unconfirmed dose."],"src":[{"t":"Egrifta WR (tesamorelin) prescribing information","s":"FDA / Theratechnologies","d":"2025","h":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf"},{"t":"DailyMed: Egrifta WR (tesamorelin)","s":"NIH DailyMed","d":"","h":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75"},{"t":"Metabolic effects of a growth hormone–releasing factor in patients with HIV","s":"New England Journal of Medicine","d":"2007","h":"https://www.nejm.org/doi/full/10.1056/NEJMoa072375"},{"t":"Zepbound (tirzepatide) prescribing information","s":"Eli Lilly / FDA","d":"","h":"https://pi.lilly.com/us/zepbound-uspi.pdf"},{"t":"FDA clarifies policies for compounders as national GLP-1 supply begins to stabilize","s":"FDA","d":"2024–2025","h":"https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize"},{"t":"Depo-Testosterone (testosterone cypionate) prescribing information","s":"FDA / Pfizer","d":"2025","h":"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/085635s028lbl.pdf"},{"t":"Certain bulk drug substances for use in compounding that may present significant safety risks","s":"FDA","d":"Current as of Apr 22, 2026","h":"https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks"},{"t":"Bulk drug substances nominated for compounding under section 503A","s":"FDA","d":"","h":"https://www.fda.gov/media/94155/download"},{"t":"FDA briefing document: MOTS-c for the 503A bulks list","s":"FDA Pharmacy Compounding Advisory Committee","d":"July 23–24, 2026","h":"https://www.fda.gov/media/193347/download"},{"t":"FDA reminds compounders not to use dietary-supplement-grade glutathione for injectables","s":"FDA","d":"","h":"https://www.fda.gov/drugs/human-drug-compounding/fda-reminds-compounders-not-use-dietary-supplement-grade-glutathione-injectables"},{"t":"The mitochondrial-derived peptide MOTS-c promotes metabolic homeostasis","s":"Cell Metabolism (PMC)","d":"2015","h":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4350682/"},{"t":"MOTS-c is an exercise-induced mitochondrial-encoded regulator of age-dependent physical decline","s":"Nature Communications (PMC)","d":"2021","h":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/"},{"t":"Procognitive and synaptogenic effects of angiotensin IV–derived peptides depend on HGF/c-Met","s":"Journal of Pharmacology and Experimental Therapeutics (PMC)","d":"2014","h":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4201273/"},{"t":"A new gastric juice peptide, BPC","s":"PubMed","d":"1993","h":"https://pubmed.ncbi.nlm.nih.gov/8298609/"},{"t":"Semax: Cognitive Vitality for Researchers","s":"Alzheimer’s Drug Discovery Foundation","d":"","h":"https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Semax-Cognitive-Vitality-For-Researchers.pdf"}]};
 var GUIDE_DISCLAIMER="Educational reference only, not medical advice. No doses are listed. Confirm anything about your own use with your clinic or prescriber.";
 function renderGuideView(){
   var wrap=el('<div class="content guide"></div>');
   wrap.appendChild(el('<div class="pep-foot g-disc">📘 '+esc(GUIDE_DISCLAIMER)+'</div>'));
-  wrap.appendChild(el('<div class="fuel-card"><div class="k">On hold</div><div class="pep-note">'+esc(PEP_HOLD.join(" · "))+'</div><div class="rec-note">Add only after 4 or more weeks steady on Wolverine, Tesamorelin, and Retatrutide. Tirzepatide and GLOW + KPV are not on the active checklist.</div></div>'));
+  wrap.appendChild(el('<div class="fuel-card"><div class="k">On hold</div><div class="pep-note">'+(PEP_HOLD.length?esc(PEP_HOLD.join(" · ")):"Nothing is listed here until you add it on the private checklist.")+'</div><div class="rec-note">The checklist on this device is the schedule. This guide does not fill one in.</div></div>'));
   var top=el('<div class="g-top"><input class="g-search" type="search" placeholder="Search peptides (e.g. sleep, gut, FDA)"><button class="v4-btn ghost g-anat">🧍 Body map</button></div>');
   top.querySelector(".g-anat").addEventListener("click",function(){ state.anatMode="pep"; goView("anatomy"); });
   wrap.appendChild(top);
@@ -5882,13 +6344,13 @@ var MAP_PEPS=[
   {id:"tesa",logId:"tesa",name:"Tesamorelin",organs:["gh","fat"],evidence:3,evidenceLabel:"Strong human evidence for an approved medical use",
     does:"It asks the pituitary to release your own growth hormone in pulses. That signal is studied for abdominal fat and overnight repair. It is an approved medicine for a specific condition, not a general fat-loss product. Your clinic directs this use.",
     where:"Pituitary and the growth-hormone axis, with effects on belly fat.",
-    train:"Recovery and body composition, not the lift itself. Five nights in the fasted window: Friday, Saturday, Sunday, Monday, and Wednesday. Off Tuesday and Thursday. On shift nights the pin waits until you are home.",
-    days:[5,6,0,1,3],slot:"night"},
+    train:"Days stay on your private checklist. This card does not set them.",
+    days:[],slot:"night"},
   {id:"wolverine",logId:"wolverine",name:"Wolverine",organs:["joints","skin","gut"],evidence:1,evidenceLabel:"Mostly lab or animal research",
-    does:"BPC plus TB in one syringe, aimed at joints, forearm, and soft-tissue repair. Human evidence is still thin. This is the morning piece of the active stack.",
+    does:"BPC plus TB in one syringe, aimed at joints, forearm, and soft-tissue repair. Human evidence is still thin.",
     where:"Tendons, joints, and the gut lining.",
-    train:"Every morning, fasted or with food, including patrol days.",
-    days:[0,1,2,3,4,5,6],slot:"wake"},
+    train:"Days stay on your private checklist. This card does not set them.",
+    days:[],slot:"wake"},
   {id:"motsc",logId:"motsc",name:"MOTS-c",organs:["fat","muscle"],evidence:1,evidenceLabel:"Mostly lab or animal research",
     does:"A mitochondrial peptide studied as an exercise-like signal for muscle fuel and insulin sensitivity. Human evidence is still thin. It is not an approved treatment.",
     where:"Skeletal muscle and metabolic tissues.",
@@ -5902,13 +6364,13 @@ var MAP_PEPS=[
   {id:"reta",logId:"reta",name:"Retatrutide",organs:["gut","fat"],evidence:2,evidenceLabel:"Some human research, not an approved use here",
     does:"A triple gut-hormone signal studied for appetite and body weight. It is not an approved medicine. It replaces tirzepatide on this stack and is never overlapped with it.",
     where:"Gut, appetite, and abdominal fat.",
-    train:"Monday night after patrol, in its own syringe, separate from tesamorelin.",
-    days:[1],slot:"night"},
+    train:"Days stay on your private checklist. This card does not set them.",
+    days:[],slot:"night"},
   {id:"testcyp",logId:"testcyp",name:"Testosterone Cyp",organs:["muscle"],evidence:3,evidenceLabel:"Strong human evidence for an approved medical use",
     does:"Testosterone in a slow-release form, used as replacement when a clinic has confirmed it is needed. It is not a peptide, and it is not an approved performance drug.",
     where:"Muscle, bone, and other androgen-sensitive tissues.",
-    train:"Supports the muscle you train, on the clinic's hormone plan. Listed on Saturday and Wednesday mornings, around the training week.",
-    days:[6,3],slot:"wake"},
+    train:"Days stay on your private checklist. This card does not set them.",
+    days:[],slot:"wake"},
   {id:"gluta",logId:"gluta",name:"Glutathione",organs:["liver"],evidence:2,evidenceLabel:"Some human research, not an approved use here",
     does:"The body's main small antioxidant. Clinics offer it for recovery. Injected wellness use is not an approved drug indication.",
     where:"Liver and whole-body antioxidant defense.",
@@ -6139,15 +6601,20 @@ function m165HeadCheck(){
   var be=exerciseMedia("45° Back Extension (glute-focused)");
   var pdOk=!!(pd && pd.img==="ex_pulldown_lats.jpg" && pd.headImages && pd.headImages.upper && pulldown.indexOf("ex_pulldown_lats.jpg")>=0 && pulldown.indexOf("ex_pulldown_upper.jpg")>=0);
   var beOk=!!(be && be.headImages && be.headImages.hinge && be.headImages.low && positionMapHTML("45° Back Extension (glute-focused)").indexOf("ex_backext_glut_mid.jpg")>=0);
-  var figLeft=0, setupMiss=[];
+  var beNew=exerciseMedia("45-Degree Back Extension");
+  var beNewOk=!!(beNew && beNew.img==="ex_backext_glut_mid.jpg" && exShotHTML("45-Degree Back Extension").indexOf("ex_backext_glut_mid.jpg")>=0);
+  var figLeft=0, setupMiss=[], blankCards=[];
   DAYS.forEach(function(d){ d.exercises.forEach(function(ex){
     if(!SETUP[ex.name]||!SETUP[ex.name].stance||!SETUP[ex.name].foot||!SETUP[ex.name].arm) setupMiss.push(ex.name);
-    if(positionMapHTML(ex.name).indexOf("<svg")>=0) figLeft++;
+    var shot=exShotHTML(ex.name);
+    var pos=positionMapHTML(ex.name);
+    if(pos.indexOf("<svg")>=0 || shot.indexOf("<svg")>=0 || shot.indexOf("move-fig")>=0) figLeft++;
+    if(!shot || shot.indexOf(".jpg")<0) blankCards.push(ex.name);
   }); });
   var bench=exerciseMedia("Dumbbell Bench Press");
   var benchOk=!!(bench&&bench.headImages&&bench.headImages.upper.img==="ex_bench_upper.jpg"&&bench.headImages.mid.img==="ex_bench_mid.jpg"&&bench.headImages.lower.img==="ex_bench_lower.jpg");
-  window.__m165HeadOk=!!(calf && bi && tri && maps && noStick && has && keeps && noFig && chestPhoto && pdOk && beOk && !figLeft && !setupMiss.length && benchOk);
-  if (setupMiss.length||figLeft) console.error("setup or figure check", setupMiss, figLeft);
+  window.__m165HeadOk=!!(calf && bi && tri && maps && noStick && has && keeps && noFig && chestPhoto && pdOk && beOk && beNewOk && !figLeft && !setupMiss.length && !blankCards.length && benchOk);
+  if (setupMiss.length||figLeft||blankCards.length) console.error("setup or figure check", setupMiss, figLeft, blankCards);
   if (!window.__m165HeadOk) console.error("head check failed", calf, bi, tri, !!maps, noStick, has, keeps);
 }
 m165HeadCheck();
@@ -6183,7 +6650,7 @@ function renderSettingsView(){
 }
 
 /* ---------- About / branding ---------- */
-var APP_VERSION="v5 · Nov 24, 2026";
+var APP_VERSION="v4 cut · 8 weeks from 2026-12-18";
 function renderAboutView(){
   var p=profile();
   var w=el('<div class="content about"><div class="about-hero"><img src="'+AVATAR_SRC+'" alt="Mission 165 mascot"><div><div class="hero-kicker">MISSION 165</div><div class="about-t">Train. Fuel. Recover. Track.</div><div class="hero-motto">Mantente Vigilante · Enfoca La Mira</div></div></div>'+
