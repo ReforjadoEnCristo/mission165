@@ -10,7 +10,7 @@ const DATE = "2026-11-29";
 const GRID_KEY = "m165-setgrid-draft-" + DATE + "-3";
 const SESSION = DATE + "-3";
 const RDL = "Smith Romanian Deadlift";
-const EXT = "Leg Extension";
+const EXT = "Seated Calf Raise";
 
 function parseField(data, key, fallback){
   const raw = data[key];
@@ -151,7 +151,7 @@ test("voice sets show on the Lower B card, a repeat does not duplicate, a typed 
   expect(written[RDL].every(function(s){ return s.source === "voice" && s.planned === false; })).toBe(true);
   const session = parseField(bin.data, "m165-history", []).filter(function(h){ return h.id === SESSION; })[0];
   expect(session.dayTitle).toBe("Lower B — Hinge & Hamstrings");
-  expect(session.total).toBe(6);
+  expect(session.total).toBe(9);
   expect(session.exercises[0].name).toBe(RDL);
   expect(session.exercises[0].sets.every(function(s){ return s.source === "voice"; })).toBe(true);
 

@@ -1,16 +1,17 @@
 const { test, expect } = require("@playwright/test");
 
 const ROPE = "Rope Triceps Pushdown";
-const SIG = [
+const UPPER = [
   "Band-Assisted Chin-Up / Pull-Up",
-  "Barbell Bent-Over Row",
+  "Cable Row",
   "Dumbbell Incline Press",
-  "Pec Deck Fly (or Cable Fly)",
-  "Face Pull",
+  "Cable Fly (high to low)",
   "Dumbbell Lateral Raise",
-  ROPE,
-  "Dumbbell Hammer Curl"
-].join("|");
+  "Face Pull",
+  "Drag Curl",
+  ROPE
+];
+const SIG = UPPER.join("|");
 
 function ropeRow(n){
   return { n: n, weight: 150, reps: 12, confirmed: true, note: "", source: "manual", planned: false };
@@ -41,12 +42,12 @@ function seedPayload(){
     history: JSON.stringify(history),
     grid: JSON.stringify(grid),
     sig: SIG,
-    progress: JSON.stringify({ "6": true }),
-    weights: JSON.stringify({ "6": "150" })
+    progress: JSON.stringify({ "7": true }),
+    weights: JSON.stringify({ "7": "150" })
   };
 }
 
-test("Upper A rope pushdown is 3x12-15 and saved Nov 28 sets stay", async function({ page }){
+test("Upper A rope pushdown is 2x10-12 and a saved 3-set session still shows 3 rows", async function({ page }){
   const errors = [];
   page.on("pageerror", function(err){ errors.push(String(err)); });
   page.on("console", function(msg){ if (msg.type()==="error") errors.push(msg.text()); });
@@ -80,25 +81,26 @@ test("Upper A rope pushdown is 3x12-15 and saved Nov 28 sets stay", async functi
   const check = await page.evaluate(function(){
     return {
       ok: window.__m165SelfCheckOk,
-      bad: (window.__m165SelfCheck || []).filter(function(r){ return !r.ok; }).map(function(r){ return r.name; })
+      bad: (window.__m165SelfCheck || []).filter(function(r){ return !r.ok; }).map(function(r){ return r.name; }),
+      heads: window.__m165HeadOk
     };
   });
-  expect(check).toEqual({ ok: true, bad: [] });
+  expect(check).toEqual({ ok: true, bad: [], heads: true });
 
   await page.evaluate(function(){
     store.set(CYCLE_KEY, localISO(getAnchorFriday()));
     state.view = "workout";
     state.dayIdx = 1;
     state.logDate = "2026-11-28";
-    state.open = { 6: true };
+    state.open = { 7: true };
     loadDay(1);
     renderApp();
   });
 
   const card = page.locator(".card").filter({ has: page.locator(".ex-name", { hasText: ROPE }) });
   await expect(card.locator(".ex-name")).toContainText(ROPE);
-  await expect(card.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("3");
-  await expect(card.locator(".stat", { hasText: "Reps" }).locator(".v")).toHaveText("12-15");
+  await expect(card.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("2");
+  await expect(card.locator(".stat", { hasText: "Reps" }).locator(".v")).toHaveText("10-12");
   await expect(card.locator(".stat", { hasText: "Rest" }).locator(".v")).toHaveText("60s");
   await expect(card.locator(".stat", { hasText: "Tempo" }).locator(".v")).toHaveText("2-0-2-0");
   await expect(card.locator('tbody tr[data-n]')).toHaveCount(3);
@@ -125,25 +127,25 @@ test("Upper A rope pushdown is 3x12-15 and saved Nov 28 sets stay", async functi
     });
   });
   expect(upper).toEqual([
-    { name: "Band-Assisted Chin-Up / Pull-Up", sets: "3", reps: "5-8", rows: 3 },
-    { name: "Barbell Bent-Over Row", sets: "2", reps: "6-8", rows: 2 },
+    { name: "Band-Assisted Chin-Up / Pull-Up", sets: "4", reps: "8-10", rows: 4 },
+    { name: "Cable Row", sets: "3", reps: "10", rows: 3 },
     { name: "Dumbbell Incline Press", sets: "3", reps: "8-10", rows: 3 },
-    { name: "Pec Deck Fly (or Cable Fly)", sets: "2", reps: "12-15", rows: 2 },
-    { name: "Face Pull", sets: "3", reps: "12-15", rows: 3 },
-    { name: "Dumbbell Lateral Raise", sets: "4", reps: "12-15", rows: 4 },
-    { name: ROPE, sets: "3", reps: "12-15", rows: 3 },
-    { name: "Dumbbell Hammer Curl", sets: "2", reps: "10-12", rows: 2 }
+    { name: "Cable Fly (high to low)", sets: "2", reps: "12-15", rows: 2 },
+    { name: "Dumbbell Lateral Raise", sets: "3", reps: "15", rows: 3 },
+    { name: "Face Pull", sets: "2", reps: "15", rows: 2 },
+    { name: "Drag Curl", sets: "2", reps: "10-12", rows: 2 },
+    { name: ROPE, sets: "2", reps: "10-12", rows: 3 }
   ]);
 
   await page.evaluate(function(){
     state.logDate = "2026-01-03";
-    state.open = { 6: true };
+    state.open = { 7: true };
     renderApp();
   });
   const blank = page.locator(".card").filter({ has: page.locator(".ex-name", { hasText: ROPE }) });
-  await expect(blank.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("3");
-  await expect(blank.locator('tbody tr[data-n]')).toHaveCount(3);
-  for (const n of [1, 2, 3]){
+  await expect(blank.locator(".stat", { hasText: "Sets" }).locator(".v")).toHaveText("2");
+  await expect(blank.locator('tbody tr[data-n]')).toHaveCount(2);
+  for (const n of [1, 2]){
     const row = blank.locator('tr[data-n="' + n + '"]');
     await expect(row.locator(".sg-w")).toHaveValue("");
     await expect(row.locator(".sg-r")).toHaveValue("");
@@ -151,7 +153,7 @@ test("Upper A rope pushdown is 3x12-15 and saved Nov 28 sets stay", async functi
 
   await page.evaluate(function(){
     state.logDate = "2026-11-28";
-    state.open = { 6: true };
+    state.open = { 7: true };
     renderApp();
   });
   const again = page.locator(".card").filter({ has: page.locator(".ex-name", { hasText: ROPE }) });
