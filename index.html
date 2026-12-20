@@ -2319,6 +2319,8 @@ function showDateChoice(targetIdx,intendedISO){
   var idx=targetIdx==null?state.dayIdx:targetIdx;
   var selISO=dayDateISO(idx), tISO=intendedISO||todayStr();
   var isToday=(tISO===todayStr());
+  var openedToday=todayStr(), openedAnchor=state.anchorISO;
+  function stale(){ return todayStr()!==openedToday || state.anchorISO!==openedAnchor || dayDateISO(idx)!==selISO; }
   var day=DAYS[idx];
   var m=el('<div class="dc-back" id="dateChoice"><div class="dc-box" role="dialog" aria-modal="true">'+
     '<div class="dc-title">Which date should this be logged under?</div>'+
@@ -2327,8 +2329,8 @@ function showDateChoice(targetIdx,intendedISO){
     '<button class="dc-btn dc-today">'+(isToday?'Log under today\'s date: ':'Log under the logging date: ')+esc(formatDate(tISO))+'</button>'+
     '<button class="dc-btn dc-cancel">Cancel</button>'+
   '</div></div>');
-  m.querySelector(".dc-sel").addEventListener("click",function(){ closeDateChoice(); switchDay(idx,selISO,true); });
-  m.querySelector(".dc-today").addEventListener("click",function(){ closeDateChoice(); switchDay(idx,tISO,true); });
+  m.querySelector(".dc-sel").addEventListener("click",function(){ closeDateChoice(); if (stale()){ renderApp(); return; } switchDay(idx,selISO,true); });
+  m.querySelector(".dc-today").addEventListener("click",function(){ closeDateChoice(); if (stale()){ renderApp(); return; } switchDay(idx,tISO,true); });
   m.querySelector(".dc-cancel").addEventListener("click",function(){ closeDateChoice(); });
   document.body.appendChild(m);
 }
@@ -2363,6 +2365,7 @@ function checkRollover(){
   var t=todayStr();
   if (t===state.lastToday) return;
   state.lastToday=t;
+  closeDateChoice(); // any open date question is now out of date
   var newIdx=weekdayDayIdx(new Date());
   if (!sessionIsActive()){
     state.anchorISO=pickerAnchorISO(new Date());
@@ -2374,18 +2377,37 @@ function checkRollover(){
   state.rolloverNotice={idx:newIdx,date:t,anchor:pickerAnchorISO(new Date())};
   renderApp();
 }
-/* Ask before logging when the workout date and logging date differ (Tue-Thu preview). */
+/* Ask before ANY user edit when the workout date and logging date differ.
+   Capture-phase, so nothing is written (checks, set grid +/-, machine, typed
+   values, Save) until the user has answered. Rest-timer controls are exempt. */
+var GATED_SEL=".card .chk, .card .save-btn, .card-detail input, .card-detail select, .card-detail textarea, .sg-box button";
+function gatedTarget(e){
+  if (state.view!=="workout"||!needsDateChoice()) return null;
+  var t=e.target;
+  if (!t||!t.closest) return null;
+  if (t.closest(".timer-box")||t.closest("#dateChoice")) return null;
+  return t.closest(GATED_SEL);
+}
 document.addEventListener("click",function(e){
-  if (state.view!=="workout"||!needsDateChoice()) return;
-  var t=e.target&&e.target.closest?e.target.closest(".card .chk, .card .save-btn"):null;
+  var t=gatedTarget(e);
   if (!t) return;
   e.preventDefault(); e.stopPropagation();
   showDateChoice(null,state.logDate);
 },true);
+["input","change","keydown"].forEach(function(type){
+  document.addEventListener(type,function(e){
+    var t=gatedTarget(e);
+    if (!t) return;
+    if (type==="keydown" && (e.key==="Tab"||e.key==="Escape")) return;
+    e.stopPropagation();
+    if (type==="keydown"){ e.preventDefault(); }
+    if (!document.getElementById("dateChoice")) showDateChoice(null,state.logDate);
+    if (type!=="keydown") renderApp(); // put the control back to what is stored
+  },true);
+});
 document.addEventListener("focusin",function(e){
-  if (state.view!=="workout"||!needsDateChoice()) return;
-  var t=e.target;
-  if (!t||!t.closest||!t.closest(".card-detail")||t.closest(".timer-box")||t.tagName!=="INPUT") return;
+  var t=gatedTarget(e);
+  if (!t||(t.tagName!=="INPUT"&&t.tagName!=="SELECT"&&t.tagName!=="TEXTAREA")) return;
   t.blur();
   showDateChoice(null,state.logDate);
 },true);

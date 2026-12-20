@@ -24,7 +24,7 @@ async function openHipThrust(page){
   await page.evaluate(function(){
     state.view = "workout";
     state.dayIdx = 0;
-    state.logDate = "2026-11-24";
+    state.logDate = "2026-12-18";
     state.open = { 0: true };
     loadDay(0);
     renderApp();
@@ -101,7 +101,7 @@ test("voice checkbox starts rest and a sync pull does not", async function({ pag
   await page.evaluate(function(){
     state.view = "workout";
     state.dayIdx = 0;
-    state.logDate = "2026-11-24";
+    state.logDate = "2026-12-18";
     state.open = { 0: true };
     loadDay(0);
     var ex = DAYS[0].exercises[0];

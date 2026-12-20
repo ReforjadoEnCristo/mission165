@@ -7,7 +7,13 @@ async function pinDate(page, y, mo, d, h, mi){
     if (window.__m165Pinned) return;
     window.__m165Pinned = true;
     const RealDate = Date;
-    const off = target - RealDate.now();
+    // Keep the first offset across reloads (per tab) so a reload never rewinds the clock.
+    let off = target - RealDate.now();
+    try {
+      const saved = sessionStorage.getItem("__m165PinOff");
+      if (saved !== null) off = Number(saved);
+      else sessionStorage.setItem("__m165PinOff", String(off));
+    } catch (e) {}
     function FD(){
       if (!(this instanceof FD)) return new RealDate(RealDate.now() + off).toString();
       if (arguments.length === 0) return new RealDate(RealDate.now() + off);

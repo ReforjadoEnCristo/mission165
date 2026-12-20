@@ -45,7 +45,7 @@ test("duplicate sets are skipped and a correction stays on the same row", async 
   await page.evaluate(function(){
     state.view = "workout";
     state.dayIdx = 0;
-    state.logDate = "2026-11-24";
+    state.logDate = "2026-12-18";
     state.open = {};
     loadDay(0);
     DAYS[0].exercises.forEach(function(ex, i){
@@ -63,7 +63,7 @@ test("duplicate sets are skipped and a correction stays on the same row", async 
 
   const afterDup = await page.evaluate(function(){
     var hist = JSON.parse(localStorage.getItem("m165-history") || "[]");
-    var session = hist.filter(function(h){ return h.id === "2026-11-24-1"; })[0];
+    var session = hist.filter(function(h){ return h.id === "2026-12-18-1"; })[0];
     var ex = session.exercises.filter(function(e){ return e.name === "Deep Leg Press"; })[0];
     return { sets: ex.sets.length, weight: ex.sets[0].weight, reps: ex.sets[0].reps };
   });
@@ -74,7 +74,7 @@ test("duplicate sets are skipped and a correction stays on the same row", async 
   await page.locator(".card.open .save-btn").click();
   const afterEdit = await page.evaluate(function(){
     var hist = JSON.parse(localStorage.getItem("m165-history") || "[]");
-    var sessions = hist.filter(function(h){ return h.id === "2026-11-24-1"; });
+    var sessions = hist.filter(function(h){ return h.id === "2026-12-18-1"; });
     var ex = sessions[0].exercises.filter(function(e){ return e.name === "Deep Leg Press"; })[0];
     return { sessions: sessions.length, sets: ex.sets.length, weight: ex.sets[0].weight, reps: ex.sets[0].reps };
   });

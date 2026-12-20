@@ -165,7 +165,8 @@ test("history, blank per-set fields and voice drafts are untouched by day change
   await page.locator(".day-tab").nth(3).click();
   await expect(page.locator("#dateChoice")).toBeVisible();
   await page.locator("#dateChoice .dc-today").click();
-  await page.clock.runFor(86400000);
+  await page.clock.setSystemTime(new Date(2026, 11, 21, 9, 0, 0));
+  await page.evaluate(function(){ window.dispatchEvent(new Event("focus")); });
   const after = await page.evaluate(function(){
     return {
       hist: localStorage.getItem("m165-history"),
@@ -244,4 +245,68 @@ test("phone layout: all three dates are visible above the tab bar with the backu
   await expect(page.locator(".datebar")).toContainText("Today");
   await expect(page.locator(".datebar")).toContainText("Workout");
   await expect(page.locator(".datebar")).toContainText("Logging");
+});
+
+async function gridKeys(page){
+  return page.evaluate(function(){
+    return Object.keys(localStorage).filter(function(k){ return k.indexOf("m165-setgrid-draft-") === 0; }).sort();
+  });
+}
+async function openCard(page, dayIdx, name){
+  await page.evaluate(function(a){
+    state.open = {};
+    DAYS[a.dayIdx].exercises.forEach(function(ex, i){ if (ex.name === a.name) state.open[i] = true; });
+    renderApp();
+  }, { dayIdx: dayIdx, name: name });
+}
+
+test("Sunday + Yesterday: Add/Remove set, typing and Save write nothing until confirmed", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  await page.locator(".logfor-btn.yest").click();
+  await openCard(page, 2, (await page.evaluate(function(){ return DAYS[2].exercises[0].name; })));
+  const before = await gridKeys(page);
+  const hist = await page.evaluate(function(){ return localStorage.getItem("m165-history"); });
+  await page.locator(".card.open .sg-plus").click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  expect(await gridKeys(page)).toEqual(before);
+  await page.locator("#dateChoice .dc-cancel").click();
+  expect(await gridKeys(page)).toEqual(before);
+  await page.locator(".card.open .sg-w").first().click({ force: true });
+  await page.locator("#dateChoice .dc-cancel").click();
+  await page.locator(".card.open .save-btn").click();
+  await page.locator("#dateChoice .dc-cancel").click();
+  expect(await gridKeys(page)).toEqual(before);
+  expect(await page.evaluate(function(){ return localStorage.getItem("m165-history"); })).toBe(hist);
+  // after confirming, + works and writes the confirmed Saturday date
+  await page.locator(".card.open .sg-plus").click();
+  await page.locator("#dateChoice .dc-today").click();
+  await openCard(page, 2, (await page.evaluate(function(){ return DAYS[2].exercises[0].name; })));
+  await page.locator(".card.open .sg-plus").click();
+  expect((await gridKeys(page)).some(function(k){ return k.indexOf("2026-12-19-3") >= 0; })).toBe(true);
+});
+
+test("Saturday + Yesterday: choosing a cable machine writes nothing until confirmed", async function({ page }){
+  await boot(page, 2026, 12, 19, 9, 0);
+  await page.locator(".logfor-btn.yest").click();
+  await openCard(page, 1, "Cable Row");
+  const before = await gridKeys(page);
+  const sel = page.locator(".card.open .sg-m").first();
+  await sel.focus({ timeout: 2000 }).catch(function(){});
+  await sel.evaluate(function(el){ el.value = el.options[1].value; el.dispatchEvent(new Event("change", { bubbles: true })); });
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  expect(await gridKeys(page)).toEqual(before);
+  await page.locator("#dateChoice .dc-cancel").click();
+  expect(await gridKeys(page)).toEqual(before);
+});
+
+test("an open date question is closed when midnight changes the workout date", async function({ page }){
+  await boot(page, 2026, 12, 21, 23, 59);
+  await page.evaluate(function(){ showDateChoice(0); });
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await expect(page.locator("#dateChoice .dc-sel")).toContainText("Dec 18");
+  await page.clock.runFor(120000);
+  await expect(page.locator("#dateChoice")).toHaveCount(0);
+  const s = await snap(page);
+  expect(s.logDate).toBe("2026-12-21");
+  expect(await page.evaluate(function(){ return state.logChoice; })).toBe(null);
 });
