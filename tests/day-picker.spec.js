@@ -1,0 +1,186 @@
+const { test, expect } = require("@playwright/test");
+
+/* Day-picker tests. All data below is synthetic. The sync service is mocked. */
+const BIN = "6ae6c009ac6210605a62d670";
+
+async function boot(page, y, mo, d, h, mi, seed){
+  await page.route("https://api.jsonbin.io/**", function(route){
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ record: { updatedAt: 1, data: {} }, metadata: { id: BIN } })
+    });
+  });
+  await page.addInitScript(function(args){
+    if (localStorage.getItem("m165-test-seeded")) return;
+    localStorage.setItem("m165-test-seeded", "1");
+    localStorage.setItem("m165-sync-id", args.bin);
+    localStorage.setItem("m165-sync-updatedAt", "9999999999999");
+    ["m165-seed-v2","m165-seed-hist-v4","m165-seed-lowera-20261120","m165-seed-profile-v4d","m165-seed-supps-v4c"].forEach(function(k){
+      localStorage.setItem(k, "1");
+    });
+    Object.keys(args.seed || {}).forEach(function(k){ localStorage.setItem(k, args.seed[k]); });
+  }, { bin: BIN, seed: seed || {} });
+  await page.clock.install({ time: new Date(y, mo - 1, d, h, mi, 0) });
+  await page.goto("/index.html");
+  await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true; });
+}
+const snap = function(page){
+  return page.evaluate(function(){
+    return {
+      dayIdx: state.dayIdx, logDate: state.logDate,
+      selDate: dayDateISO(state.dayIdx), progress: JSON.stringify(state.progress),
+      modal: !!document.getElementById("dateChoice"),
+      notice: !!state.rolloverNotice
+    };
+  });
+};
+
+test("all seven weekdays open the right workout", async function({ page }){
+  // Dec 18 2026 is a Friday
+  const expectIdx = { 18: 0, 19: 1, 20: 2, 21: 3, 22: 0, 23: 0, 24: 0 };
+  for (const day of Object.keys(expectIdx)){
+    await page.context().clearCookies();
+    const p = await page.context().newPage();
+    await boot(p, 2026, 12, Number(day), 9, 0);
+    const s = await snap(p);
+    expect(s.dayIdx, "Dec " + day).toBe(expectIdx[day]);
+    if (Number(day) <= 21){
+      expect(s.selDate).toBe("2026-12-" + day);
+      expect(s.logDate).toBe("2026-12-" + day);
+    } else {
+      expect(s.selDate).toBe("2026-12-25"); // Tue-Thu preview the upcoming Friday
+      expect(s.logDate).toBe("2026-12-" + day);
+    }
+    await p.close();
+  }
+});
+
+test("header shows today, workout date and logging date", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  const txt = await page.locator(".datebar").innerText();
+  expect(txt).toContain("Sun, Dec 20");
+  expect(txt).toContain("Day 3");
+});
+
+test("mismatch asks, shows real dates, and each choice works", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  await page.locator(".day-tab").nth(1).click();
+  const box = page.locator("#dateChoice");
+  await expect(box).toBeVisible();
+  await expect(box.locator(".dc-sel")).toContainText("Sat, Dec 19");
+  await expect(box.locator(".dc-today")).toContainText("Sun, Dec 20");
+  await box.locator(".dc-sel").click();
+  let s = await snap(page);
+  expect([s.dayIdx, s.logDate, s.modal]).toEqual([1, "2026-12-19", false]);
+  await page.locator(".day-tab").nth(3).click();
+  await page.locator("#dateChoice .dc-today").click();
+  s = await snap(page);
+  expect([s.dayIdx, s.logDate]).toEqual([3, "2026-12-20"]);
+});
+
+test("cancel restores the previous selection", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  await page.locator(".day-tab").nth(0).click();
+  await page.locator("#dateChoice .dc-cancel").click();
+  const s = await snap(page);
+  expect([s.dayIdx, s.logDate, s.modal]).toEqual([2, "2026-12-20", false]);
+});
+
+test("Tue-Thu preview asks before the first log and does not check anything on cancel", async function({ page }){
+  await boot(page, 2026, 12, 22, 9, 0);
+  await page.locator(".card .chk").first().click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await page.locator("#dateChoice .dc-cancel").click();
+  let s = await snap(page);
+  expect(s.progress).toBe("{}");
+  await page.locator(".card .chk").first().click();
+  await page.locator("#dateChoice .dc-today").click();
+  await page.locator(".card .chk").first().click();
+  s = await snap(page);
+  expect(s.modal).toBe(false);
+  expect(s.progress).not.toBe("{}");
+  expect(s.logDate).toBe("2026-12-22");
+});
+
+test("idle app follows midnight to the next day", async function({ page }){
+  await boot(page, 2026, 12, 20, 23, 59);
+  await page.clock.runFor(60000);
+  const s = await snap(page);
+  expect([s.dayIdx, s.logDate]).toEqual([3, "2026-12-21"]);
+});
+
+test("midnight never switches an unfinished workout; user chooses", async function({ page }){
+  await boot(page, 2026, 12, 20, 23, 59);
+  await page.locator(".card .chk").first().click();
+  const before = await snap(page);
+  await page.clock.runFor(60000);
+  let s = await snap(page);
+  expect([s.dayIdx, s.logDate, s.notice]).toEqual([2, "2026-12-20", true]);
+  expect(s.progress).toBe(before.progress);
+  await page.locator(".rollover .keep").click();
+  s = await snap(page);
+  expect([s.dayIdx, s.logDate, s.notice]).toEqual([2, "2026-12-20", false]);
+});
+
+test("midnight switch button moves to the new day and keeps the old entry", async function({ page }){
+  await boot(page, 2026, 12, 20, 23, 59);
+  await page.locator(".card .chk").first().click();
+  await page.clock.runFor(60000);
+  await page.locator(".rollover .go").click();
+  const s = await snap(page);
+  expect([s.dayIdx, s.logDate]).toEqual([3, "2026-12-21"]);
+  const hist = await page.evaluate(function(){ return JSON.parse(localStorage.getItem("m165-history") || "[]"); });
+  expect(hist.filter(function(h){ return h.date === "2026-12-20" && h.dayId === 3; }).length).toBe(1);
+});
+
+test("background and reopen on a new day switches an idle app", async function({ page }){
+  await boot(page, 2026, 12, 19, 22, 0);
+  await page.clock.setSystemTime(new Date(2026, 11, 20, 8, 0, 0));
+  await page.evaluate(function(){ document.dispatchEvent(new Event("visibilitychange")); });
+  const s = await snap(page);
+  expect([s.dayIdx, s.logDate]).toEqual([2, "2026-12-20"]);
+});
+
+test("a deliberately chosen past date is never changed silently", async function({ page }){
+  await boot(page, 2026, 12, 20, 23, 59);
+  await page.locator(".logfor-btn.yest").click();
+  await page.clock.runFor(60000);
+  const s = await snap(page);
+  expect([s.dayIdx, s.logDate, s.notice]).toEqual([2, "2026-12-19", true]);
+});
+
+test("history, blank per-set fields and voice drafts are untouched by day changes", async function({ page }){
+  const hist = JSON.stringify([
+    { id: "2026-12-18-1", date: "2026-12-18", dayId: 1, dayTitle: "Sample Lower", doneCount: 1, total: 7,
+      exercises: [{ name: "Sample Exercise", weight: "100", bonus: "", topSet: null }], durationMin: 30 }
+  ]);
+  const grid = JSON.stringify({ "Sample Exercise": [{ n: 1, weight: "", reps: "", source: "voice" }, { n: 2, weight: 100, reps: 8, source: "voice" }], _notes: {} });
+  const seed = { "m165-history": hist, "m165-setgrid-draft-2026-12-19-2": grid };
+  await boot(page, 2026, 12, 20, 9, 0, seed);
+  await page.locator(".day-tab").nth(1).click();
+  await page.locator("#dateChoice .dc-sel").click();
+  await page.locator(".day-tab").nth(2).click();
+  await page.locator("#dateChoice .dc-today").click();
+  await page.clock.runFor(86400000);
+  const after = await page.evaluate(function(){
+    return {
+      hist: localStorage.getItem("m165-history"),
+      grid: localStorage.getItem("m165-setgrid-draft-2026-12-19-2"),
+      progress: JSON.stringify(state.progress)
+    };
+  });
+  expect(after.hist).toBe(hist);
+  expect(after.grid).toBe(grid);
+  expect(after.progress).toBe("{}"); // recorded data never auto-checks an exercise
+});
+
+test("saving the same day twice does not duplicate the history entry", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  await page.locator(".card .chk").first().click();
+  await page.evaluate(function(){ saveHistoryEntry(); saveHistoryEntry(); });
+  const n = await page.evaluate(function(){
+    return JSON.parse(localStorage.getItem("m165-history") || "[]").filter(function(h){ return h.id === "2026-12-20-3"; }).length;
+  });
+  expect(n).toBe(1);
+});

@@ -191,6 +191,21 @@
   .sync-pill{margin-left:auto;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(139,92,246,.55);background:rgba(139,92,246,.16);color:#ddd6fe;font-size:12px;font-weight:800;cursor:pointer;}
   .sync-pill.syncing{opacity:.7;}
 
+  .datebar{display:flex;flex-direction:column;gap:2px;padding:6px 18px 0;font-size:10.5px;color:var(--muted);}
+  .datebar>div{display:flex;gap:8px;}
+  .datebar span{width:56px;text-transform:uppercase;letter-spacing:.4px;font-size:9.5px;}
+  .datebar b{color:var(--text);font-weight:600;}
+  .datebar.differ>div:nth-child(2) b,.datebar.differ>div:nth-child(3) b{color:var(--amber);}
+  .rollover{margin:8px 18px 0;padding:10px;border:1px solid var(--amber);border-radius:10px;font-size:11.5px;background:rgba(244,183,64,.09);}
+  .dc-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .dc-back{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;}
+  .dc-box{background:var(--panel);border:1px solid var(--violet);border-radius:14px;padding:16px;max-width:380px;width:100%;}
+  .dc-title{font-family:'Oswald',sans-serif;font-size:17px;margin-bottom:8px;}
+  .dc-text{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px;}
+  .dc-text b{color:var(--text);}
+  .dc-btn{display:block;width:100%;margin-top:8px;padding:12px 10px;border-radius:10px;border:1px solid var(--violet);background:rgba(139,92,246,.13);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;}
+  .dc-row .dc-btn{flex:1;margin-top:0;font-size:11.5px;}
+  .dc-btn.dc-cancel,.dc-btn.keep{border-color:var(--border);background:transparent;color:var(--muted);}
   .content{padding:16px 18px 0;}
 
   .scripture{background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--violetDim);border-radius:14px;padding:16px;margin-bottom:16px;}
@@ -1897,11 +1912,11 @@ function formatDate(iso){
 }
 var DAY_OFFSETS=[0,1,2,3]; // Fri, Sat, Sun, Mon
 function getAnchorFriday(){
-  // Week anchor is FRIDAY (Day 1). Wed/Thu roll forward to the upcoming
+  // Week anchor is FRIDAY (Day 1). Tue/Wed/Thu roll forward to the upcoming
   // Friday (week runs Fri-Mon).
   var now=new Date();
   var diff=(now.getDay()-5+7)%7;
-  if (diff===5||diff===6){ diff-=7; }
+  if (diff===4||diff===5||diff===6){ diff-=7; }
   var a=new Date(now);
   a.setDate(now.getDate()-diff);
   a.setHours(0,0,0,0);
@@ -1916,10 +1931,19 @@ function dayDate(idx){
 function formatShortDate(d){
   return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 }
+/* Day picker (Dec 2026): the app opens on the workout that matches today's
+   local weekday. Fri=Day 1, Sat=Day 2, Sun=Day 3, Mon=Day 4. Tue-Thu preview
+   the upcoming Friday (Day 1). */
+function weekdayDayIdx(d){
+  var w=(d||new Date()).getDay();
+  return w===5?0:w===6?1:w===0?2:w===1?3:0;
+}
+function dayDateISO(i){ return localISO(dayDate(i)); }
 function weekIndex(){ return Math.floor(getAnchorFriday().getTime()/(7*86400000)); }
 /* ============================= STATE ============================= */
 var state={
-  view:"workout", dayIdx:0,
+  view:"workout", dayIdx:weekdayDayIdx(new Date()),
+  logDeliberate:false, logChoice:null, lastToday:localISO(new Date()), rolloverNotice:null,
   progress:{}, weights:{}, bonus:{}, topSets:{},
   history:[], logDate:todayStr(), fuelDate:todayStr(), open:{}
 };
@@ -2245,6 +2269,101 @@ function renderHero(){
   });
   return hero;
 }
+/* ---- Day picker: date bar, mismatch choice, midnight rollover ---- */
+function dateChoiceKey(){ return dayDateISO(state.dayIdx)+"|"+state.logDate; }
+function datesDiffer(){ return dayDateISO(state.dayIdx)!==state.logDate; }
+function needsDateChoice(){
+  return datesDiffer() && !state.logDeliberate && state.logChoice!==dateChoiceKey();
+}
+function switchDay(i,logISO){
+  state.dayIdx=i;
+  state.open={};
+  state.logDate=logISO;
+  state.logDeliberate=false;
+  state.logChoice=dateChoiceKey();
+  state.rolloverNotice=null;
+  loadDay(i);
+  renderApp();
+}
+function closeDateChoice(){
+  var m=document.getElementById("dateChoice");
+  if (m&&m.parentNode) m.parentNode.removeChild(m);
+}
+/* targetIdx = day the user wants to open; null = keep the current day and only
+   decide which date to log under. Cancel changes nothing at all. */
+function showDateChoice(targetIdx){
+  closeDateChoice();
+  var idx=targetIdx==null?state.dayIdx:targetIdx;
+  var selISO=dayDateISO(idx), tISO=todayStr();
+  var day=DAYS[idx];
+  var m=el('<div class="dc-back" id="dateChoice"><div class="dc-box" role="dialog" aria-modal="true">'+
+    '<div class="dc-title">Which date should this be logged under?</div>'+
+    '<div class="dc-text">Workout: <b>Day '+day.id+' · '+esc(day.title)+'</b> ('+esc(formatDate(selISO))+')<br>Today is <b>'+esc(formatDate(tISO))+'</b>.</div>'+
+    '<button class="dc-btn dc-sel">Log under the workout date: '+esc(formatDate(selISO))+'</button>'+
+    '<button class="dc-btn dc-today">Log under today\'s date: '+esc(formatDate(tISO))+'</button>'+
+    '<button class="dc-btn dc-cancel">Cancel</button>'+
+  '</div></div>');
+  m.querySelector(".dc-sel").addEventListener("click",function(){ closeDateChoice(); switchDay(idx,selISO); });
+  m.querySelector(".dc-today").addEventListener("click",function(){ closeDateChoice(); switchDay(idx,tISO); });
+  m.querySelector(".dc-cancel").addEventListener("click",function(){ closeDateChoice(); });
+  document.body.appendChild(m);
+}
+function renderDateBar(){
+  var day=DAYS[state.dayIdx];
+  var differ=datesDiffer();
+  return el('<div class="datebar'+(differ?" differ":"")+'">'+
+    '<div><span>Today</span><b>'+esc(formatDate(todayStr()))+'</b></div>'+
+    '<div><span>Workout</span><b>Day '+day.id+' · '+esc(day.title)+' · '+esc(formatDate(dayDateISO(state.dayIdx)))+'</b></div>'+
+    '<div><span>Logging</span><b>'+esc(formatDate(state.logDate))+'</b></div>'+
+  '</div>');
+}
+function sessionIsActive(){
+  var day=DAYS[state.dayIdx], c=counts();
+  var incomplete=c.done<c.total;
+  if (state.logDeliberate) return true;
+  if (touchedKey===state.logDate+"-"+day.id && incomplete) return true;
+  if (Number(store.get(SS(state.logDate+"-"+day.id))||0) && incomplete) return true;
+  return false;
+}
+function renderRolloverNotice(){
+  var n=state.rolloverNotice;
+  if (!n) return null;
+  var d=DAYS[n.idx];
+  var b=el('<div class="rollover">A new day started ('+esc(formatDate(n.date))+'). Your current workout is still open.'+
+    '<div class="dc-row"><button class="dc-btn go">Switch to Day '+d.id+' · '+esc(formatDate(dayDateISO(n.idx)))+'</button><button class="dc-btn keep">Keep current workout</button></div></div>');
+  b.querySelector(".go").addEventListener("click",function(){ forceSaveNow(); switchDay(n.idx,n.date); });
+  b.querySelector(".keep").addEventListener("click",function(){ state.rolloverNotice=null; state.logChoice=dateChoiceKey(); renderApp(); });
+  return b;
+}
+function checkRollover(){
+  var t=todayStr();
+  if (t===state.lastToday) return;
+  state.lastToday=t;
+  var newIdx=weekdayDayIdx(new Date());
+  if (!sessionIsActive()){
+    state.dayIdx=newIdx; state.logDate=t; state.logDeliberate=false; state.logChoice=null;
+    state.rolloverNotice=null; state.open={};
+    loadDay(newIdx); renderApp();
+    return;
+  }
+  state.rolloverNotice={idx:newIdx,date:t};
+  renderApp();
+}
+/* Ask before logging when the workout date and logging date differ (Tue-Thu preview). */
+document.addEventListener("click",function(e){
+  if (state.view!=="workout"||!needsDateChoice()) return;
+  var t=e.target&&e.target.closest?e.target.closest(".card .chk, .card .save-btn"):null;
+  if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  showDateChoice(null);
+},true);
+document.addEventListener("focusin",function(e){
+  if (state.view!=="workout"||!needsDateChoice()) return;
+  var t=e.target;
+  if (!t||!t.closest||!t.closest(".card-detail")||t.closest(".timer-box")||t.tagName!=="INPUT") return;
+  t.blur();
+  showDateChoice(null);
+},true);
 function renderNav(){
   var nav=el('<div class="nav"></div>');
   var vt=renderSubTabs(); if (vt) nav.appendChild(vt);
@@ -2255,11 +2374,8 @@ function renderNav(){
     var b=el('<button class="day-tab'+(i===state.dayIdx?" active":"")+'"><div>Day '+d.id+'</div><div class="d">'+esc(formatShortDate(dayDate(i)))+'</div></button>');
     b.addEventListener("click",function(){
       if (i===state.dayIdx) return;
-      state.dayIdx=i;
-      state.open={};
-      state.logDate=todayStr();
-      loadDay(i);
-      renderApp();
+      if (dayDateISO(i)===todayStr()){ switchDay(i,todayStr()); return; }
+      showDateChoice(i);
     });
     tabs.appendChild(b);
   });
@@ -2275,12 +2391,14 @@ function renderNav(){
   var tBtn=el('<button class="logfor-btn today'+(state.logDate===todayStr()?" active":"")+'">Today</button>');
   var yBtn=el('<button class="logfor-btn yest'+(state.logDate===yesterdayStr()?" active":"")+'">Yesterday</button>');
   var dInput=el('<input type="date" class="logfor-date" value="'+esc(state.logDate)+'">');
-  tBtn.addEventListener("click",function(){ state.logDate=todayStr(); renderApp(); });
-  yBtn.addEventListener("click",function(){ state.logDate=yesterdayStr(); renderApp(); });
-  dInput.addEventListener("change",function(){ if (dInput.value){ state.logDate=dInput.value; renderApp(); } });
+  tBtn.addEventListener("click",function(){ state.logDate=todayStr(); state.logDeliberate=false; state.logChoice=null; renderApp(); });
+  yBtn.addEventListener("click",function(){ state.logDate=yesterdayStr(); state.logDeliberate=true; renderApp(); });
+  dInput.addEventListener("change",function(){ if (dInput.value){ state.logDate=dInput.value; state.logDeliberate=true; renderApp(); } });
   lf.appendChild(tBtn); lf.appendChild(yBtn); lf.appendChild(dInput);
   lf.appendChild(makeSyncPill());
   nav.appendChild(lf);
+  nav.appendChild(renderDateBar());
+  var rn=renderRolloverNotice(); if (rn) nav.appendChild(rn);
   return nav;
 }
 function updateProgressUI(){
@@ -6223,6 +6341,7 @@ function openPendingEntry(entry, dayId){
   var idx=dayIndexFromId(dayId);
   state.dayIdx=idx;
   state.logDate=copy.date;
+  state.logDeliberate=true; // user tapped "Open in the set grid": keep that date, never ask again
   state.view="workout";
   state.open={};
   var opened=false;
@@ -7199,7 +7318,7 @@ if (OWNER_SEED_ON) seedRecoveredHistoryV4();
 if (OWNER_SEED_ON) seedSuppsV4c();
 ensureDefaultSync();
 loadHistory();
-loadDay(0);
+loadDay(state.dayIdx);
 renderApp();
 raRestore();
 // Safety net: force a save whenever the app is backgrounded (switching to
@@ -7212,7 +7331,11 @@ function forceSaveNow(){
 }
 document.addEventListener("visibilitychange",function(){
   if (document.visibilityState==="hidden") forceSaveNow();
+  else checkRollover();
 });
+window.addEventListener("pageshow",checkRollover);
+window.addEventListener("focus",checkRollover);
+setInterval(checkRollover,30000);
 window.addEventListener("pagehide",forceSaveNow);
 initCloudSync();
 initPendingSync();
