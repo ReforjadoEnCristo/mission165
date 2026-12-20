@@ -145,6 +145,8 @@ test("background and reopen on a new day switches an idle app", async function({
 test("a deliberately chosen past date is never changed silently", async function({ page }){
   await boot(page, 2026, 12, 20, 23, 59);
   await page.locator(".logfor-btn.yest").click();
+  await page.locator(".card .chk").first().click();
+  await page.locator("#dateChoice .dc-today").click(); // confirm the logging date (Sat Dec 19)
   await page.clock.runFor(60000);
   const s = await snap(page);
   expect([s.dayIdx, s.logDate, s.notice]).toEqual([2, "2026-12-19", true]);
@@ -160,7 +162,8 @@ test("history, blank per-set fields and voice drafts are untouched by day change
   await boot(page, 2026, 12, 20, 9, 0, seed);
   await page.locator(".day-tab").nth(1).click();
   await page.locator("#dateChoice .dc-sel").click();
-  await page.locator(".day-tab").nth(2).click();
+  await page.locator(".day-tab").nth(3).click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
   await page.locator("#dateChoice .dc-today").click();
   await page.clock.runFor(86400000);
   const after = await page.evaluate(function(){
@@ -183,4 +186,62 @@ test("saving the same day twice does not duplicate the history entry", async fun
     return JSON.parse(localStorage.getItem("m165-history") || "[]").filter(function(h){ return h.id === "2026-12-20-3"; }).length;
   });
   expect(n).toBe(1);
+});
+
+test("Yesterday and the custom date control also ask before logging", async function({ page }){
+  await boot(page, 2026, 12, 20, 9, 0);
+  await page.locator(".logfor-btn.yest").click();
+  await page.locator(".card .chk").first().click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await expect(page.locator("#dateChoice .dc-today")).toContainText("Sat, Dec 19");
+  await page.locator("#dateChoice .dc-cancel").click();
+  expect((await snap(page)).progress).toBe("{}");
+  await page.locator(".logfor-date").fill("2026-12-15");
+  await page.locator(".card .chk").first().click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await page.locator("#dateChoice .dc-today").click();
+  await page.locator(".card .chk").first().click();
+  const s = await snap(page);
+  expect(s.logDate).toBe("2026-12-15");
+  expect(s.progress).not.toBe("{}");
+});
+
+test("an unfinished Monday keeps its calendar date after midnight; switching to the Tuesday preview still asks", async function({ page }){
+  await boot(page, 2026, 12, 21, 23, 59);
+  await page.locator(".card .chk").first().click();
+  await page.clock.runFor(60000);
+  let s = await snap(page);
+  expect([s.dayIdx, s.selDate, s.logDate]).toEqual([3, "2026-12-21", "2026-12-21"]);
+  await expect(page.locator(".datebar")).toContainText("Dec 21");
+  await page.locator(".rollover .go").click();
+  s = await snap(page);
+  expect([s.dayIdx, s.selDate, s.logDate]).toEqual([0, "2026-12-25", "2026-12-22"]);
+  await page.locator(".card .chk").first().click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await page.locator("#dateChoice .dc-cancel").click();
+  expect((await snap(page)).progress).toBe("{}");
+});
+
+test("Tuesday previews Friday without advancing the training week", async function({ page }){
+  await boot(page, 2027, 2, 1, 9, 0);
+  const mon = await page.evaluate(function(){ return [cycleWeekNum(), localISO(getAnchorFriday())]; });
+  const p2 = await page.context().newPage();
+  await boot(p2, 2027, 2, 2, 9, 0);
+  const tue = await p2.evaluate(function(){ return [cycleWeekNum(), localISO(getAnchorFriday()), state.dayIdx, dayDateISO(0)]; });
+  expect(tue[0]).toBe(mon[0]);
+  expect(tue[1]).toBe(mon[1]);
+  expect(tue[2]).toBe(0);
+  expect(tue[3]).toBe("2027-02-05");
+});
+
+test("phone layout: all three dates are visible above the tab bar with the backup banner showing", async function({ page }){
+  await page.setViewportSize({ width: 390, height: 844 });
+  await boot(page, 2026, 12, 20, 9, 0);
+  await expect(page.locator("#exportBanner")).toBeVisible();
+  const bar = await page.locator(".datebar").boundingBox();
+  const tab = await page.locator(".tab-bar").boundingBox();
+  expect(bar.y + bar.height).toBeLessThanOrEqual(tab.y);
+  await expect(page.locator(".datebar")).toContainText("Today");
+  await expect(page.locator(".datebar")).toContainText("Workout");
+  await expect(page.locator(".datebar")).toContainText("Logging");
 });

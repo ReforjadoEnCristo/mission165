@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 test("duplicate sets are skipped and a correction stays on the same row", async function({ page }){
   const errors = [];
@@ -11,6 +12,7 @@ test("duplicate sets are skipped and a correction stays on the same row", async 
       body: JSON.stringify({ record: { updatedAt: 1, data: {} }, metadata: { id: "6ae6c009ac6210605a62d670" } })
     });
   });
+  await pinDate(page, ...PIN.fri);
   await page.goto("/index.html");
   await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true; });
 

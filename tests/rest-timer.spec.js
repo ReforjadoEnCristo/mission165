@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -13,6 +14,7 @@ async function boot(page){
       body: JSON.stringify({ record: { updatedAt: 1, data: {} }, metadata: { id: "6ae6c009ac6210605a62d670" } })
     });
   });
+  await pinDate(page, ...PIN.fri);
   await page.goto("/index.html");
   await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true; });
   return errors;

@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 const BIN = "6ae6c009ac6210605a62d670";
 const API = "https://api.jsonbin.io/v3/b/" + BIN;
@@ -87,7 +88,7 @@ async function openLegPress(page, date){
 }
 
 test("two devices pick up a mocked Grok voice log and a later set", async function({ browser }){
-  const today = localISO(new Date());
+  const today = "2026-12-18"; // pinned Friday in both pages
   const voice = voiceRecord(today, [
     { n: 1, weight: 193, reps: 10 },
     { n: 2, weight: null, reps: null }
@@ -101,6 +102,8 @@ test("two devices pick up a mocked Grok voice log and a later set", async functi
   const errorsA = attachBin(pageA, bin);
   const errorsB = attachBin(pageB, bin);
 
+  await pinDate(pageA, ...PIN.fri);
+  await pinDate(pageB, ...PIN.fri);
   await pageA.goto("/index.html");
   await pageA.waitForFunction(function(args){
     const hist = JSON.parse(localStorage.getItem("m165-history") || "[]");

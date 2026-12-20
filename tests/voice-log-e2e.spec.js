@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 const http = require("http");
 const { spawn } = require("child_process");
 const fs = require("fs");
@@ -125,6 +126,7 @@ test("voice sets show on the Lower B card, a repeat does not duplicate, a typed 
   page.on("pageerror", function(err){ errors.push(String(err)); });
   await attachApp(page, bin);
 
+  await pinDate(page, 2026, 11, 29);
   await page.goto("/index.html");
   await page.waitForFunction(function(){
     return localStorage.getItem("m165-sync-id") === "6ae6c009ac6210605a62d670";
