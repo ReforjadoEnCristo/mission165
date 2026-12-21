@@ -590,6 +590,18 @@
   .map-days{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
   .map-days button{min-width:36px;min-height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-weight:800;font-size:12px;}
   .map-days button.on{border-color:#2dd4bf;color:#ccfbf1;background:rgba(45,212,191,.15);}
+
+.mf.ex-shot-wrap{background:#11161b;color:#f5f6f8;border:1px solid #353c42;border-radius:18px;overflow:hidden;padding:0;text-align:left}
+.mf .mf-info{padding:16px 16px 8px}
+.mf strong,.mf b{display:block;font-size:18px;line-height:1.25;color:white}
+.mf small{display:block;font-size:14px;line-height:1.4;margin-top:5px;color:#cbd1d6}
+.mf .mf-tabs{display:flex;gap:4px;padding:6px 9px}
+.mf button.head-tab{flex:1;min-width:0;padding:4px 0;min-height:44px;font:600 14px system-ui;letter-spacing:0;text-transform:none;border-radius:10px;background:#20262d;border:1px solid #39424b;color:#d5dbe1;cursor:pointer}
+.mf button.head-tab.on{background:#502027;border-color:#ff7177;color:white}
+.mf .on:before{content:'✓ ';color:#ff9599}
+.mf .mf-read{padding:8px 15px;min-height:75px}
+.mf b{font-size:16px;color:#ff9195}
+.mf img.ex-shot{display:block;margin:auto;width:100%;height:auto;max-height:380px;object-fit:contain;background:#090b0d;border-radius:0}
 </style>
 </head>
 <body>
@@ -2671,7 +2683,7 @@ function buildDetail(detail,ex,i,card){
     '<div class="prog-msg"></div>'+
   '</div>';
   h+=exMediaHTML(ex.name);
-  h+=positionMapHTML(ex.name);
+  if(!muscleFocus[ex.name])h+=positionMapHTML(ex.name);
   // Muscle maps
   h+='<div class="maps-row">'+
     '<div class="map-box"><div class="k">Front</div><div class="svgwrap">'+anatomySVG("front","muscle",null,exRoles(ex.name))+'</div></div>'+
@@ -2970,7 +2982,47 @@ var EX_PLACEHOLDER={
   "Single-Arm Cable Pushdown":"Single-Arm Cable Pushdown. Text placeholder until Damian approves a 3D mascot for this movement.",
   "Seated Hip Adduction":"Seated Hip Adduction. Text placeholder until Damian approves a 3D mascot for this movement."
 };
+
+var muscleFocus={
+ "Dumbbell Incline Press":["Upper chest · Pectoralis major","The incline emphasizes the upper chest. Front shoulders and triceps assist. Compare regions below. Keep the bench inclined.",{
+ upper:["Upper","ex_incline_upper.jpg","Upper chest · Clavicular head","Look just below the collarbone. This is the main focus for every set."],
+ mid:["Middle","ex_incline_mid.jpg","Middle chest · Sternocostal fibers","Compare the band across the middle of the chest. These fibers also help press."],
+ lower:["Lower","ex_incline_lower.jpg","Lower chest · Sternocostal fibers","Compare the lower edge of the chest. It belongs to the same head as the middle region."]
+ }],
+ "Rope Triceps Pushdown":["Triceps · All three heads","All three straighten the elbow on every set. Tap a head to see its location. Keep the same rope pushdown.",{
+ all:["All","ex_rope_pushdown.jpg","Back of the upper arm","The red area shows the triceps as a group. Each view is a guide to location."],
+ lateral:["Lateral","ex_tri_lateral.jpg","Lateral head · Outside","Look along the outside of the upper arm. This head forms the outer curve."],
+ long:["Long","ex_tri_long.jpg","Long head · Inner back","Look along the back of the arm toward the torso. This head also crosses the shoulder."],
+ medial:["Medial","ex_tri_medial.jpg","Medial head · Deep","Most of this head lies under the other two. Look for the small visible area near the elbow."]
+ }]
+};
+var muscleChoice={};
+function muscleHTML(name){
+ var info=muscleFocus[name],views=info[2],key=muscleChoice[name]||Object.keys(views)[0],v=views[key];
+ return '<div class="mf ex-media ex-shot-wrap"><div class="mf-info"><strong>'+info[0]+'</strong><small>'+info[1]+'</small></div><div class="mf-tabs" role="group" aria-label="Muscle views">'+Object.keys(views).map(function(k){
+ return '<button type="button" class="head-tab'+(k===key?' on':'')+'" data-head="'+k+'" aria-pressed="'+(k===key)+'">'+views[k][0]+'</button>';
+ }).join('')+'</div><div class="mf-read" aria-live="polite"><b>'+v[2]+'</b><small>'+v[3]+'</small></div><img class="ex-shot" src="'+v[1]+'" alt="'+name+' — '+v[2]+'"></div>';
+}
+function wireMuscle(detail,name){
+ var box=detail.querySelector('.mf');
+ if(!box)return;
+ var img=box.querySelector('img'),buttons=detail.querySelectorAll('.mf button,.rot-tag');
+ buttons.forEach(function(btn){
+ btn.onclick=function(){
+ var key=btn.dataset.head,v=muscleFocus[name][2][key];
+ if(!v)return;
+ muscleChoice[name]=key;
+ img.src=v[1];img.alt=name+' — '+v[2];
+ box.querySelector('b').textContent=v[2];
+ box.querySelector('.mf-read small').textContent=v[3];
+ buttons.forEach(function(b){if(b.closest('.mf')){b.classList.toggle('on',b.dataset.head===key);b.setAttribute('aria-pressed',String(b.dataset.head===key));}});
+ if(!btn.closest('.mf'))box.scrollIntoView({block:'nearest'});
+ };
+ });
+}
+
 function exShotHTML(name){
+  if(muscleFocus[name])return muscleHTML(name);
   if (EX_PLACEHOLDER[name]){
     return '<div class="ex-media ex-shot-wrap ex-placeholder" data-placeholder="1"><div class="ex-ph">'+esc(EX_PLACEHOLDER[name])+'</div><div class="cap">No photo on this card. The opposite-movement renders are not used here.</div></div>';
   }
@@ -2989,6 +3041,7 @@ function exShotHTML(name){
   return h;
 }
 function wireHeadSwap(detail, name){
+  if(muscleFocus[name])return wireMuscle(detail,name);
   var m=exerciseMedia(name);
   var box=detail.querySelector(".ex-shot-wrap");
   if (!box||!m||!m.headImages) return;
@@ -5747,11 +5800,11 @@ var SET_ROT={
   "Seated Calf Raise":[{cue:"Toes straight",head:"straight"},{cue:"Toes out",head:"out"},{cue:"Toes in",head:"in"}],
   "Dumbbell Hammer Curl":[{cue:"Close grip / outer",head:"outer"},{cue:"Wide grip / inner",head:"inner"},{cue:"Neutral / brachialis",head:"neutral"}],
   "Cable Curl":[{cue:"Close grip / outer",head:"outer"},{cue:"Wide grip / inner",head:"inner"},{cue:"Neutral / brachialis",head:"neutral"}],
-  "Rope Triceps Pushdown":[{cue:"Overhead / long head",head:"long"},{cue:"Flared rope / lateral",head:"lateral"},{cue:"Straight arm / medial",head:"medial"}],
+  "Rope Triceps Pushdown":[{cue:"All three heads · elbows steady",head:"all"},{cue:"All three heads · controlled return",head:"all"}],
   "Overhead Cable Triceps Extension":[{cue:"Overhead / long head",head:"long"},{cue:"Flared rope / lateral",head:"lateral"},{cue:"Straight arm / medial",head:"medial"}],
   "Dumbbell Lateral Raise":[{cue:"Front raise",head:"front"},{cue:"Elbows lead / side",head:"side"},{cue:"Pull wide / rear",head:"rear"}],
   "Face Pull":[{cue:"Front raise",head:"front"},{cue:"Elbows lead / side",head:"side"},{cue:"Pull wide / rear",head:"rear"}],
-  "Dumbbell Incline Press":[{cue:"Incline, elbows 45 / upper",head:"upper"},{cue:"Flat press / mid",head:"mid"},{cue:"Decline or high-to-low / lower",head:"lower"}],
+  "Dumbbell Incline Press":[{cue:"Upper chest · incline press",head:"upper"},{cue:"Upper chest · steady bench angle",head:"upper"},{cue:"Upper chest · controlled return",head:"upper"}],
   "Pec Deck Fly (or Cable Fly)":[{cue:"Incline fly / upper",head:"upper"},{cue:"Flat fly / mid",head:"mid"},{cue:"High-to-low / lower",head:"lower"}],
   "Dumbbell Bench Press":[{cue:"Incline, elbows 45 / upper",head:"upper"},{cue:"Flat press / mid",head:"mid"},{cue:"Decline / lower",head:"lower"}],
   "Leg Extension":[{cue:"Narrow, toes straight / outer",head:"outer"},{cue:"Heels up, knee over toe / VMO",head:"vmo"},{cue:"Long hip stretch / rectus",head:"rectus"}],
@@ -7272,7 +7325,7 @@ m165MapCheck();
 function m165HeadCheck(){
   var calf=rotationCue("Leg Press Calf Raise",1)==="Toes straight" && rotationCue("Leg Press Calf Raise",2)==="Toes out" && rotationCue("Leg Press Calf Raise",3)==="Toes in";
   var bi=rotationCue("Cable Curl",1).indexOf("Close")===0 && rotationCue("Cable Curl",3).indexOf("Neutral")===0;
-  var tri=rotationCue("Rope Triceps Pushdown",1).indexOf("Overhead")===0 && rotationCue("Rope Triceps Pushdown",2).indexOf("Flared")===0;
+  var tri=[1,2].every(function(n){return rotationCue("Rope Triceps Pushdown",n).indexOf("All three heads")===0 && rotItem("Rope Triceps Pushdown",n).head==="all";}) && [1,2,3].every(function(n){return rotItem("Dumbbell Incline Press",n).head==="upper";});
   var maps=POS_MAPS.chest && POS_MAPS.glutes && POS_MAPS.back && POS_MAPS.core && POS_MAPS.quads && POS_MAPS.hams;
   var inc=exerciseMedia("Dumbbell Incline Press");
   var dead=exerciseMedia("Deadlift (Trap Bar or Barbell)");
