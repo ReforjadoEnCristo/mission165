@@ -271,8 +271,15 @@ test("Sunday + Yesterday: Add/Remove set, typing and Save write nothing until co
   expect(await gridKeys(page)).toEqual(before);
   await page.locator("#dateChoice .dc-cancel").click();
   expect(await gridKeys(page)).toEqual(before);
-  await page.locator(".card.open .sg-w").first().click({ force: true });
+  const weight = page.locator(".card.open .sg-w").first();
+  await weight.evaluate(function(el){ el.scrollIntoView({ block: "center" }); });
+  await weight.click();
+  await expect(page.locator("#dateChoice")).toBeVisible();
+  await page.keyboard.type("123");
+  expect(await gridKeys(page)).toEqual(before);
   await page.locator("#dateChoice .dc-cancel").click();
+  expect(await gridKeys(page)).toEqual(before);
+  expect(await weight.inputValue()).not.toBe("123");
   await page.locator(".card.open .save-btn").click();
   await page.locator("#dateChoice .dc-cancel").click();
   expect(await gridKeys(page)).toEqual(before);
@@ -306,7 +313,8 @@ test("an open date question is closed when midnight changes the workout date", a
   await expect(page.locator("#dateChoice .dc-sel")).toContainText("Dec 18");
   await page.clock.runFor(120000);
   await expect(page.locator("#dateChoice")).toHaveCount(0);
+  // No active workout, so the idle app follows midnight to Tuesday's Friday preview.
   const s = await snap(page);
-  expect(s.logDate).toBe("2026-12-21");
+  expect([s.dayIdx, s.logDate, s.selDate]).toEqual([0, "2026-12-22", "2026-12-25"]);
   expect(await page.evaluate(function(){ return state.logChoice; })).toBe(null);
 });
