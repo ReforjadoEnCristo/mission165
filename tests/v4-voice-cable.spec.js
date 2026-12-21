@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 async function boot(page){
   await page.route("https://api.jsonbin.io/**", function(route){
@@ -16,6 +17,7 @@ async function boot(page){
     localStorage.setItem("m165-sync-updatedAt", "9999999999999");
     localStorage.setItem("m165-cycle-start", "2026-12-18");
   });
+  await pinDate(page, ...PIN.sat);
   await page.goto("/index.html");
   await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true; });
 }

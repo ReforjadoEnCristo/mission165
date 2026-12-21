@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 const ROPE = "Rope Triceps Pushdown";
 const UPPER = [
@@ -76,6 +77,7 @@ test("Upper A rope pushdown is 2x10-12 and a saved 3-set session still shows 3 r
     window.__ropeSeed = payload;
   }, seed);
 
+  await pinDate(page, ...PIN.sat);
   await page.goto("/index.html");
   await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true || window.__m165SelfCheckOk === false; });
   const check = await page.evaluate(function(){

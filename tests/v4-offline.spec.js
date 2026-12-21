@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { pinDate, PIN } = require("./helpers/pin-date");
 
 test("offline reload logs a set and reconnect does not duplicate it", async function({ page }){
   test.setTimeout(60000);
@@ -29,6 +30,7 @@ test("offline reload logs a set and reconnect does not duplicate it", async func
     localStorage.setItem("m165-cycle-start", "2026-12-18");
   });
 
+  await pinDate(page, ...PIN.sat);
   await page.goto("/index.html");
   await page.waitForFunction(function(){ return window.__m165SelfCheckOk === true; });
   await page.evaluate(async function(){
